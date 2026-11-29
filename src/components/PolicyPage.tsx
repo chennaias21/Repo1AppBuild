@@ -47,7 +47,7 @@ export default function PolicyPage({
       <div className="mt-12 rounded-lg border border-line p-5 text-sm text-ink">
         <p className="font-semibold text-heading">Questions about this policy?</p>
         <p className="mt-2">
-          Email {BUSINESS.supportEmail} or call {BUSINESS.supportPhone}. We respond within{" "}
+          Email {BUSINESS.supportEmail}. We respond within{" "}
           {BUSINESS.responseTimeHours} hours during {BUSINESS.supportHours}.
         </p>
       </div>

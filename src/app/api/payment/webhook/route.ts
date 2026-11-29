@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 import { verifyWebhookSignature } from "@/lib/razorpay";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { sendWelcomeEmail } from "@/lib/email";
+import { confirmPayment } from "@/lib/payments";
 import { syncRegistrationToSheet } from "@/lib/sheets";
-import { getTier } from "@/lib/tiers";
 
 /**
  * Razorpay webhook — the only place that ever grants course access.
@@ -38,87 +37,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Missing order id" }, { status: 400 });
   }
 
-  const admin = createAdminClient();
+  const result = await confirmPayment(orderId, paymentId, paymentEntity?.amount);
 
-  const { data: payment } = await admin
-    .from("payments")
-    .select("id, user_id, status, amount_paise, tier")
-    .eq("razorpay_order_id", orderId)
-    .single();
-
-  if (!payment) {
-    return NextResponse.json({ error: "Unknown order" }, { status: 404 });
-  }
-
-  // Idempotent: Razorpay may deliver the same webhook more than once.
-  if (payment.status === "paid") {
-    return NextResponse.json({ received: true, alreadyProcessed: true });
-  }
-
-  // Defense in depth: re-confirm the amount actually captured matches what we created the order for.
-  if (paymentEntity && paymentEntity.amount !== payment.amount_paise) {
-    return NextResponse.json({ error: "Amount mismatch" }, { status: 400 });
-  }
-
-  const now = new Date().toISOString();
-
-  // Timed plans end a fixed number of months after the confirmed payment.
-  const tier = getTier(payment.tier ?? "complete");
-  let expiresAt: string | null = null;
-  if (tier?.accessMonths) {
-    const d = new Date();
-    d.setMonth(d.getMonth() + tier.accessMonths);
-    expiresAt = d.toISOString();
-  }
-
-  await admin
-    .from("payments")
-    .update({ status: "paid", razorpay_payment_id: paymentId, verified_at: now, expires_at: expiresAt })
-    .eq("id", payment.id);
-
-  await admin
-    .from("profiles")
-    .update({ access_status: "paid", access_granted_at: now })
-    .eq("id", payment.user_id);
-
-  const { data: authUser } = await admin.auth.admin.getUserById(payment.user_id);
-  const { data: profile } = await admin
-    .from("profiles")
-    .select("full_name, mobile, created_at")
-    .eq("id", payment.user_id)
-    .single();
-
-  const email = authUser?.user?.email ?? "";
-  const name = profile?.full_name ?? "";
-
-  // Keep who-paid on the payment row itself, so the table reads without any lookups.
-  await admin
-    .from("payments")
-    .update({ email: email || null, full_name: name || null, mobile: profile?.mobile ?? null })
-    .eq("id", payment.id);
-
-  try {
-    if (email) await sendWelcomeEmail(email, name);
-  } catch {
-    // Non-fatal — access is already granted regardless of email delivery.
-  }
-
-  await syncRegistrationToSheet(
-    {
-      name,
-      email,
-      mobile: profile?.mobile ?? "",
-      registrationDate: profile?.created_at ?? "",
-      paymentStatus: "paid",
-      paymentId: paymentId ?? "",
-      paymentDate: now,
-      accessStatus: "paid",
-    },
-    payment.user_id,
-    "payment_confirmed"
-  );
-
-  return NextResponse.json({ received: true });
+  if (result === "unknown_order") return NextResponse.json({ error: "Unknown order" }, { status: 404 });
+  if (result === "amount_mismatch") return NextResponse.json({ error: "Amount mismatch" }, { status: 400 });
+  // "already" and "refunded" are acknowledged so Razorpay stops retrying.
+  return NextResponse.json({ received: true, result });
 }
 
 /**

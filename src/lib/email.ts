@@ -6,7 +6,7 @@ function getResend() {
 }
 
 const FROM = () => process.env.EMAIL_FROM ?? "SkillSopan <onboarding@resend.dev>";
-const SITE_URL = () => process.env.NEXT_PUBLIC_SITE_URL ?? "https://skillsopan.netlify.app";
+const SITE_URL = () => process.env.NEXT_PUBLIC_SITE_URL ?? "https://skillsopan.org";
 
 /** Names come from a sign-up form, so they are escaped before going into HTML. */
 function esc(text: string): string {

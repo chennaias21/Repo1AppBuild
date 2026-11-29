@@ -29,17 +29,10 @@ export default function ContactPage() {
         </div>
 
         <div className="rounded-lg border border-line p-5">
-          <p className="text-sm font-semibold uppercase tracking-wide text-muted">Phone</p>
-          <p className="mt-1 text-lg font-semibold text-heading">{BUSINESS.supportPhone}</p>
-          <p className="mt-1 text-sm text-muted">{BUSINESS.supportHours}</p>
-        </div>
-
-        <div className="rounded-lg border border-line p-5">
-          <p className="text-sm font-semibold uppercase tracking-wide text-muted">
-            Registered address
-          </p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-muted">Operated by</p>
           <p className="mt-1 text-heading">{BUSINESS.legalName}</p>
-          <p className="mt-1 text-ink">{BUSINESS.address}</p>
+          {BUSINESS.address && <p className="mt-1 text-ink">{BUSINESS.address}</p>}
+          <p className="mt-1 text-sm text-muted">Support hours: {BUSINESS.supportHours}</p>
         </div>
       </div>
 

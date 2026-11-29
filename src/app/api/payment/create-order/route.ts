@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getRazorpayClient } from "@/lib/razorpay";
+import { getEntitlement } from "@/lib/access";
 import { effectivePricePaise, getTier, normalisePromo, priceWithPromo } from "@/lib/tiers";
 
 /**
@@ -15,6 +16,11 @@ export async function POST(request: Request) {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+
+  // Someone who already owns the course must not be charged again.
+  if ((await getEntitlement()).hasAccess) {
+    return NextResponse.json({ error: "You already own the full course." }, { status: 400 });
+  }
 
   const body = await request.json().catch(() => null);
   const tier = typeof body?.tier === "string" ? getTier(body.tier) : undefined;

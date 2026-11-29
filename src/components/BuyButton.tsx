@@ -68,9 +68,16 @@ export default function BuyButton({ tier, label, featured, promo }: { tier: stri
         name: "SkillSopan",
         description: data.tierName,
         theme: { color: "#004080" },
-        handler: () => {
+        handler: (response: { razorpay_order_id?: string; razorpay_payment_id?: string; razorpay_signature?: string }) => {
           setPhase("verifying");
-          waitForAccess();
+          // Ask the server to verify Razorpay's signature and unlock now; the webhook is the backup.
+          fetch("/api/payment/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(response),
+          })
+            .catch(() => undefined)
+            .finally(() => waitForAccess());
         },
         modal: { ondismiss: () => setPhase("idle") },
       }).open();

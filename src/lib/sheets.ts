@@ -46,7 +46,7 @@ export async function syncRegistrationToSheet(
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ secret: process.env.SHEETS_WEBHOOK_SECRET, record }),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(5000),
     });
 
     const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;

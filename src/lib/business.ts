@@ -10,16 +10,16 @@ export const BUSINESS = {
   name: "SkillSopan",
 
   /** Registered legal entity name, if different from the trading name. */
-  legalName: "TO BE FILLED — your registered business or proprietor name",
+  legalName: "Sai Gupta Chenna",
 
   /** Full registered address including city, state and PIN code. */
-  address: "TO BE FILLED — your registered business address, city, state, PIN",
+  address: "",
 
   /** Support email address customers can actually reach you on. */
   supportEmail: "Excelmastery26@gmail.com",
 
   /** Support phone number including country code. */
-  supportPhone: "TO BE FILLED — e.g. +91 98765 43210",
+  supportPhone: "",
 
   /** Hours during which you respond to support requests. */
   supportHours: "Monday to Friday, 10:00 AM – 6:00 PM IST",

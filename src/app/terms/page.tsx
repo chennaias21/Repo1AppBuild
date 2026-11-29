@@ -15,7 +15,7 @@ export default function TermsPage() {
         {
           heading: "1. About us",
           paragraphs: [
-            `${BUSINESS.name} is operated by ${BUSINESS.legalName}, registered at ${BUSINESS.address}. You can contact us at ${BUSINESS.supportEmail} or ${BUSINESS.supportPhone}.`,
+            `${BUSINESS.name} is operated by ${BUSINESS.legalName}${BUSINESS.address ? `, ${BUSINESS.address}` : ""}. You can contact us at ${BUSINESS.supportEmail}.`,
           ],
         },
         {
