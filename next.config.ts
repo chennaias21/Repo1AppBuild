@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "**.supabase.co" }],
   },
   outputFileTracingIncludes: {
+    "/api/auth/record-registration": ["./assets/**/*"],
     "/learn/\\[module\\]/\\[lesson\\]": lessonFiles,
     "/learn/8/project/\\[slug\\]": ["./content/projects/**/*", "./data/**/*", "./public/screenshots/**/*", "./public/files/**/*"],
     "/learn/\\[module\\]/assessment": assessmentFiles,

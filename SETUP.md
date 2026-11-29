@@ -91,7 +91,7 @@ anyone unlocking the course without paying.
 [`supabase/migrations/0002_tiers_progress.sql`](./supabase/migrations/0002_tiers_progress.sql).
 It adds the plan columns and the progress and quiz tables, and is safe to run twice.
 Then do the same once more with
-[`supabase/migrations/0003_certificates.sql`](./supabase/migrations/0003_certificates.sql) (certificates), and `0004_payment_account_details.sql` (email, name and mobile on each payment), and `0005_email_log.sql` (daily email guard).
+[`supabase/migrations/0003_certificates.sql`](./supabase/migrations/0003_certificates.sql) (certificates), and `0004_payment_account_details.sql` (email, name and mobile on each payment), and `0005_email_log.sql` (daily email guard), and `0006_promo_limit.sql` (limit for the FIRST15 code).
 
 **What success looks like:** a green message saying *"Success. No rows returned"*. That is
 correct — this command creates tables rather than returning data, so "no rows" is expected.

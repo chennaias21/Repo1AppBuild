@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getRazorpayClient } from "@/lib/razorpay";
 import { getEntitlement } from "@/lib/access";
+import { promoAvailable } from "@/lib/promos";
 import { effectivePricePaise, getTier, normalisePromo, priceWithPromo } from "@/lib/tiers";
 
 /**
@@ -28,6 +29,9 @@ export async function POST(request: Request) {
 
   // An unknown promo code is ignored by the server; the pricing page validates it first.
   const promo = normalisePromo(body?.promo);
+  if (promo && !(await promoAvailable(promo))) {
+    return NextResponse.json({ error: "That promo code is no longer available." }, { status: 400 });
+  }
   const amountPaise = priceWithPromo(effectivePricePaise(tier), promo);
   const razorpay = getRazorpayClient();
   const order = await razorpay.orders.create({
@@ -46,6 +50,7 @@ export async function POST(request: Request) {
     currency: "INR",
     status: "created",
     tier: tier.id,
+    promo,
     email: user.email ?? null,
     full_name: profile?.full_name ?? null,
     mobile: profile?.mobile ?? null,

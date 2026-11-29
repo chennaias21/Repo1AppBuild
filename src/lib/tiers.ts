@@ -51,8 +51,9 @@ export function effectivePricePaise(tier: Tier): number {
 }
 
 /** Promo codes, checked on the server at checkout. Percent comes off the price being charged. */
-export const PROMOS: Record<string, { percent: number }> = {
-  FIRST15: { percent: 15 },
+export const PROMOS: Record<string, { percent: number; maxUses?: number }> = {
+  // For the first 15 learners to use it. Enforced on the server in lib/promos.ts.
+  FIRST15: { percent: 15, maxUses: 15 },
 };
 
 export function normalisePromo(code: unknown): string | null {

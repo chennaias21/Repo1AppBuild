@@ -36,7 +36,7 @@ export default function PricingCards({ cards, mode }: { cards: PricingCard[]; mo
         setNote(`${data.code} applied: ${data.percent}% off`);
       } else {
         setPromo(null);
-        setNote("That code isn't valid.");
+        setNote("That code isn't valid, or it is no longer available.");
       }
     } catch {
       setNote("Could not check the code. Please try again.");

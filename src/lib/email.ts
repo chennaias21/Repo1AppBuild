@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { Resend } from "resend";
 import { SITE } from "@/lib/site";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -34,7 +36,14 @@ async function underDailyLimit(): Promise<boolean> {
   }
 }
 
-async function send(kind: string, to: string, subject: string, html: string, text: string) {
+async function send(
+  kind: string,
+  to: string,
+  subject: string,
+  html: string,
+  text: string,
+  attachments?: { filename: string; content: Buffer }[]
+) {
   const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
     from: FROM(),
     to,
@@ -42,6 +51,7 @@ async function send(kind: string, to: string, subject: string, html: string, tex
     subject,
     html,
     text,
+    ...(attachments ? { attachments } : {}),
   });
   if (error) throw new Error(`${kind} email failed: ${error.message}`);
   try {
@@ -74,24 +84,45 @@ function button(href: string, label: string): string {
   return `<p style="margin:24px 0;"><a href="${href}" style="display:inline-block;background:#c94f00;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;">${esc(label)}</a></p>`;
 }
 
+/** The free bonus attached to the welcome email. Missing file: the email still goes out without it. */
+function cheatSheet(): { filename: string; content: Buffer }[] | undefined {
+  try {
+    const file = path.join(/*turbopackIgnore: true*/ process.cwd(), "assets", "SkillSopan-Excel-Cheat-Sheet.pdf");
+    return [{ filename: "SkillSopan-Excel-Cheat-Sheet.pdf", content: fs.readFileSync(file) }];
+  } catch {
+    return undefined;
+  }
+}
+
 /** Sent once, the first time a new learner opens their dashboard. Skipped when near the daily limit. */
 export async function sendRegistrationEmail(to: string, name: string) {
   if (!(await underDailyLimit())) return;
   const first = firstName(name);
   const start = `${SITE_URL()}/learn/1/what-excel-does`;
+  const pricing = `${SITE_URL()}/pricing`;
+  const attachments = cheatSheet();
+
   await send(
     "welcome",
     to,
-    `Welcome to SkillSopan, ${first}`,
+    `Welcome to SkillSopan, ${first}. Your first step is done`,
     layout(
-      "Your account is ready. Lesson 1.1 is free and takes 8 minutes.",
-      `<h1 style="color:#004080;font-size:22px;margin:0 0 12px;">Welcome, ${esc(first)}!</h1>
-       <p>Your SkillSopan account is ready. The first 12 lessons are free, so you can start climbing right now.</p>
+      "Thank you for trusting SkillSopan. A small gift is attached.",
+      `<h1 style="color:#004080;font-size:22px;margin:0 0 12px;">A warm welcome, ${esc(first)}!</h1>
+       <p>Thank you for trusting SkillSopan and for taking your first step on your learning journey. It means a lot to me.</p>
+       <p>&ldquo;Sopan&rdquo; means steps, and every Excel expert began with a single one. From today, we will climb them together, one clear step at a time. I wish you a wonderful learning journey.</p>
        ${button(start, "Start with lesson 1.1")}
-       <p>Your dashboard saves your progress, so you can stop and carry on any time.</p>
-       <p>If you get stuck, just reply to this email. It comes straight to me.</p>`
+       <div style="background:#e3f5f4;border-radius:8px;padding:14px 16px;margin:20px 0;">
+         <p style="margin:0 0 4px;font-weight:bold;color:#004080;">A small gift from me</p>
+         <p style="margin:0;">${attachments ? "Attached to this email is" : "We will send you"} a two-page cheat sheet with the most-used Excel formulas and shortcuts, in SkillSopan style. It is a bonus for joining us. Keep it by your keyboard.</p>
+       </div>
+       <p style="margin:0 0 4px;font-weight:bold;color:#004080;">Ready for the full climb?</p>
+       <p style="margin:0;">To explore the full potential, unlock the complete course: all 56 lessons, the three capstone projects with solutions, and your certificate. As a welcome, the <b>first 15 learners</b> to use the code <b style="font-family:monospace;background:#fff1e6;padding:1px 6px;border-radius:4px;">FIRST15</b> get <b>15% off</b>. Once those places are taken, the code stops working, so if you are ready, don&rsquo;t wait too long.</p>
+       <p style="margin:16px 0 0;"><a href="${pricing}" style="color:#c94f00;font-weight:bold;">See the full course &rarr;</a></p>
+       <p style="margin:22px 0 0;">Thank you, with love,</p>`
     ),
-    `Welcome to SkillSopan, ${first}!\n\nYour account is ready. The first 12 lessons are free.\nStart here: ${start}\n\nYour dashboard saves your progress. If you get stuck, reply to this email.\n\nSai\nSkillSopan`
+    `A warm welcome, ${first}!\n\nThank you for trusting SkillSopan and for taking your first step on your learning journey. Sopan means steps, and from today we climb them together. I wish you a wonderful learning journey.\n\nStart with lesson 1.1: ${start}\n\nA small gift from me: ${attachments ? "attached is" : "we will send"} a two-page cheat sheet of the most-used Excel formulas and shortcuts. It is a bonus for joining us.\n\nTo explore the full potential, unlock the complete course (56 lessons, 3 projects, certificate): ${pricing}\nThe first 15 learners to use the code FIRST15 get 15% off. Once those places are taken, the code stops working.\n\nThank you, with love,\nSai\nSkillSopan`,
+    attachments
   );
 }
 
