@@ -53,6 +53,7 @@ export default function Footer() {
           <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
           <p>Payments processed securely by Razorpay.</p>
         </div>
+        <p className="container-page pb-6 text-xs text-white/60">Microsoft and Excel are trademarks of Microsoft Corporation. SkillSopan is an independent course and is not affiliated with or endorsed by Microsoft.</p>
       </div>
     </footer>
   );

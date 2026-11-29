@@ -52,6 +52,7 @@ export default async function CertificatePage() {
           <p className="mt-8 text-[#5b6b7b]">Issued on {date}</p>
           <p className="mt-6 text-sm text-[#5b6b7b]">Certificate ID <strong className="font-mono text-[#1b2733]">{cert.id}</strong></p>
           <p className="mt-1 break-all text-sm text-[#5b6b7b]">Verify at {verifyUrl}</p>
+          <p className="mx-auto mt-6 max-w-md text-xs text-[#5b6b7b]">A certificate of completion issued by SkillSopan. It is not an accredited qualification and is not issued or endorsed by Microsoft.</p>
         </div>
       </div>
     );

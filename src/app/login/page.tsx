@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { createImplicitClient } from "@/lib/supabase/implicit";
@@ -34,6 +35,7 @@ function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
     const [show, setShow] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [info, setInfo] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(linkError ? (ERROR_MESSAGES[linkError] ?? "Something went wrong. Please try again.") : null);
@@ -76,6 +78,7 @@ function LoginForm() {
   const register = (e: React.FormEvent) => {
     e.preventDefault();
     return run(async () => {
+      if (!agreed) return setError("Please tick the box to agree to the Terms and the Privacy Policy.");
       if (!/^\+?[0-9\s-]{10,15}$/.test(mobile.trim())) return setError("Enter a valid mobile number, for example 9876543210.");
       if (password.length < 8) return setError("Choose a password of at least 8 characters.");
       const { data, error: err } = await supabase.auth.signUp({
@@ -183,6 +186,15 @@ function LoginForm() {
               </div>
               {emailField}
               {passwordField("new-password", "Choose a password (8 or more characters)")}
+              <label className="flex items-start gap-3 text-sm">
+                <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 h-4 w-4" />
+                <span>
+                  I am 18 or older, and I agree to the{" "}
+                  <Link href="/terms" target="_blank" className="font-semibold text-link underline">Terms</Link> and the{" "}
+                  <Link href="/privacy" target="_blank" className="font-semibold text-link underline">Privacy Policy</Link>.
+                  I am happy to receive emails about my account and the course, and I can ask to stop at any time.
+                </span>
+              </label>
               {messages}
               <button disabled={busy} className={BUTTON}>{busy ? "Creating account…" : "Create account"}</button>
             </form>

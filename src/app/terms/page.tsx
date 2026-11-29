@@ -10,7 +10,7 @@ export default function TermsPage() {
   return (
     <PolicyPage
       title="Terms and Conditions"
-      intro={`These terms govern your use of ${BUSINESS.name} and any purchase you make on this website. By registering for an account or purchasing the course, you agree to them.`}
+      intro={`These terms govern your use of ${BUSINESS.name} and any purchase you make on this website. By registering for an account or purchasing the course, you agree to them and to our Privacy Policy and Refund Policy.`}
       sections={[
         {
           heading: "1. About us",
@@ -23,22 +23,28 @@ export default function TermsPage() {
           paragraphs: [
             `The ${BUSINESS.name} course is a self-paced online Excel training programme delivered through this website. Purchase gives you lifetime access to all lessons, quizzes, module assessments, practice files and capstone projects, and a certificate on completing the course.`,
             "Access is granted to the individual who registered and paid. It is personal and non-transferable.",
+            "Lifetime access means access for as long as SkillSopan operates the course. If we ever decide to discontinue the course, we will give you at least 30 days' notice by email.",
+            "The certificate is a certificate of completion issued by SkillSopan. It is not a degree, diploma or accredited qualification, and it is not issued, endorsed or recognised by Microsoft or any university or government body.",
           ],
         },
         {
           heading: "3. Registration and your account",
           bullets: [
+            "You must be 18 or older to register and buy. If you are younger, a parent or guardian must register and buy on your behalf and supervise your use.",
             "You must provide accurate details — name, email address and mobile number — when registering.",
-            "You are responsible for keeping access to your registered email secure, as it is used to log in.",
-            "You may not share your account, login codes, or course materials with anyone else.",
+            "You are responsible for keeping your password and your registered email secure.",
+            "You may not share your account, password or course materials with anyone else.",
             "We may suspend or terminate accounts that share access, attempt to bypass payment, or misuse the platform.",
           ],
         },
         {
           heading: "4. Pricing and payment",
           paragraphs: [
-            `The price is shown on the Pricing page and at checkout, inclusive of applicable taxes. Payments are processed by Razorpay, and we do not store your card or banking details at any point.`,
-            "Full course access is granted only after payment is confirmed by the payment gateway. We reserve the right to change pricing at any time; changes do not affect purchases already completed.",
+            "The price is shown on the Pricing page and at checkout, inclusive of applicable taxes. Payments are processed by Razorpay, and we do not store your card or banking details at any point.",
+            "Introductory pricing: because this is the launch of the course, it is currently offered at a special introductory price that is far below the price we expect to charge later. This price is available for an introductory period only. We may increase or otherwise change the price at any time in the future, and the price shown at checkout when you pay is the price that applies to you.",
+            "Discount codes, such as the launch code shown on our website, are offered in limited numbers or for a limited time. We may change or withdraw a code at any time, and a code cannot be applied to a payment already made.",
+            "A change in price never affects a purchase already completed. Anyone who has bought the course keeps the access described in these terms.",
+            "Full course access is granted only after payment is confirmed by the payment gateway. Refunds are handled only as set out in our Refund and Cancellation Policy.",
           ],
         },
         {
@@ -61,13 +67,15 @@ export default function TermsPage() {
           paragraphs: [
             "We aim to keep the platform available at all times but do not guarantee uninterrupted access. Access may be temporarily unavailable for maintenance, updates, or reasons beyond our control.",
             "Course content may be updated, improved, or reorganised over time. We will not reduce the substance of what you purchased.",
+            "The course relies on third-party services such as payment, hosting, database and email providers. We are not responsible for interruptions in those services that are outside our reasonable control.",
           ],
         },
         {
           heading: "8. Limitation of liability",
           paragraphs: [
             "The course is educational material provided in good faith. We do not guarantee any specific employment, business, or financial outcome from completing it.",
-            `To the extent permitted by law, our total liability in connection with the course is limited to the amount you paid for it.`,
+            "Microsoft and Excel are trademarks of Microsoft Corporation. SkillSopan is an independent course. It is not affiliated with, sponsored by or endorsed by Microsoft. Excel features and menus may differ between versions and may change over time.",
+            "To the extent permitted by law, our total liability in connection with the course is limited to the amount you paid for it. Nothing in these terms limits any right you have as a consumer under Indian law that cannot be limited.",
           ],
         },
         {
@@ -77,9 +85,11 @@ export default function TermsPage() {
           ],
         },
         {
-          heading: "10. Governing law",
+          heading: "10. Governing law and disputes",
           paragraphs: [
-            "These terms are governed by the laws of India, and any disputes will be subject to the exclusive jurisdiction of the courts in the city stated in our registered address.",
+            "These terms are governed by the laws of India.",
+            `If you have a complaint, please write to ${BUSINESS.supportEmail} first. We will do our best to resolve it within 30 days.`,
+            "If a dispute cannot be resolved that way, it will be subject to the courts at Mumbai, Maharashtra, India, without affecting any right you have as a consumer to approach a consumer commission or court in the place where you live or work.",
           ],
         },
       ]}

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import photo from "../../public/brand/sai-photo.jpg";
-import signature from "../../public/brand/sai-signature.png";
 
 const LINKEDIN = "https://www.linkedin.com/in/contact-saiguptachenna";
 
@@ -42,7 +41,6 @@ export default function FounderNote() {
               Connect with me on LinkedIn<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>
-          <Image src={signature} alt="Sai Gupta's signature" width={170} className="mx-auto mt-4 h-auto w-40 md:mx-0" />
         </div>
       </div>
     </section>
