@@ -8,6 +8,8 @@ export interface Tier {
   id: TierId;
   name: string;
   pricePaise: number;
+  /** The regular price shown crossed out beside the introductory price. Set it to the price you will really charge later. */
+  regularPricePaise?: number;
   blurb: string;
   featured?: boolean;
   /** null = lifetime; otherwise months of access from purchase. */
@@ -27,6 +29,7 @@ export const TIERS: Tier[] = [
     id: "complete",
     name: "Full course",
     pricePaise: 199_00,
+    regularPricePaise: 1499_00,
     blurb: "All 56 lessons, quizzes, module assessments and practice files, the three capstone projects with solutions, a certificate and email support. Yours for life.",
     featured: true,
     accessMonths: null,

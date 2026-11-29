@@ -69,7 +69,7 @@ export default function PricingCards({ cards, mode }: { cards: PricingCard[]; mo
       <div className={`mt-6 grid gap-6 ${cards.length > 1 ? "lg:grid-cols-3" : ""}`}>
         {cards.map((t) => {
           const price = final(t.pricePaise);
-          const struck = promo ? t.pricePaise : t.regularPaise;
+          const struck = t.regularPaise;
           return (
             <section
               key={t.id}

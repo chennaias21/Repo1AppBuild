@@ -49,7 +49,7 @@ export default function PrivacyPage() {
         {
           heading: "4. Where your data is processed",
           paragraphs: [
-            "Our database is hosted in Mumbai, India. Some of the providers above, such as our email, hosting and DNS providers, may process limited information on servers outside India. We use only well-known providers with their own security and privacy commitments.",
+            "Our database is hosted in India. Some of the providers above, such as our email, hosting and DNS providers, may process limited information on servers outside India. We use only well-known providers with their own security and privacy commitments.",
           ],
         },
         {

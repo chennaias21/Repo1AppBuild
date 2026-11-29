@@ -179,7 +179,14 @@ export default function Home() {
         <h2 className="text-center text-3xl font-bold text-heading">One course. One price.</h2>
         <div className="mx-auto mt-10 max-w-md rounded-2xl border-2 border-accent bg-surface p-7 text-center shadow-card">
           <p className="text-xs font-bold uppercase tracking-wider text-accent">Introductory price for early learners</p>
-          <p className="mt-3 text-5xl font-bold">{formatRupees(effectivePricePaise(TIERS[0]))}</p>
+          <p className="mt-3">
+            {TIERS[0].regularPricePaise && (
+              <span className="mr-3 text-2xl text-muted line-through">
+                <span className="sr-only">Regular price </span>{formatRupees(TIERS[0].regularPricePaise)}
+              </span>
+            )}
+            <span className="text-5xl font-bold">{formatRupees(effectivePricePaise(TIERS[0]))}</span>
+          </p>
           <p className="mt-1 text-muted">Pay once. Lifetime access.</p>
           <p className="mt-4 text-sm">{TIERS[0].blurb}</p>
         </div>

@@ -38,7 +38,7 @@ export default async function PricingPage() {
             blurb: t.blurb,
             featured: Boolean(t.featured),
             pricePaise: effectivePricePaise(t),
-            regularPaise: null,
+            regularPaise: t.regularPricePaise ?? null,
             launchLabel: "Introductory price for early learners",
           }))}
         />

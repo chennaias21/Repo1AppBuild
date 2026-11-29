@@ -75,7 +75,7 @@ export default function TermsPage() {
           paragraphs: [
             "The course is educational material provided in good faith. We do not guarantee any specific employment, business, or financial outcome from completing it.",
             "Microsoft and Excel are trademarks of Microsoft Corporation. SkillSopan is an independent course. It is not affiliated with, sponsored by or endorsed by Microsoft. Excel features and menus may differ between versions and may change over time.",
-            "To the extent permitted by law, our total liability in connection with the course is limited to the amount you paid for it. Nothing in these terms limits any right you have as a consumer under Indian law that cannot be limited.",
+            "To the extent permitted by law, our total liability in connection with the course is limited to the amount you paid for it.",
           ],
         },
         {
@@ -85,11 +85,10 @@ export default function TermsPage() {
           ],
         },
         {
-          heading: "10. Governing law and disputes",
+          heading: "10. Governing law",
           paragraphs: [
             "These terms are governed by the laws of India.",
-            `If you have a complaint, please write to ${BUSINESS.supportEmail} first. We will do our best to resolve it within 30 days.`,
-            "If a dispute cannot be resolved that way, it will be subject to the courts at Mumbai, Maharashtra, India, without affecting any right you have as a consumer to approach a consumer commission or court in the place where you live or work.",
+            `For any question or complaint, please write to ${BUSINESS.supportEmail} and we will do our best to help.`,
           ],
         },
       ]}
