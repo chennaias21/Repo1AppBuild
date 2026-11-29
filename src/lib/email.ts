@@ -120,7 +120,7 @@ export async function sendRegistrationEmail(to: string, name: string) {
     layout(
       "Thank you for trusting SkillSopan. A small gift is attached.",
       `<h1 style="font-family:Arial,Helvetica,sans-serif;color:#004080;font-size:22px;margin:0 0 12px;">A warm welcome, ${esc(first)}!</h1>
-       <p>Thank you for trusting SkillSopan and for taking your first step on your learning journey. It means a lot to me.</p>
+       <p>Thank you for trusting SkillSopan and for taking your first step on your learning journey.</p>
        <p>&ldquo;Sopan&rdquo; means steps, and every Excel expert began with a single one. From today, we will climb them together, one clear step at a time. I wish you a wonderful learning journey.</p>
        ${button(start, "Start with lesson 1.1")}
        <div style="background:#e3f5f4;border-radius:8px;padding:14px 16px;margin:20px 0;">
@@ -200,8 +200,8 @@ export async function sendWelcomeEmail(to: string, name: string, receipt?: Recei
     layout(
       "Payment confirmed. The full course is yours for life. Receipt inside.",
       `<h1 style="font-family:Arial,Helvetica,sans-serif;color:#004080;font-size:22px;margin:0 0 12px;">Thank you for enrolling, ${esc(first)}!</h1>
-       <p>Thank you for choosing SkillSopan and for investing in yourself. It truly means a great deal to me.</p>
-       <p>Your payment is confirmed, and the full course is now yours for life. I wish you all the very best on your learning journey, and I will be cheering for you at every step.</p>
+       <p>Thank you for choosing SkillSopan and for investing in yourself.</p>
+       <p>Your payment is confirmed, and the full course is now yours for life. Wishing you all the very best on your learning journey.</p>
        ${button(dashboard, "Go to my dashboard")}
        <p style="margin:24px 0 4px;font-weight:bold;color:#004080;">Your payment</p>
        ${rows}

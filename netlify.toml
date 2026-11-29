@@ -3,3 +3,15 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# Images and fonts never change under the same name, so browsers can keep them for a year.
+# Returning visitors then do not download them again, which saves bandwidth.
+[[headers]]
+  for = "/screenshots/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/brand/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
