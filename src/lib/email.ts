@@ -72,7 +72,17 @@ function layout(preheader: string, body: string): string {
         <span style="color:#004080;">Skill</span><span style="color:#f06808;">Sopan</span>
       </p>
       ${body}
-      <p style="margin:28px 0 0;">Sai<br /><span style="color:#5b6b7b;font-size:14px;">SkillSopan</span></p>
+      <table role="presentation" style="margin:20px 0 0;border-collapse:collapse;">
+        <tr>
+          <td style="vertical-align:middle;padding:0 14px 0 0;">
+            <img src="${SITE_URL()}/brand/sai-photo.jpg" width="56" height="56" alt="Sai" style="display:block;width:56px;height:56px;border-radius:28px;" />
+          </td>
+          <td style="vertical-align:middle;">
+            <img src="${SITE_URL()}/brand/sai-signature.png" width="140" alt="Sai Gupta" style="display:block;width:140px;height:auto;background:#ffffff;" />
+            <span style="color:#5b6b7b;font-size:13px;">Sai Gupta &middot; Founder, SkillSopan</span>
+          </td>
+        </tr>
+      </table>
     </div>
     <p style="color:#5b6b7b;font-size:13px;text-align:center;margin:16px 0 0;">
       ${esc(SITE.tagline)}<br />Just reply to this email if you need help.
