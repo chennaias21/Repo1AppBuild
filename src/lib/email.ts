@@ -108,7 +108,7 @@ export async function sendRegistrationEmail(to: string, name: string) {
     `Welcome to SkillSopan, ${first}. Your first step is done`,
     layout(
       "Thank you for trusting SkillSopan. A small gift is attached.",
-      `<h1 style="color:#004080;font-size:22px;margin:0 0 12px;">A warm welcome, ${esc(first)}!</h1>
+      `<h1 style="font-family:Arial,Helvetica,sans-serif;color:#004080;font-size:22px;margin:0 0 12px;">A warm welcome, ${esc(first)}!</h1>
        <p>Thank you for trusting SkillSopan and for taking your first step on your learning journey. It means a lot to me.</p>
        <p>&ldquo;Sopan&rdquo; means steps, and every Excel expert began with a single one. From today, we will climb them together, one clear step at a time. I wish you a wonderful learning journey.</p>
        ${button(start, "Start with lesson 1.1")}
@@ -154,7 +154,7 @@ export async function sendWelcomeEmail(to: string, name: string, receipt?: Recei
     "Your SkillSopan course is unlocked (receipt inside)",
     layout(
       "Payment confirmed. All 56 lessons, the projects and your certificate are now open.",
-      `<h1 style="color:#004080;font-size:22px;margin:0 0 12px;">You're in, ${esc(first)}!</h1>
+      `<h1 style="font-family:Arial,Helvetica,sans-serif;color:#004080;font-size:22px;margin:0 0 12px;">You're in, ${esc(first)}!</h1>
        <p>Your payment is confirmed and the full course is now yours for life: all 56 lessons, the quizzes and module assessments, the practice files, the three capstone projects with step-by-step solutions, and your certificate when you finish.</p>
        ${rows}
        ${button(dashboard, "Go to my dashboard")}
