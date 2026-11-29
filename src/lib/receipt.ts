@@ -1,15 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
-import { PDFDocument, rgb, type PDFFont } from "pdf-lib";
+import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { BUSINESS } from "@/lib/business";
 
-export interface ReceiptData {
+export interface InvoiceData {
   name: string;
   email: string;
   mobile: string;
-  planName: string;
-  amountPaise: number;
+  /** Price before any promo code, in paise. */
+  basePaise: number;
+  /** What was actually paid, in paise. */
+  paidPaise: number;
+  promoCode?: string | null;
+  promoPercent?: number | null;
   paymentId: string;
   paidAt: Date;
 }
@@ -20,108 +24,151 @@ const INK = rgb(0.106, 0.153, 0.2);
 const MUTED = rgb(0.357, 0.42, 0.482);
 const LINE = rgb(0.89, 0.91, 0.937);
 const TINT = rgb(0.949, 0.961, 0.98);
+const WHITE = rgb(1, 1, 1);
 
-const root = () => process.cwd();
-const asset = (...p: string[]) => path.join(/*turbopackIgnore: true*/ root(), "assets", ...p);
+const asset = (...p: string[]) => path.join(/*turbopackIgnore: true*/ process.cwd(), "assets", ...p);
+const inr = (paise: number) => (paise / 100).toLocaleString("en-IN", { minimumFractionDigits: paise % 100 ? 2 : 0 });
+const fmtDate = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
+
+/** Invoice number, derived from the payment so it is stable and unique: SKS-20261129-AB12CD. */
+export function invoiceNumber(paymentId: string, paidAt: Date): string {
+  const ymd = paidAt.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }).replaceAll("-", "");
+  const tail = paymentId.replace(/^pay_/, "").slice(-6).toUpperCase() || "000000";
+  return `SKS-${ymd}-${tail}`;
+}
 
 /**
- * A one-page PDF receipt, built with a free library inside the same request that sends the email,
- * so it costs nothing extra. It is a receipt, not a tax invoice, and says no more than the payment record shows.
+ * A one-page invoice PDF, built with a free library inside the same request that sends the email,
+ * so it costs nothing extra. It states only what the payment record shows: no tax number is claimed.
  */
-export async function buildReceiptPdf(r: ReceiptData): Promise<Buffer> {
+export async function buildInvoicePdf(d: InvoiceData): Promise<Buffer> {
   const pdf = await PDFDocument.create();
   pdf.registerFontkit(fontkit);
-  pdf.setTitle(`SkillSopan payment receipt ${r.paymentId}`);
+  const invNo = invoiceNumber(d.paymentId, d.paidAt);
+  pdf.setTitle(`SkillSopan invoice ${invNo}`);
   pdf.setAuthor("SkillSopan");
 
   const regular = await pdf.embedFont(fs.readFileSync(asset("fonts", "poppins-latin-400-normal.ttf")), { subset: true });
   const semi = await pdf.embedFont(fs.readFileSync(asset("fonts", "poppins-latin-600-normal.ttf")), { subset: true });
   const bold = await pdf.embedFont(fs.readFileSync(asset("fonts", "poppins-latin-700-normal.ttf")), { subset: true });
-  const rupeeFont = await pdf.embedFont(fs.readFileSync(asset("fonts", "poppins-latin-ext-600-normal.ttf")), { subset: true });
+  const rupee = await pdf.embedFont(fs.readFileSync(asset("fonts", "poppins-latin-ext-600-normal.ttf")), { subset: true });
 
-  const page = pdf.addPage([595.28, 841.89]);
+  const H = 841.89;
   const W = 595.28;
   const M = 48;
+  const page: PDFPage = pdf.addPage([W, H]);
 
-  const text = (t: string, x: number, y: number, size: number, font: PDFFont, color = INK) =>
-    page.drawText(t, { x, y, size, font, color });
-  const textRight = (t: string, xRight: number, y: number, size: number, font: PDFFont, color = INK) =>
-    page.drawText(t, { x: xRight - font.widthOfTextAtSize(t, size), y, size, font, color });
+  const text = (t: string, x: number, y: number, size: number, font: PDFFont, color = INK) => page.drawText(t, { x, y, size, font, color });
+  const textRight = (t: string, xr: number, y: number, size: number, font: PDFFont, color = INK) =>
+    page.drawText(t, { x: xr - font.widthOfTextAtSize(t, size), y, size, font, color });
+  /** Money with the rupee sign drawn from a font that has it, right-aligned. */
+  const money = (paise: number, xr: number, y: number, size: number, font: PDFFont, color = INK, negative = false) => {
+    const num = inr(paise);
+    const w = font.widthOfTextAtSize(num, size);
+    const rw = rupee.widthOfTextAtSize("\u20B9", size);
+    page.drawText(num, { x: xr - w, y, size, font, color });
+    page.drawText("\u20B9", { x: xr - w - rw - 1.5, y, size, font: rupee, color });
+    if (negative) {
+      const mw = font.widthOfTextAtSize("-", size);
+      page.drawText("-", { x: xr - w - rw - 1.5 - mw - 1, y, size, font, color });
+    }
+  };
 
   // Header
-  const logo = await pdf.embedPng(fs.readFileSync(path.join(/*turbopackIgnore: true*/ root(), "public", "brand", "logo-skillsopan.png")));
+  const logo = await pdf.embedPng(fs.readFileSync(path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "brand", "logo-skillsopan.png")));
   const lh = 34;
-  page.drawImage(logo, { x: M, y: 841.89 - M - lh + 6, width: (logo.width / logo.height) * lh, height: lh });
-  textRight("PAYMENT RECEIPT", W - M, 841.89 - M - 8, 13, bold, NAVY);
-  textRight(r.paidAt.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }), W - M, 841.89 - M - 24, 9.5, regular, MUTED);
-  page.drawRectangle({ x: M, y: 841.89 - M - 44, width: W - 2 * M, height: 3, color: NAVY });
+  page.drawImage(logo, { x: M, y: H - M - lh + 6, width: (logo.width / logo.height) * lh, height: lh });
+  textRight("INVOICE", W - M, H - M - 6, 20, bold, NAVY);
+  page.drawRectangle({ x: M, y: H - M - 44, width: W - 2 * M, height: 3, color: NAVY });
 
-  // Thank you
-  let y = 841.89 - M - 92;
-  text("Thank you for enrolling.", M, y, 22, bold, NAVY);
-  y -= 24;
-  text("Your payment was received and your full course is now unlocked.", M, y, 11, regular, MUTED);
-
-  // Details
-  y -= 38;
-  const rows: [string, string][] = [
-    ["Receipt for", r.name || "-"],
-    ["Email", r.email || "-"],
-    ...(r.mobile ? ([["Mobile", r.mobile]] as [string, string][]) : []),
-    ["Plan", `${r.planName}, lifetime access`],
-    ["Payment ID", r.paymentId || "-"],
-    ["Paid through", "Razorpay"],
+  // Invoice meta (right) and parties (left)
+  let y = H - M - 74;
+  const meta: [string, string][] = [
+    ["Invoice no.", invNo],
+    ["Invoice date", fmtDate(d.paidAt)],
+    ["Payment status", "Paid"],
   ];
-  const rowH = 30;
-  const boxTop = y + 12;
-  const boxH = (rows.length + 1) * rowH + 8;
-  page.drawRectangle({ x: M, y: boxTop - boxH, width: W - 2 * M, height: boxH, color: TINT });
-  rows.forEach(([k, v], i) => {
-    const ry = boxTop - 24 - i * rowH;
-    text(k, M + 16, ry, 10, regular, MUTED);
-    textRight(v, W - M - 16, ry, 10.5, semi);
-    page.drawRectangle({ x: M + 16, y: ry - 9, width: W - 2 * M - 32, height: 0.6, color: LINE });
+  meta.forEach(([k, v], i) => {
+    textRight(v, W - M, y - i * 17, 10, semi);
+    textRight(k, W - M - 150, y - i * 17, 9.5, regular, MUTED);
   });
-  // Amount row, with the rupee sign from a font that has it
-  const ay = boxTop - 24 - rows.length * rowH - 4;
-  text("Amount paid", M + 16, ay, 11, semi, INK);
-  const amount = (r.amountPaise / 100).toLocaleString("en-IN");
-  const amountW = bold.widthOfTextAtSize(amount, 17);
-  const rupeeW = rupeeFont.widthOfTextAtSize("₹", 17);
-  page.drawText("₹", { x: W - M - 16 - amountW - rupeeW - 2, y: ay - 1, size: 17, font: rupeeFont, color: ORANGE });
-  page.drawText(amount, { x: W - M - 16 - amountW, y: ay - 1, size: 17, font: bold, color: ORANGE });
 
-  // What you unlocked
-  y = boxTop - boxH - 36;
-  text("What you have unlocked", M, y, 13, bold, NAVY);
-  page.drawRectangle({ x: M, y: y - 6, width: 26, height: 2.5, color: ORANGE });
-  const items = [
-    "All 56 lessons with practice files",
-    "Quizzes in every lesson and a 15-question assessment for each module",
-    "Three capstone projects with step-by-step solutions",
-    "Your SkillSopan certificate when you finish the course",
-    "Lifetime access, and email support",
-  ];
-  y -= 26;
-  for (const it of items) {
-    page.drawCircle({ x: M + 4, y: y + 3.5, size: 2.4, color: ORANGE });
-    text(it, M + 16, y, 10.5, regular, INK);
-    y -= 20;
+  text("FROM", M, y, 8.5, bold, MUTED);
+  text("SkillSopan", M, y - 16, 11, bold, NAVY);
+  text(`Operated by ${BUSINESS.legalName}`, M, y - 31, 9.5, regular);
+  text(BUSINESS.supportEmail, M, y - 45, 9.5, regular);
+  text("skillsopan.org", M, y - 59, 9.5, regular);
+
+  y -= 92;
+  text("BILLED TO", M, y, 8.5, bold, MUTED);
+  text(d.name || "-", M, y - 16, 11, bold, NAVY);
+  text(d.email || "-", M, y - 31, 9.5, regular);
+  if (d.mobile) text(`Mobile: ${d.mobile}`, M, y - 45, 9.5, regular);
+
+  // Line items
+  y -= 84;
+  const tx = { desc: M + 10, qty: 330, unit: 440, amt: W - M - 10 };
+  page.drawRectangle({ x: M, y: y - 8, width: W - 2 * M, height: 26, color: NAVY });
+  text("Description", tx.desc, y, 9.5, semi, WHITE);
+  textRight("Qty", tx.qty + 14, y, 9.5, semi, WHITE);
+  textRight("Unit price", tx.unit, y, 9.5, semi, WHITE);
+  textRight("Amount", tx.amt, y, 9.5, semi, WHITE);
+
+  y -= 34;
+  text("SkillSopan Full Course", tx.desc, y, 10.5, semi);
+  text("Online course with lifetime access", tx.desc, y - 14, 9, regular, MUTED);
+  textRight("1", tx.qty + 14, y, 10, regular);
+  money(d.basePaise, tx.unit, y, 10, regular);
+  money(d.basePaise, tx.amt, y, 10, regular);
+  page.drawRectangle({ x: M, y: y - 26, width: W - 2 * M, height: 0.8, color: LINE });
+
+  // Totals
+  y -= 52;
+  const lab = W - M - 190;
+  const row = (label: string, paise: number, opts: { negative?: boolean; strong?: boolean } = {}) => {
+    text(label, lab, y, opts.strong ? 11 : 10, opts.strong ? bold : regular, opts.strong ? NAVY : MUTED);
+    money(paise, tx.amt, y, opts.strong ? 12 : 10, opts.strong ? bold : regular, opts.strong ? NAVY : INK, opts.negative);
+    y -= opts.strong ? 22 : 18;
+  };
+  row("Subtotal", d.basePaise);
+  const discount = d.basePaise - d.paidPaise;
+  if (discount > 0) {
+    row(`Discount${d.promoCode ? ` (${d.promoCode}${d.promoPercent ? `, ${d.promoPercent}%` : ""})` : ""}`, discount, { negative: true });
   }
+  page.drawRectangle({ x: lab, y: y + 14, width: W - M - lab, height: 0.8, color: LINE });
+  y -= 4;
+  row("Total", d.paidPaise, { strong: true });
+  page.drawRectangle({ x: lab - 6, y: y - 8, width: W - M - lab + 6, height: 28, color: TINT });
+  text("Amount paid", lab, y, 11, bold, NAVY);
+  money(d.paidPaise, tx.amt, y, 12, bold, ORANGE);
+  y -= 22;
+  text("Balance due", lab, y, 10, regular, MUTED);
+  money(0, tx.amt, y, 10, regular);
 
-  // Wishes and help
-  y -= 14;
-  page.drawRectangle({ x: M, y: y - 62, width: W - 2 * M, height: 78, color: rgb(0.89, 0.961, 0.957) });
-  text("Wishing you every success on your learning journey.", M + 16, y - 6, 11.5, semi, NAVY);
-  text("For any payment-related query, write to sai@skillsopan.org and we will", M + 16, y - 28, 10, regular, INK);
-  text("do our best to resolve it as early as possible.", M + 16, y - 42, 10, regular, INK);
+  // Payment details
+  y -= 46;
+  text("PAYMENT DETAILS", M, y, 8.5, bold, MUTED);
+  const pay: [string, string][] = [
+    ["Payment date", fmtDate(d.paidAt)],
+    ["Paid through", "Razorpay (online payment)"],
+    ["Payment ID", d.paymentId || "-"],
+    ["Currency", "INR"],
+  ];
+  const boxH = pay.length * 22 + 14;
+  page.drawRectangle({ x: M, y: y - 14 - boxH + 22, width: W - 2 * M, height: boxH, color: TINT });
+  pay.forEach(([k, v], i) => {
+    const ry = y - 14 - i * 22;
+    text(k, M + 14, ry, 9.5, regular, MUTED);
+    textRight(v, W - M - 14, ry, 10, semi);
+  });
 
-  // Footer
+  // Notes and footer
+  text("The amount above is inclusive of applicable taxes, if any.", M, 92, 8.5, regular, MUTED);
+  text(`Questions about this payment? Write to ${BUSINESS.supportEmail}.`, M, 78, 8.5, regular, MUTED);
   page.drawRectangle({ x: M, y: 62, width: W - 2 * M, height: 0.8, color: LINE });
   text(`SkillSopan  |  operated by ${BUSINESS.legalName}`, M, 46, 8.5, regular, MUTED);
-  textRight("skillsopan.org  |  sai@skillsopan.org", W - M, 46, 8.5, regular, MUTED);
-  text("This is a computer-generated receipt and needs no signature.", M, 32, 8, regular, MUTED);
+  textRight("skillsopan.org", W - M, 46, 8.5, regular, MUTED);
+  text("This is a computer-generated invoice and does not require a signature.", M, 32, 8, regular, MUTED);
 
   return Buffer.from(await pdf.save());
 }
-

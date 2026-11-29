@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { Resend } from "resend";
 import { SITE } from "@/lib/site";
-import { buildReceiptPdf } from "@/lib/receipt";
+import { buildInvoicePdf } from "@/lib/receipt";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /**
@@ -75,11 +75,11 @@ function layout(preheader: string, body: string): string {
       <table role="presentation" style="margin:20px 0 0;border-collapse:collapse;">
         <tr>
           <td style="vertical-align:middle;padding:0 14px 0 0;">
-            <img src="${SITE_URL()}/brand/sai-photo.jpg" width="56" height="56" alt="Sai" style="display:block;width:56px;height:56px;border-radius:28px;" />
+            <img src="${SITE_URL()}/brand/sai-photo.jpg" width="44" height="44" alt="Sai" style="display:block;width:44px;height:44px;border-radius:22px;" />
           </td>
           <td style="vertical-align:middle;">
-            <img src="${SITE_URL()}/brand/sai-signature.png" width="140" alt="Sai Gupta" style="display:block;width:140px;height:auto;background:#ffffff;" />
-            <span style="color:#5b6b7b;font-size:13px;">Sai Gupta &middot; Founder, SkillSopan</span>
+            <img src="${SITE_URL()}/brand/sai-signature.png" width="84" alt="Sai Gupta" style="display:block;width:84px;height:auto;background:#ffffff;" />
+            <span style="color:#5b6b7b;font-size:12px;">Sai Gupta &middot; Founder, SkillSopan</span>
           </td>
         </tr>
       </table>
@@ -142,6 +142,9 @@ export interface ReceiptDetails {
   paymentId: string;
   paidAt: Date;
   mobile?: string;
+  basePaise?: number;
+  promoCode?: string | null;
+  promoPercent?: number | null;
 }
 
 /** Sent after a confirmed payment. It doubles as the receipt, with a PDF copy, and is never skipped. */
@@ -157,16 +160,18 @@ export async function sendWelcomeEmail(to: string, name: string, receipt?: Recei
   let attachments: { filename: string; content: Buffer }[] | undefined;
   if (receipt) {
     try {
-      const content = await buildReceiptPdf({
+      const content = await buildInvoicePdf({
         name,
         email: to,
         mobile: receipt.mobile ?? "",
-        planName: "Full course",
-        amountPaise: receipt.amountPaise,
+        basePaise: receipt.basePaise ?? receipt.amountPaise,
+        paidPaise: receipt.amountPaise,
+        promoCode: receipt.promoCode,
+        promoPercent: receipt.promoPercent,
         paymentId: receipt.paymentId,
         paidAt: receipt.paidAt,
       });
-      attachments = [{ filename: `SkillSopan-Receipt-${receipt.paymentId || "payment"}.pdf`, content }];
+      attachments = [{ filename: `SkillSopan-Invoice-${receipt.paymentId || "payment"}.pdf`, content }];
     } catch {
       attachments = undefined;
     }
@@ -182,7 +187,7 @@ export async function sendWelcomeEmail(to: string, name: string, receipt?: Recei
          ${row("Date", esc(date!))}
          ${row("Payment ID", `<span style="font-family:monospace;font-size:13px;">${esc(receipt.paymentId)}</span>`)}
        </table>
-       <p style="margin:4px 0 0;color:#5b6b7b;font-size:13px;">${attachments ? "A PDF copy of this receipt is attached for your records." : "Please keep this email as your receipt."}</p>`
+       <p style="margin:4px 0 0;color:#5b6b7b;font-size:13px;">${attachments ? "Your invoice is attached as a PDF for your records." : "Please keep this email for your records."}</p>`
     : "";
 
   const step = (n: number, t: string) =>
@@ -191,14 +196,14 @@ export async function sendWelcomeEmail(to: string, name: string, receipt?: Recei
   await send(
     "receipt",
     to,
-    `Thank you for enrolling, ${first}! Your SkillSopan receipt`,
+    `Thank you for enrolling, ${first}! Your SkillSopan invoice`,
     layout(
       "Payment confirmed. The full course is yours for life. Receipt inside.",
       `<h1 style="font-family:Arial,Helvetica,sans-serif;color:#004080;font-size:22px;margin:0 0 12px;">Thank you for enrolling, ${esc(first)}!</h1>
        <p>Thank you for choosing SkillSopan and for investing in yourself. It truly means a great deal to me.</p>
        <p>Your payment is confirmed, and the full course is now yours for life. I wish you all the very best on your learning journey, and I will be cheering for you at every step.</p>
        ${button(dashboard, "Go to my dashboard")}
-       <p style="margin:24px 0 4px;font-weight:bold;color:#004080;">Your receipt</p>
+       <p style="margin:24px 0 4px;font-weight:bold;color:#004080;">Your payment</p>
        ${rows}
        <p style="margin:24px 0 8px;font-weight:bold;color:#004080;">What you have unlocked</p>
        <p style="margin:0;">All 56 lessons with practice files, quizzes and a module assessment for every module, three capstone projects with step-by-step solutions, and your certificate when you finish.</p>
@@ -212,7 +217,7 @@ export async function sendWelcomeEmail(to: string, name: string, receipt?: Recei
        <p style="margin:24px 0 0;">For any payment-related query, write to <a href="mailto:sai@skillsopan.org" style="color:#c94f00;font-weight:bold;">sai@skillsopan.org</a>. We will do our best to resolve it as early as possible.</p>
        <p style="margin:22px 0 0;">With gratitude,</p>`
     ),
-    `Thank you for enrolling, ${first}!\n\nThank you for choosing SkillSopan and for investing in yourself. Your payment is confirmed, and the full course is now yours for life. I wish you all the very best on your learning journey.\n\nDashboard: ${dashboard}\n${receipt ? `\nYour receipt\nPlan: Full course, lifetime access\nAmount paid: ${amount}\nDate: ${date}\nPayment ID: ${receipt.paymentId}\n` : ""}\nFor any payment-related query, write to sai@skillsopan.org. We will do our best to resolve it as early as possible.\n\nWith gratitude,\nSai\nSkillSopan`,
+    `Thank you for enrolling, ${first}!\n\nThank you for choosing SkillSopan and for investing in yourself. Your payment is confirmed, and the full course is now yours for life. I wish you all the very best on your learning journey.\n\nDashboard: ${dashboard}\n${receipt ? `\nYour payment\nPlan: Full course, lifetime access\nAmount paid: ${amount}\nDate: ${date}\nPayment ID: ${receipt.paymentId}\n` : ""}\nFor any payment-related query, write to sai@skillsopan.org. We will do our best to resolve it as early as possible.\n\nWith gratitude,\nSai\nSkillSopan`,
     attachments
   );
 }

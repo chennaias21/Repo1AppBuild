@@ -2,7 +2,7 @@ import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendWelcomeEmail } from "@/lib/email";
 import { syncRegistrationToSheet } from "@/lib/sheets";
-import { getTier } from "@/lib/tiers";
+import { PROMOS, effectivePricePaise, getTier } from "@/lib/tiers";
 
 export type ConfirmResult = "granted" | "already" | "unknown_order" | "amount_mismatch" | "refunded";
 
@@ -17,7 +17,7 @@ export async function confirmPayment(orderId: string, paymentId: string | undefi
 
   const { data: payment } = await admin
     .from("payments")
-    .select("id, user_id, status, amount_paise, tier")
+    .select("id, user_id, status, amount_paise, tier, promo")
     .eq("razorpay_order_id", orderId)
     .single();
 
@@ -60,7 +60,7 @@ export async function confirmPayment(orderId: string, paymentId: string | undefi
 
   // Access is already granted. The email and sheet row run side by side, so a slow one cannot stack on the other.
   await Promise.allSettled([
-    email ? sendWelcomeEmail(email, name, { amountPaise: payment.amount_paise, paymentId: paymentId ?? "", paidAt: new Date(now), mobile: profile?.mobile ?? "" }) : Promise.resolve(),
+    email ? sendWelcomeEmail(email, name, { amountPaise: payment.amount_paise, paymentId: paymentId ?? "", paidAt: new Date(now), mobile: profile?.mobile ?? "", basePaise: tier ? effectivePricePaise(tier) : payment.amount_paise, promoCode: payment.promo ?? null, promoPercent: payment.promo ? PROMOS[payment.promo]?.percent ?? null : null }) : Promise.resolve(),
     syncRegistrationToSheet(
       {
         name,
