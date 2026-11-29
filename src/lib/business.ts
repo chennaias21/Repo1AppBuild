@@ -27,9 +27,9 @@ export const BUSINESS = {
   /** How many hours you commit to responding within. */
   responseTimeHours: 48,
 
-  /** Refund window in days from purchase. Keep this consistent with what you tell Razorpay. */
-  refundWindowDays: 14,
+  /** Days after payment within which a refund request must be made. Keep this consistent with what you tell Razorpay. */
+  refundWindowDays: 7,
 
   /** Date the policies were last reviewed. Update when you edit them. */
-  policiesLastUpdated: "9 September 2026",
+  policiesLastUpdated: "29 November 2026",
 } as const;

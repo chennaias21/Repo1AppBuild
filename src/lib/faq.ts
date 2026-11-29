@@ -24,7 +24,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What is your refund policy?",
-    a: `You can ask for a refund within ${BUSINESS.refundWindowDays} days of purchase, no questions asked. Access ends when the refund is processed.`,
+    a: `Because the course is delivered instantly, we refund only in a few clear cases: a duplicate payment, a payment that did not unlock the course and could not be fixed, or being charged more than the displayed price. Write to ${BUSINESS.supportEmail} within ${BUSINESS.refundWindowDays} days of payment and we reply within 2 working days. The full details are on the Refund policy page.`,
   },
   {
     q: "How do I pay?",

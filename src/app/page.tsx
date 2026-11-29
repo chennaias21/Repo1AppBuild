@@ -182,7 +182,7 @@ export default function Home() {
         <p className="mt-6 text-center">
           <Link href="/pricing" className="rounded-xl bg-cta px-7 py-3 font-semibold text-cta-ink hover:brightness-110">Get the full course</Link>
         </p>
-        <p className="mt-4 text-center text-sm text-muted">{BUSINESS.refundWindowDays}-day refund, no questions asked.</p>
+        <p className="mt-4 text-center text-sm text-muted">Try 12 lessons free first. <Link href="/refund-policy" className="font-semibold text-link underline">Refund policy</Link></p>
       </section>
 
       {/* FAQ */}

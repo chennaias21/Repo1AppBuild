@@ -108,7 +108,7 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
           {locked ? (
             <Paywall objectives={frontmatter?.objectives ?? []}>
               <p className="mt-5 text-sm text-muted">
-                The full course is {formatRupees(TIERS[0].pricePaise)} for lifetime access, with a 14-day refund window.
+                The full course is {formatRupees(TIERS[0].pricePaise)} for lifetime access. The first 12 lessons are free to try.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href="/pricing" className="rounded-xl bg-cta px-6 py-3 font-semibold text-cta-ink hover:brightness-110">
