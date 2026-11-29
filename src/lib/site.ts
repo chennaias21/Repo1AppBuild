@@ -6,5 +6,5 @@ export const SITE = {
   description:
     "SkillSopan is an online Excel course that takes you from your first spreadsheet to analysing real data. It's built in four clear steps (sopan means steps), so you always know where you are and what comes next. It suits students, freshers, working professionals and teams, with no prior Excel experience needed.",
   /** Shown in the footer and on policy pages. */
-  supportEmail: "Excelmastery26@gmail.com",
+  supportEmail: "sai@skillsopan.org",
 } as const;

@@ -16,7 +16,7 @@ export const BUSINESS = {
   address: "",
 
   /** Support email address customers can actually reach you on. */
-  supportEmail: "Excelmastery26@gmail.com",
+  supportEmail: "sai@skillsopan.org",
 
   /** Support phone number including country code. */
   supportPhone: "",

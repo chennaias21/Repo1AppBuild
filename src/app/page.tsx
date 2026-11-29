@@ -5,6 +5,7 @@ import { TIERS, effectivePricePaise, formatRupees } from "@/lib/tiers";
 import { FAQ } from "@/lib/faq";
 import { BUSINESS } from "@/lib/business";
 import { Staircase } from "@/components/lesson/journey";
+import FounderNote from "@/components/FounderNote";
 
 const STAGE_COPY: Record<string, string> = {
   Beginner: "Get comfortable. Enter, format and tidy data without fear.",
@@ -169,6 +170,9 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      {/* Founder note */}
+      <FounderNote />
 
       {/* Pricing summary */}
       <section className="container-page py-16">
