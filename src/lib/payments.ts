@@ -60,7 +60,7 @@ export async function confirmPayment(orderId: string, paymentId: string | undefi
 
   // Access is already granted. The email and sheet row run side by side, so a slow one cannot stack on the other.
   await Promise.allSettled([
-    email ? sendWelcomeEmail(email, name) : Promise.resolve(),
+    email ? sendWelcomeEmail(email, name, { amountPaise: payment.amount_paise, paymentId: paymentId ?? "", paidAt: new Date(now) }) : Promise.resolve(),
     syncRegistrationToSheet(
       {
         name,
