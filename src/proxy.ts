@@ -29,6 +29,19 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
+/**
+ * The session refresh only matters where the site checks who you are. Public pages (home, free-lessons
+ * list, curriculum, FAQ, policies) skip it entirely, so they are served as ready-made pages
+ * with no server code running, which saves credits.
+ */
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|webp)$).*)"],
+  matcher: [
+    "/dashboard/:path*",
+    "/learn/:path*",
+    "/pricing",
+    "/certificate",
+    "/login",
+    "/auth/:path*",
+    "/api/:path*",
+  ],
 };

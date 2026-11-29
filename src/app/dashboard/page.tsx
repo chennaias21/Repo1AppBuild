@@ -45,7 +45,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="container-page py-10">
-      <RecordRegistration />
+      <RecordRegistration userId={e.userId} />
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h1 className="text-3xl font-bold text-heading">Welcome back{first ? `, ${first}` : ""}</h1>
         <SignOutButton />

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 type Me = { signedIn: boolean; name: string | null };
@@ -11,22 +11,18 @@ export const AUTH_CHANGED = "skillsopan:auth-changed";
 
 /**
  * Sign-in state for the header. The header lives in the page layout and is not rebuilt when
- * the learner moves between pages, so it re-checks on every page change and whenever
- * sign-in or sign-out happens, instead of trusting what it saw on first load.
+ * the learner moves between pages. It checks once per page load, and again whenever sign-in or
+ * sign-out happens in this tab, which keeps the number of server calls low.
  */
 function useMe(): Me | null {
-  const pathname = usePathname();
   const [me, setMe] = useState<Me | null>(null);
   const [tick, setTick] = useState(0);
 
+  // Checked once when the page loads, and again only when the learner signs in or out.
   useEffect(() => {
     const bump = () => setTick((t) => t + 1);
     window.addEventListener(AUTH_CHANGED, bump);
-    window.addEventListener("focus", bump);
-    return () => {
-      window.removeEventListener(AUTH_CHANGED, bump);
-      window.removeEventListener("focus", bump);
-    };
+    return () => window.removeEventListener(AUTH_CHANGED, bump);
   }, []);
 
   useEffect(() => {
@@ -38,7 +34,7 @@ function useMe(): Me | null {
     return () => {
       alive = false;
     };
-  }, [pathname, tick]);
+  }, [tick]);
 
   return me;
 }

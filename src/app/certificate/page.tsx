@@ -7,7 +7,7 @@ import { getRequirements } from "@/lib/certificate";
 import { createClient } from "@/lib/supabase/server";
 import CertificateClaim from "@/components/CertificateClaim";
 import PrintButton from "@/components/PrintButton";
-import { LogoMark } from "@/components/Logo";
+import CertificateView from "@/components/CertificateView";
 
 export const metadata: Metadata = { title: "Your certificate" };
 
@@ -41,19 +41,7 @@ export default async function CertificatePage() {
           <p className="mt-2 text-muted">Congratulations. Anyone can confirm it is genuine at the link printed on it.</p>
           <div className="mt-4"><PrintButton /></div>
         </div>
-        <div className="mt-8 rounded-3xl border-[6px] border-double border-navy bg-white p-8 text-center text-[#1b2733] sm:p-14">
-          <LogoMark className="mx-auto h-14 w-auto" />
-          <p className="mt-6 text-sm font-semibold uppercase tracking-[0.25em] text-[#5b6b7b]">Certificate of completion</p>
-          <p className="mt-8 text-[#5b6b7b]">This certifies that</p>
-          <p className="mt-3 text-4xl font-bold text-[#004080] sm:text-5xl">{cert.holder_name}</p>
-          <p className="mx-auto mt-6 max-w-lg text-lg">
-            has completed the SkillSopan Excel course, from data entry to data analysis, including all lessons, the final assessment and the capstone projects.
-          </p>
-          <p className="mt-8 text-[#5b6b7b]">Issued on {date}</p>
-          <p className="mt-6 text-sm text-[#5b6b7b]">Certificate ID <strong className="font-mono text-[#1b2733]">{cert.id}</strong></p>
-          <p className="mt-1 break-all text-sm text-[#5b6b7b]">Verify at {verifyUrl}</p>
-          <p className="mx-auto mt-6 max-w-md text-xs text-[#5b6b7b]">A certificate of completion issued by SkillSopan. It is not an accredited qualification and is not issued or endorsed by Microsoft.</p>
-        </div>
+        <div className="mt-8"><CertificateView name={cert.holder_name} id={cert.id} date={date} verifyUrl={verifyUrl} /></div>
       </div>
     );
   }
