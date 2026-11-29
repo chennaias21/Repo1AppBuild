@@ -40,9 +40,9 @@ export function Explanation({ children }: { children: ReactNode }) {
  * The starter-file download appears only when that file is actually on disk:
  * most datasets are small on purpose and typing them is the practice.
  */
-export function Dataset({ name, starter, children }: { name?: string; starter?: string; children: ReactNode }) {
+export function Dataset({ name, starter, noFile, children }: { name?: string; starter?: string; noFile?: boolean; children: ReactNode }) {
   // The lesson's own starter file wins; otherwise the shared dataset workbook of the same name.
-  const file = [starter, name ? `starter/${name}.xlsx` : undefined].find(
+  const file = noFile ? undefined : [starter, name ? `starter/${name}.xlsx` : undefined].find(
     (f): f is string => Boolean(f) && fs.existsSync(path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "files", f!))
   );
   const hasFile = Boolean(file);
