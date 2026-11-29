@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /auth/
+Disallow: /login
+Disallow: /dashboard
+Disallow: /checkout
+Disallow: /certificate
+Disallow: /verify/
+
+Sitemap: https://skillsopan.org/sitemap.xml
