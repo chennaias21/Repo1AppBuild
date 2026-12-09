@@ -11,9 +11,19 @@ import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://skillsopan.org"),
   title: { default: `${SITE.name}: ${SITE.tagline}`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   applicationName: SITE.name,
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    title: `${SITE.name}: Master Excel, one step at a time`,
+    description:
+      "A hands-on Excel course with 56 lessons, 3 real projects and a certificate. Start with 12 free lessons.",
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
