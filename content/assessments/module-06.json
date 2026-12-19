@@ -105,37 +105,43 @@
       "id": "6.a8",
       "type": "mcq",
       "lesson": "6.5",
-      "question": "Why set a data bar's minimum to Number 0 rather than Automatic?",
+      "question": "Which conditional format shows longer bars for bigger numbers?",
       "options": [
-        "It looks better",
-        "Automatic is slower",
-        "On Automatic the shortest bar is drawn at the lowest value in the range, so the worst item can appear half full",
-        "It is required for negative numbers"
+        "Data Bars",
+        "Icon Sets",
+        "Top/Bottom Rules",
+        "Colour Scales"
       ],
-      "correct": 2,
-      "explanation": "Automatic scales between the smallest and largest present, which exaggerates small differences and understates how close to zero the worst case is. Anchoring at 0 makes the bars mean what they look like."
+      "correct": 0,
+      "explanation": "Data bars let you compare numbers in a column at a glance."
     },
     {
       "id": "6.a9",
-      "type": "truefalse",
+      "type": "mcq",
       "lesson": "6.5",
-      "question": "Stop If True halts every lower-priority rule on that cell, including data bars.",
-      "correct": true,
-      "explanation": "Which is why a row-colour rule with Stop If True can make your data bars vanish. If you want both, the data bar must sit above those rules in the list."
+      "question": "Where do you see, reorder and delete conditional formatting rules?",
+      "options": [
+        "Page Layout → Themes",
+        "Data → Data Validation",
+        "Conditional Formatting → Manage Rules",
+        "Home → Find & Select"
+      ],
+      "correct": 2,
+      "explanation": "Manage Rules lists every rule on the sheet, so you can remove duplicates and change the order."
     },
     {
       "id": "6.a10",
-      "type": "decision",
+      "type": "mcq",
       "lesson": "6.4",
-      "question": "You need to extract records matching a complex set of conditions to another sheet, repeatedly, each month. Advanced Filter or AutoFilter and copy?",
+      "question": "Which feature extracts records that match a criteria range into another place?",
       "options": [
-        "Either is equally maintainable",
-        "AutoFilter, then copy and paste",
-        "Sort, then copy the block",
-        "Advanced Filter - it writes the matching records out and takes a criteria range you can edit"
+        "Data Validation",
+        "Text to Columns",
+        "Flash Fill",
+        "Advanced Filter"
       ],
       "correct": 3,
-      "explanation": "Advanced Filter's criteria live in cells, so next month's change is an edit rather than a re-click. In the criteria range, conditions on the same row mean AND and conditions on different rows mean OR."
+      "explanation": "Advanced Filter reads a criteria range you can edit and can copy the matching records to a new location."
     },
     {
       "id": "6.a11",

@@ -16,15 +16,15 @@
       "id": "8.a1",
       "type": "mcq",
       "lesson": "8.1",
-      "question": "You want to show one department's share of total headcount across eight departments. Which chart?",
+      "question": "You want to compare headcount across eight departments. Which chart is best?",
       "options": [
+        "A scatter plot",
         "A bar chart",
-        "A pie chart",
         "A line chart",
-        "A scatter plot"
+        "A pie chart"
       ],
-      "correct": 0,
-      "explanation": "Pie charts become unreadable past four or five slices, because people compare angles poorly. A bar chart sorted descending answers the same question and lets the reader rank as well as compare."
+      "correct": 1,
+      "explanation": "Bars make it easy to compare sizes, and eight pie slices are hard to read."
     },
     {
       "id": "8.a2",
@@ -141,31 +141,31 @@
     },
     {
       "id": "8.a11",
-      "type": "decision",
+      "type": "mcq",
       "lesson": "8.8",
-      "question": "You record a macro to format a report, and it must work whatever cell you start from. Which recording mode?",
+      "question": "You record a macro that must work whichever cell you start from. Which setting do you use?",
       "options": [
-        "Either works",
-        "Absolute references",
-        "Relative references",
-        "Record twice, once each way"
+        "Use Relative References",
+        "Use a password",
+        "Use Absolute References",
+        "Record it twice"
       ],
-      "correct": 2,
-      "explanation": "Absolute recording writes the exact cell addresses from your session, so the macro always formats the same cells regardless of your selection. Relative records the movements, which is what 'from wherever I am' requires."
+      "correct": 0,
+      "explanation": "With relative references the macro acts from the active cell, so it works wherever the cursor is."
     },
     {
       "id": "8.a12",
       "type": "mcq",
       "lesson": "8.4",
-      "question": "On an interactive dashboard, what should every chart and tile be driven by?",
+      "question": "What should drive every chart and tile on an interactive dashboard?",
       "options": [
         "Separate manual filters",
-        "A macro",
-        "Direct cell references",
-        "The same pivot cache, connected to shared slicers"
+        "One macro for each chart",
+        "PivotTables connected to the same slicers",
+        "Typed numbers"
       ],
-      "correct": 3,
-      "explanation": "Pivots on one cache can share slicers, so one click moves everything together. Mixed sources are how a dashboard ends up showing a filtered chart beside an unfiltered tile."
+      "correct": 2,
+      "explanation": "When the slicers control all the pivots, one click updates the whole dashboard."
     },
     {
       "id": "8.a13",
@@ -177,17 +177,17 @@
     },
     {
       "id": "8.a14",
-      "type": "scenario",
+      "type": "mcq",
       "lesson": "8.9",
-      "question": "You rebuild the same monthly report by hand each time. Beyond macros, what is the first thing to change?",
+      "question": "You rebuild the same monthly report by hand every month. What is the best first change?",
       "options": [
-        "Separate the raw data, the calculations and the presentation, so next month only the data changes",
         "Work faster",
-        "Use more shortcuts",
-        "Reduce the report's scope"
+        "Use fewer colours",
+        "Reduce the report",
+        "Keep raw data, calculations and the report on separate sheets"
       ],
-      "correct": 0,
-      "explanation": "Most monthly rework exists because data and presentation are tangled in the same sheet. Separate them and the monthly job becomes pasting new data and refreshing - which is also what makes the file safe to hand over."
+      "correct": 3,
+      "explanation": "With a clean structure, next month you paste the new data and refresh, and everything else updates."
     },
     {
       "id": "8.a15",

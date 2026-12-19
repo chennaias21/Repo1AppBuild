@@ -144,17 +144,17 @@
     },
     {
       "id": "7.a11",
-      "type": "decision",
+      "type": "mcq",
       "lesson": "7.6",
-      "question": "You need monthly totals from a column of daily dates in a pivot. Group the dates, or add a Month column to the source?",
+      "question": "Which PivotTable feature turns a column of daily dates into months or years?",
       "options": [
-        "Group the dates in the pivot - it is quicker",
-        "Add a Month column to the source - it is explicit, portable and survives version differences",
-        "Either is equally robust",
-        "Use a separate pivot per month"
+        "Sort",
+        "Slicer",
+        "Group",
+        "Calculated Field"
       ],
-      "correct": 1,
-      "explanation": "Grouping is quicker and lives inside the pivot, so it is invisible to anyone reading the source and behaves differently across Excel versions. A column in the source is visible, testable and reusable by other pivots."
+      "correct": 2,
+      "explanation": "Right-click a date in the pivot and choose Group. The dates must be real dates, not text."
     },
     {
       "id": "7.a12",

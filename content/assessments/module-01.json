@@ -74,15 +74,15 @@
       "id": "1.a6",
       "type": "mcq",
       "lesson": "1.5",
-      "question": "You press Ctrl+End on a sheet that visibly ends at row 40, and Excel jumps to row 9,312. What does that tell you?",
+      "question": "What does pressing Ctrl+End do?",
       "options": [
-        "The file is corrupt",
-        "There is data below row 40 you cannot see",
-        "Ctrl+End always goes to the last row of the sheet",
-        "Excel still thinks cells down to row 9,312 were used at some point"
+        "Takes you to the last row of the sheet",
+        "Takes you to the end of the current row",
+        "Closes the workbook",
+        "Takes you to the last cell that Excel considers used"
       ],
       "correct": 3,
-      "explanation": "Ctrl+End goes to the last cell of the USED range, which remembers cells that once held data or formatting even after you cleared them. It is the usual reason a small sheet becomes a huge file - delete those rows entirely and save to reset it."
+      "explanation": "Ctrl+End goes to the bottom-right corner of the used area. If it lands far below your data, stray formatting or old entries are making the file larger."
     },
     {
       "id": "1.a7",
@@ -116,9 +116,9 @@
       "id": "1.a9",
       "type": "truefalse",
       "lesson": "1.1",
-      "question": "A modern Excel worksheet holds just over 65,000 rows.",
-      "correct": false,
-      "explanation": "It holds 1,048,576 rows and 16,384 columns. Worth knowing because it tells you when you have outgrown Excel - a dataset approaching that limit belongs in a database, and the file will be painful long before you reach it."
+      "question": "A modern Excel worksheet has just over a million rows.",
+      "correct": true,
+      "explanation": "A worksheet has 1,048,576 rows. Older versions stopped at about 65,000."
     },
     {
       "id": "1.a10",

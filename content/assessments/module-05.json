@@ -122,15 +122,15 @@
       "id": "5.a9",
       "type": "mcq",
       "lesson": "5.4",
-      "question": "What makes INDIRECT risky in a shared workbook?",
+      "question": "Which function looks up a value when the data runs across the top row?",
       "options": [
-        "It is slow",
-        "It needs macros",
-        "It builds a reference from text, so renaming a sheet silently breaks it",
-        "It cannot cross sheets"
+        "TRIM",
+        "HLOOKUP",
+        "COUNTIF",
+        "VLOOKUP"
       ],
-      "correct": 2,
-      "explanation": "Excel updates real references when you rename a sheet, but INDIRECT's reference is just a string, so it becomes #REF! and nothing warned you. Use it only where a dynamic reference is genuinely needed."
+      "correct": 1,
+      "explanation": "HLOOKUP is VLOOKUP turned sideways. It searches the first row and returns a value from a row below."
     },
     {
       "id": "5.a10",
@@ -178,17 +178,17 @@
     },
     {
       "id": "5.a13",
-      "type": "scenario",
+      "type": "mcq",
       "lesson": "5.3",
-      "question": "Someone asks why your lookups use whole-column references like A:A and whether that is a problem.",
+      "question": "Which function returns the position of a value in a list?",
       "options": [
-        "On large workbooks it forces far more cells to be evaluated, so a bounded range or a Table reference is better",
-        "It is fine and always fastest",
-        "Whole columns do not work in lookups",
-        "It only matters with VLOOKUP"
+        "INDEX",
+        "OFFSET",
+        "CHOOSE",
+        "MATCH"
       ],
-      "correct": 0,
-      "explanation": "Whole-column references are convenient and cost calculation time on large files. A Table reference gives you the convenience without the cost, because it expands to exactly the rows in use."
+      "correct": 3,
+      "explanation": "MATCH gives a number such as 3, and INDEX can then use that position to return a value."
     },
     {
       "id": "5.a14",

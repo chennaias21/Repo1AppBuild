@@ -30,29 +30,27 @@
       "id": "3.a2",
       "type": "formula",
       "lesson": "3.3",
-      "question": "Rates sit across row 1 in B1:F1, quantities down column A in A2:A20. Build the formula for B2 that fills correctly across the whole grid.",
+      "question": "Build a formula that counts the values above 50 in B2:B100.",
       "tokens": [
-        "$A2",
-        "A2",
-        "$B$1",
-        "*",
-        "B$1",
-        "$A$2",
-        "B1"
+        ")",
+        "B2:B100,",
+        "COUNTIF(",
+        "\">50\"",
+        "SUMIF(",
+        "<50"
       ],
       "accept": [
-        "=$A2*B$1",
-        "=B$1*$A2"
+        "=COUNTIF(B2:B100,\">50\")"
       ],
-      "explanation": "Column A is locked with the row free; row 1 is locked with the column free. This two-way grid pattern is the single most useful application of mixed references, and it is the difference between one formula and ninety-five."
+      "explanation": "COUNTIF takes the range and the condition. A condition with an operator goes in quotes."
     },
     {
       "id": "3.a3",
       "type": "truefalse",
       "lesson": "3.2",
-      "question": "If six cells contain data and two of them hold a formula returning \"\", COUNTA returns 6 and COUNTBLANK returns 2.",
+      "question": "COUNT counts the cells that contain numbers, while COUNTA counts every cell that is not empty.",
       "correct": true,
-      "explanation": "Both are right at once, which surprises people. COUNTA counts anything that is not truly empty, including a formula returning an empty string; COUNTBLANK also counts that empty string as blank. They are not complementary, and assuming they are produces totals that do not reconcile."
+      "explanation": "Use COUNT for numeric data and COUNTA to count names or any other entries."
     },
     {
       "id": "3.a4",
@@ -84,31 +82,31 @@
     },
     {
       "id": "3.a6",
-      "type": "decision",
+      "type": "mcq",
       "lesson": "3.5",
-      "question": "You need to total amounts matching three conditions at once. SUMIF or SUMIFS?",
+      "question": "Which function totals amounts that match several conditions at once?",
       "options": [
-        "SUMIF with the criteria joined by &",
-        "SUMIF repeated three times and added",
-        "SUMIFS - it takes multiple criteria pairs",
-        "Either works"
+        "SUMIF",
+        "COUNTIF",
+        "SUM",
+        "SUMIFS"
       ],
-      "correct": 2,
-      "explanation": "SUMIF handles exactly one condition. SUMIFS takes up to 127 criteria pairs and is the one to default to - using SUMIFS even for a single condition keeps the argument order consistent across your workbook."
+      "correct": 3,
+      "explanation": "SUMIFS takes pairs of range and condition, one pair for each condition. SUMIF handles only one."
     },
     {
       "id": "3.a7",
-      "type": "scenario",
+      "type": "mcq",
       "lesson": "3.6",
-      "question": "A commission rate used in forty formulas changes from 5% to 6%. The rate was typed into each formula. What went wrong, and what prevents it?",
+      "question": "A commission rate is typed into forty formulas, and the rate changes. What is the better way to build them?",
       "options": [
-        "Nothing - updating forty formulas is normal",
-        "The rate should have been formatted as a percentage",
-        "The formulas needed absolute references",
-        "Hard-coding. Put the rate in one named cell and reference it"
+        "Copy the formula to a new sheet",
+        "Format the rate as a percentage",
+        "Put the rate in one cell and refer to that cell",
+        "Type the rate again each time"
       ],
-      "correct": 3,
-      "explanation": "Any number appearing in more than one formula belongs in a labelled cell. A rate change then becomes one edit that cannot be applied partially - which is the real risk, because updating 29 of 40 produces a file that is quietly wrong rather than obviously broken."
+      "correct": 2,
+      "explanation": "With one rate cell, you edit one number and every formula updates. Typing a value into a formula is called hard-coding."
     },
     {
       "id": "3.a8",
@@ -168,9 +166,9 @@
       "id": "3.a12",
       "type": "truefalse",
       "lesson": "3.3",
-      "question": "Pressing F9 while editing a reference cycles through the four locking combinations.",
-      "correct": false,
-      "explanation": "F4 is the one that cycles A1, $A$1, A$1, $A1, then back. F9 evaluates the selected part of a formula instead. Press F4 repeatedly rather than typing dollar signs - it is faster and avoids the mis-typed `$A1$` that Excel rejects."
+      "question": "Pressing F4 while editing a cell reference adds or removes its $ signs.",
+      "correct": true,
+      "explanation": "Each press cycles through $A$1, A$1, $A1 and A1, so you can lock rows, columns or both."
     },
     {
       "id": "3.a13",
@@ -188,31 +186,31 @@
     },
     {
       "id": "3.a14",
-      "type": "scenario",
+      "type": "mcq",
       "lesson": "3.1",
-      "question": "A report has been quietly wrong for four months. Which habit would most likely have caught it?",
+      "question": "Which shortcut shows every formula on the sheet instead of the results?",
       "options": [
-        "Printing it monthly",
-        "Saving more often",
-        "Using a larger font",
-        "Pressing Ctrl+` to show every formula and scanning for typed-over cells"
+        "Ctrl+Shift+F",
+        "Ctrl+F",
+        "Ctrl+` (the key above Tab)",
+        "F9"
       ],
-      "correct": 3,
-      "explanation": "Ctrl+` reveals the whole sheet as formulas, and a cell holding a hard number where its neighbours hold formulas stands out immediately. That is the classic failure: someone typed over one formula to 'fix' a figure."
+      "correct": 2,
+      "explanation": "It makes numbers that were typed over a formula easy to spot. Press it again to switch back."
     },
     {
       "id": "3.a15",
       "type": "mcq",
       "lesson": "3.4",
-      "question": "Why does ROUND matter for currency when formatting already shows two decimals?",
+      "question": "Why use ROUND on money when the format already shows two decimals?",
       "options": [
-        "Formatting only hides the extra decimals, so totals can differ by a few paise from the displayed figures",
-        "It does not",
-        "ROUND is faster to calculate",
-        "Currency format requires it"
+        "ROUND makes the file smaller",
+        "Formatting rounds the stored value",
+        "Formatting only changes the display, so totals can differ slightly from the figures shown",
+        "ROUND is required for currency"
       ],
-      "correct": 0,
-      "explanation": "Twenty rows each hiding a third decimal can make a total that disagrees with the sum of what is on screen. Where the figure is money that someone will reconcile, round the value rather than the display."
+      "correct": 2,
+      "explanation": "A cell can show 5.13 while holding 5.134. ROUND changes the stored value, so what you see is what is added."
     }
   ]
 }

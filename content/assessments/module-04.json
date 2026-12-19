@@ -38,15 +38,15 @@
       "id": "4.a2",
       "type": "mcq",
       "lesson": "4.2",
-      "question": "You are writing a seventh nested IF. What does that suggest?",
+      "question": "What is a good alternative to a long nested IF for assigning grade bands?",
       "options": [
-        "A lookup table with VLOOKUP or XLOOKUP is the right structure",
-        "Use IFS instead",
-        "Nest more carefully",
-        "Split it over two cells"
+        "A lookup table with approximate match",
+        "A longer nested IF",
+        "Typing the grades by hand",
+        "A macro"
       ],
       "correct": 0,
-      "explanation": "Beyond three or four levels, the logic is really a table of bands - and a table can be read, changed and audited by someone who does not write formulas. IFS flattens the syntax but keeps the rules locked inside the formula."
+      "explanation": "A band table keeps the rules in one place. You edit the table instead of rewriting formulas."
     },
     {
       "id": "4.a3",
@@ -102,9 +102,9 @@
       "id": "4.a7",
       "type": "truefalse",
       "lesson": "4.6",
-      "question": "SUBSTITUTE is case-sensitive.",
+      "question": "=PROPER(\"anil KUMAR\") returns Anil Kumar.",
       "correct": true,
-      "explanation": "SUBSTITUTE(\"Ltd\",\"ltd\",\"Limited\") finds nothing, because the case differs. REPLACE, by contrast, works by position and ignores content entirely - use SUBSTITUTE when you know the text, REPLACE when you know where it sits."
+      "explanation": "PROPER capitalises the first letter of each word and makes the rest lower case."
     },
     {
       "id": "4.a8",
@@ -156,39 +156,39 @@
     },
     {
       "id": "4.a11",
-      "type": "decision",
+      "type": "mcq",
       "lesson": "4.2",
-      "question": "Grading into five bands by score. Nested IFs or a lookup table with approximate match?",
+      "question": "Which function returns TRUE if at least one of its conditions is true?",
       "options": [
-        "IFS - it is cleaner than nesting",
-        "Nested IFs - they are self-contained",
-        "A lookup table - the bands become data the business owner can change",
-        "Either, it makes no difference"
+        "OR",
+        "NOT",
+        "AND",
+        "IFERROR"
       ],
-      "correct": 2,
-      "explanation": "Both work, but only one lets the policy change without editing a formula. Put the bands in a labelled table and anyone can adjust a threshold; bury them in a formula and every change needs you."
+      "correct": 0,
+      "explanation": "OR needs only one true condition. AND needs all of them to be true."
     },
     {
       "id": "4.a12",
       "type": "truefalse",
       "lesson": "4.1",
-      "question": "A blank cell is ignored by a comparison like `=IF(B2>100,...)`, so that row is skipped.",
-      "correct": false,
-      "explanation": "It is not skipped - blank evaluates as 0, which is fine for a greater-than test and dangerous for a less-than one - an empty cell passes `<100` and quietly joins your result set. Test for the blank explicitly when it could mean 'not yet known'."
+      "question": "Excel treats a blank cell as 0 in a comparison, so =IF(B2<20,\"Review\",\"OK\") flags blank cells as Review.",
+      "correct": true,
+      "explanation": "A blank is not skipped. Test for it first, for example with =IF(B2=\"\",\"\",...)."
     },
     {
       "id": "4.a13",
-      "type": "scenario",
+      "type": "mcq",
       "lesson": "4.4",
-      "question": "A report shows #N/A in thirty rows and the manager wants it to look clean. What is the right response?",
+      "question": "A report shows #N/A in many rows. What should you do first?",
       "options": [
-        "Wrap every lookup in IFERROR and move on",
-        "Format the error text white",
-        "Delete the thirty rows",
-        "Find out why thirty rows do not match, then handle the genuine misses with IFNA"
+        "Format the errors in white",
+        "Wrap every lookup in IFERROR",
+        "Find out why those lookups do not match",
+        "Delete the rows"
       ],
-      "correct": 3,
-      "explanation": "#N/A is information - thirty unmatched records usually means a data problem worth knowing about. Hide it first and you ship a clean-looking report built on thirty gaps."
+      "correct": 2,
+      "explanation": "A lot of #N/A usually means spaces, text-numbers or missing items. Fix the cause first, then handle genuine misses with IFNA."
     },
     {
       "id": "4.a14",

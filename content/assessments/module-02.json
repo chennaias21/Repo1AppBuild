@@ -130,15 +130,15 @@
       "id": "2.a10",
       "type": "mcq",
       "lesson": "2.4",
-      "question": "Which number format shows a negative value in red with brackets?",
+      "question": "How can you show negative numbers in red inside brackets?",
       "options": [
-        "A custom format with a section after the first semicolon",
-        "Accounting only",
-        "Currency only",
-        "Conditional formatting only"
+        "Colour each cell by hand",
+        "Apply a custom number format such as #,##0;[Red](#,##0)",
+        "Use the Currency format only",
+        "Use the Accounting format only"
       ],
-      "correct": 0,
-      "explanation": "A custom format has up to four sections separated by semicolons: positive;negative;zero;text. `#,##0;[Red](#,##0)` handles the first two. Knowing the semicolon structure unlocks most of what custom formats can do."
+      "correct": 1,
+      "explanation": "A custom format has sections for positive and negative numbers. The stored values do not change."
     },
     {
       "id": "2.a11",
@@ -150,17 +150,17 @@
     },
     {
       "id": "2.a12",
-      "type": "scenario",
+      "type": "mcq",
       "lesson": "2.5",
-      "question": "A colleague's sheet uses eight colours, four fonts and three border styles, and nobody can see the numbers that matter. What is the fix?",
+      "question": "A sheet uses eight colours, four fonts and three border styles, and the key numbers are hard to see. What is the fix?",
       "options": [
-        "More colour to highlight the key figures",
-        "Remove formatting until only meaning-bearing emphasis remains",
-        "Increase the font size throughout",
-        "Merge the headers"
+        "Add more colour to the key figures",
+        "Merge the headers",
+        "Increase the font size everywhere",
+        "Remove formatting until only meaningful emphasis is left"
       ],
-      "correct": 1,
-      "explanation": "Formatting is a signal, and signal only works against a quiet background. If everything is emphasised, nothing is. One accent colour used consistently beats eight used decoratively."
+      "correct": 3,
+      "explanation": "Formatting should guide the reader. When everything is highlighted, nothing stands out."
     },
     {
       "id": "2.a13",
