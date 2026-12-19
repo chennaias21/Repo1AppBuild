@@ -106,21 +106,23 @@ export default function AssessmentRunner({
           aria-label="Assessment result"
           role="status"
         >
-          <p className="text-xs font-bold uppercase tracking-wider text-muted">{outcome.passed ? "Passed" : "Not passed yet"}</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-muted">{outcome.passed ? "Passed" : "Below the pass mark for now"}</p>
           <p className="mt-2 text-4xl font-bold text-heading">
             {outcome.score}/{outcome.total} <span className="text-lg font-semibold text-muted">{pct}%</span>
           </p>
           <p className="mt-2">
             {outcome.passed
               ? `You needed ${outcome.passRequires} correct (${outcome.passMark}%). Well done.`
-              : `You needed ${outcome.passRequires} correct (${outcome.passMark}%). Check the answers you missed and the lessons they point to, then retake it. There is no limit on retakes, and a full score is always possible.`}
+              : `You needed ${outcome.passRequires} correct (${outcome.passMark}%). Check the answers you missed and the lessons they point to, then retake it. You can also carry on with the course and return to this later. There is no limit on retakes, and a full score is always possible.`}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-4">
             <button type="button" onClick={retake} className="rounded-lg border-2 border-primary px-5 py-2.5 font-semibold text-primary hover:bg-surface">
               Retake assessment
             </button>
-            {outcome.passed && nextHref && (
-              <Link href={nextHref} className="rounded-xl bg-cta px-5 py-2.5 font-semibold text-cta-ink hover:brightness-110">Continue →</Link>
+            {nextHref && (
+              <Link href={nextHref} className="rounded-xl bg-cta px-5 py-2.5 font-semibold text-cta-ink hover:brightness-110">
+                {outcome.passed ? "Continue →" : "Carry on, and come back later →"}
+              </Link>
             )}
           </div>
           {missedLessons.length > 0 && (

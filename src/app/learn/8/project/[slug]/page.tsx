@@ -49,9 +49,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   const frontmatter = readFrontmatter("projects", project.file);
   const doc = locked ? null : await loadDocument("projects", project.file, { hideSolution: !entitlement.fullProjects });
-  const datasets = (frontmatter?.datasets ?? [])
-    .map((name) => `starter/${name}.xlsx`)
-    .filter((f) => fs.existsSync(path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "files", f)));
+  // The project's own starter workbook (with the problems the brief describes) wins; shared datasets are the fallback.
+  const exists = (f: string) => fs.existsSync(path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "files", f));
+  const datasets = frontmatter?.starterFile && exists(frontmatter.starterFile)
+    ? [frontmatter.starterFile]
+    : (frontmatter?.datasets ?? []).map((name) => `starter/${name}.xlsx`).filter(exists);
 
   return (
     <div className="container-page grid gap-8 py-8 pb-24 lg:grid-cols-[18rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)_13rem]">

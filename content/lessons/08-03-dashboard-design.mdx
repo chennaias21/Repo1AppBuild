@@ -176,7 +176,7 @@ Plan — not build — a sales dashboard for a national sales director who revie
 
 <Dataset name="Sales_Transactions" starter="starter/08-03-dashboard-design.xlsx">
 
-Available fields: `OrderID`, `Date`, `Region`, `Salesperson`, `Product`, `Category`, `Units`, `UnitPrice`, `Revenue`, `Cost`, `CustomerSegment`, `PaymentStatus`
+Available fields: `OrderID`, `Date`, `Region`, `Salesperson`, `CustID`, `Product`, `Category`, `Units`, `UnitPrice`, `Cost`, `PaymentStatus`. Revenue is `Units × UnitPrice`, which you add as a calculated column.
 
 </Dataset>
 
@@ -213,7 +213,7 @@ Sheets: Dashboard (green) · Pivots (blue) · Working (blue) · RawData (grey) �
 
 <Why>
 
-**Step 3 is the hardest task here and the most useful.** Excluding a metric feels like leaving work undone, but `CustomerSegment` breakdowns and `Units` by product are analyst questions, not weekly-review questions — no decision follows from them at this cadence. Putting them on a detail sheet keeps them available without spending headline space. The discipline of *writing down* why something is excluded stops you quietly adding it back.
+**Step 3 is the hardest task here and the most useful.** Excluding a metric feels like leaving work undone, but customer-segment breakdowns and `Units` by product are analyst questions, not weekly-review questions — no decision follows from them at this cadence. Putting them on a detail sheet keeps them available without spending headline space. The discipline of *writing down* why something is excluded stops you quietly adding it back.
 
 **Step 2's requirement to name the action is the real test.** "Revenue MTD → if below target, reallocate effort to the underperforming region" passes. "Average order value" usually doesn't — it's interesting, but at a weekly review nobody acts on it. A metric with no action attached is decoration, and Meera's eighteen charts were mostly that.
 
