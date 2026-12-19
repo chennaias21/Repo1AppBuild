@@ -228,42 +228,42 @@ Sorting throws a visible error, which is helpful. Filtering and pivot tables ret
 
 export const quiz = [
   {
-    id: "2.5.q1",
-    type: "mcq",
-    question: "You need a report title centred across columns A to F without breaking sorting or filtering. What do you use?",
-    options: [
-      "Merge & Center",
-      "Center Across Selection",
-      "Increase Indent until it looks centred",
-      "Wrap Text"
+    "id": "2.5.q1",
+    "type": "mcq",
+    "question": "How should a column of numbers be aligned?",
+    "options": [
+      "Left-aligned",
+      "Justified",
+      "Centred",
+      "Right-aligned"
     ],
-    correct: 1,
-    explanation: "Found at Ctrl+1 → Alignment → Horizontal. The result is visually identical to Merge & Center, but the cells remain separate and individually addressable — so sorting, filtering, pivot tables, lookups and keyboard navigation all keep working. There is essentially no working spreadsheet where Merge & Center is the better choice."
+    "correct": 3,
+    "explanation": "Right alignment lines up the digits so you can compare amounts at a glance. Excel does this by default, so do not override it."
   },
   {
-    id: "2.5.q2",
-    type: "decision",
-    question: "You're formatting a 12-column dataset for a leadership review. A colleague suggests a different fill colour per column to help distinguish them. Do you agree?",
-    options: [
-      "No — colour should carry meaning, and twelve fills means nothing stands out",
-      "Yes, it makes the columns easier to tell apart",
-      "Yes, but only use pale shades",
-      "Only for the numeric columns"
+    "id": "2.5.q2",
+    "type": "mcq",
+    "question": "Why is Merge & Center a poor choice inside a data table?",
+    "options": [
+      "It deletes the formulas",
+      "It makes the font smaller",
+      "Merged cells break sorting and filtering",
+      "It changes the file format"
     ],
-    correct: 0,
-    explanation: "Formatting exists to reduce the reader's effort, and twelve fills does the opposite — with everything emphasised, nothing is, and the eye has no anchor. Colour should be informative: a red fill for values breaching a threshold, green for targets met. To distinguish columns, use a clear header band, correct alignment by data type, adequate spacing and freeze panes. If two or three columns genuinely matter more, give those a single light tint."
+    "correct": 2,
+    "explanation": "Merged cells confuse sorting, filtering and pivot tables. Use Center Across Selection for titles instead."
   },
   {
-    id: "2.5.q3",
-    type: "scenario",
-    question: "A column of numbers shows ##### and a colleague says the data is corrupted. Is it?",
-    options: [
-      "Yes — the values need re-entering",
-      "No — the column is too narrow to display the number; AutoFit it",
-      "Yes — the cells are formatted as Text",
-      "No — but the formulas need recalculating"
+    "id": "2.5.q3",
+    "type": "mcq",
+    "question": "What does Wrap Text do?",
+    "options": [
+      "Makes the text bold",
+      "Cuts off the extra text",
+      "Shows long text on several lines inside the cell",
+      "Moves the text to the next cell"
     ],
-    correct: 1,
-    explanation: "##### means the column can't fit the number, and Excel deliberately refuses to truncate numbers because showing 640 when the value is 640000 would be dangerously misleading. Note this only happens to numbers and dates — text simply spills or clips, which is why you'll never see it on a name column. Double-click the right border of the column header, or press Alt+H+O+I."
+    "correct": 2,
+    "explanation": "Wrap Text keeps the column width as it is and makes the row taller, so all of the text stays visible."
   }
-]
+];

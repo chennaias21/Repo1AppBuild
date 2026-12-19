@@ -187,40 +187,40 @@ export const quiz = [
   {
     "id": "1.2.q1",
     "type": "mcq",
-    "question": "Which part of the Excel window shows what a cell really contains, rather than what it displays?",
+    "question": "Which part of the Excel window shows what a cell really contains, such as a formula?",
     "options": [
-      "Name Box",
-      "Status Bar",
-      "Formula Bar",
-      "Ribbon"
+      "The Ribbon",
+      "The Formula Bar",
+      "The Status Bar",
+      "The Name Box"
     ],
-    "correct": 2,
-    "explanation": "The cell shows the formatted result; the formula bar shows the underlying content. This distinction causes most beginner confusion — a \"number\" that won't add up is usually text with a trailing space, and the formula bar is the only place that's visible. The Name Box shows the address, not the contents."
+    "correct": 1,
+    "explanation": "A cell shows its result, but the Formula Bar shows what is actually stored in it. Check it whenever a number looks wrong."
   },
   {
     "id": "1.2.q2",
     "type": "mcq",
-    "question": "You're at cell A1 on a sheet with data down to row 5,000. Name the two keystrokes that take you to the last used cell and then back to A1.",
+    "question": "You select a few cells that contain numbers. Where can you see their sum without writing a formula?",
     "options": [
-      "Ctrl+End, then Ctrl+Home",
-      "Ctrl+Down, then Ctrl+Up",
-      "Page Down, then Page Up",
-      "Ctrl+Shift+End, then Ctrl+Shift+Home"
+      "In the Status Bar at the bottom of the window",
+      "In the Quick Access Toolbar",
+      "In the Ribbon",
+      "In the Name Box"
     ],
     "correct": 0,
-    "explanation": "Ctrl+End goes to the bottom-right of the used range; Ctrl+Home returns to A1. Ctrl+End is also your file-size diagnostic — if it lands far beyond the visible data, stray formatting or entries are bloating the file, which is the usual cause of an Excel workbook being mysteriously slow."
+    "explanation": "The Status Bar shows the Sum, Average and Count of the selected cells. It is a quick check that needs no formula."
   },
   {
     "id": "1.2.q3",
-    "type": "decision",
-    "question": "You need Conditional Formatting but can't remember which ribbon tab it's on. What do you do?",
+    "type": "mcq",
+    "question": "You are at cell A1 of a long sheet. Which shortcut jumps to the last cell that contains data?",
     "options": [
-      "Press Alt+Q and type \"conditional\"",
-      "Click through all seven tabs until you find it",
-      "Right-click the cell and look for it in the context menu",
-      "Memorise the tab locations for the commands you use"
+      "Ctrl+Shift+Home",
+      "Page Down",
+      "Ctrl+Home",
+      "Ctrl+End"
     ],
-    "correct": 0,
-    "explanation": "Excel has over 1,500 commands, so memorising tab locations is a losing strategy — learning the search box once beats it permanently. Alt+Q finds and launches the command directly. As a bonus, pressing Alt alone labels every ribbon button with a key letter, which is how you discover shortcuts by using the ribbon rather than reading a list."
+    "correct": 3,
+    "explanation": "Ctrl+End goes to the bottom-right cell of the used area. Ctrl+Home brings you back to A1."
   }
 ];

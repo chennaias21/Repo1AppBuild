@@ -228,41 +228,41 @@ Step 1: about 3.8% · Step 2: about −2.4% — the bonus pool alone exceeds the
 export const quiz = [
   {
     "id": "7.9.q1",
-    "type": "decision",
-    "question": "You need to see total cost at hike percentages of 4%, 6%, 8%, 10% and 12%. What's the right tool?",
+    "type": "mcq",
+    "question": "Which tool finds the input value needed to reach a target result?",
     "options": [
-      "A one-variable Data Table",
-      "Goal Seek, run five times",
-      "Scenario Manager with five scenarios",
-      "Five copies of the model on separate sheets"
+      "Goal Seek",
+      "Scenario Manager",
+      "Data Table",
+      "Forecast Sheet"
     ],
     "correct": 0,
-    "explanation": "A Data Table evaluates the formula across a whole list of input values in one step, so all five results appear together and update if the model changes. Goal Seek works backwards from a target to one input and overwrites it each time — running it five times loses each prior answer. Scenario Manager suits complete sets of assumptions changing together, not one input varying across a range."
+    "explanation": "Goal Seek works backwards from a result you want to the one input that produces it."
   },
   {
     "id": "7.9.q2",
     "type": "mcq",
-    "question": "Total cost is calculated in B5 and depends on the hike percentage in B2. Which Goal Seek entries find the hike that produces a total cost of exactly 5,300,000?",
+    "question": "Total cost is in B5 and depends on the hike % in B2. Which Goal Seek entries find the hike that gives a total of 5,300,000?",
     "options": [
+      "Set cell: B5 · To value: 5300000 · By changing cell: B2",
       "Set cell: B2 · To value: 5300000 · By changing cell: B5",
-      "Set cell: B5 · To value: 5300000 · By changing cell: B5",
       "Set cell: B2 · To value: 5300000 · By changing cell: B2",
-      "Set cell: B5 · To value: 5300000 · By changing cell: B2"
+      "Set cell: B5 · To value: 5300000 · By changing cell: B5"
     ],
-    "correct": 3,
-    "explanation": "Set cell must contain the formula whose result you're fixing; By changing cell must be a plain value that formula depends on, never another formula. Note B2's original value before running it — Goal Seek overwrites the input permanently and only an immediate Ctrl+Z recovers it."
+    "correct": 0,
+    "explanation": "Set cell holds the formula you want to reach a target. By changing cell must be a plain input that the formula depends on."
   },
   {
     "id": "7.9.q3",
-    "type": "scenario",
-    "question": "Your Forecast Sheet projects revenue of ₹42 lakh for next March. Leadership asks you to commit to that figure. What's the honest response?",
+    "type": "mcq",
+    "question": "Which tool stores several sets of assumptions, such as best, expected and worst case, so you can switch between them?",
     "options": [
-      "Confirm it — Excel's forecast uses a statistical model",
-      "Present the confidence interval instead, and note the forecast extrapolates past pattern only",
-      "Recalculate with more historical data to get a firmer number",
-      "Say the figure is unreliable and withdraw it"
+      "Goal Seek",
+      "Scenario Manager",
+      "Flash Fill",
+      "Text to Columns"
     ],
     "correct": 1,
-    "explanation": "A forecast is an extrapolation of past pattern with a stated uncertainty range, and the range widens further out because each projected point inherits the uncertainty of the ones before it. It has no knowledge of a price change, a lost client or a new competitor. Quoting the single line as a commitment implies a precision it doesn't have — presenting the bounds is both honest and more useful, because the width of the interval is itself information. Option 4 overcorrects: the forecast is genuinely informative, just not a promise."
+    "explanation": "Scenario Manager saves each set of input values under a name, so you can compare outcomes side by side."
   }
 ];

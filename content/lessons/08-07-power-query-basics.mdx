@@ -224,36 +224,42 @@ Step 6: roughly eight steps · Step 7: yes, all steps re-run on the new rows · 
 
 export const quiz = [
   {
-    id: "8.7.q1",
-    type: "mcq",
-    question: "You manually correct a department name in the Table that Power Query loaded, then refresh the query. What happens to your correction?",
-    options: [
-      "It is preserved — Power Query merges changes",
-      "It is discarded; the refresh rebuilds the output from the source through the recorded steps",
-      "The refresh fails with a conflict warning",
-      "It is preserved only if the workbook has been saved"
+    "id": "8.7.q1",
+    "type": "mcq",
+    "question": "What is Power Query mainly used for?",
+    "options": [
+      "Checking spelling",
+      "Drawing charts",
+      "Printing reports",
+      "Importing and cleaning data, and repeating the steps with one click"
     ],
-    correct: 1,
-    explanation: "A refresh replaces the loaded output entirely, re-running every Applied Step against the current source. Manual edits to the output are silently lost. The rule is absolute: all cleaning belongs inside the query. If you want to fix something in the output, that's a step missing from the query — add it there instead."
+    "correct": 3,
+    "explanation": "Power Query records each cleaning step. Next month you refresh instead of cleaning the data by hand again."
   },
   {
-    id: "8.7.q2",
-    type: "truefalse",
-    question: "A From Folder import can combine files with different column layouts, matching them by header name.",
-    correct: false,
-    explanation: "Every file must have the same columns in the same order with the same names. One file with a renamed or extra column will error or produce blanks — which is exactly what happened to Gopal when a region changed \"Revenue\" to \"Total Revenue\". The practical consequence is that this approach creates a dependency on whoever supplies your files, so send them a template and tell them not to change the headers."
+    "id": "8.7.q2",
+    "type": "mcq",
+    "question": "Where do you start Power Query in Excel?",
+    "options": [
+      "Review → Check Workbook",
+      "Insert → Pivot Table",
+      "Home → Find & Select",
+      "Data → Get Data"
+    ],
+    "correct": 3,
+    "explanation": "Get Data lets you import from a workbook, a CSV, a folder and many other sources."
   },
   {
-    id: "8.7.q3",
-    type: "decision",
-    question: "A monthly report needs the same twenty minutes of cleaning every time — trim, fix dates, remove two columns, drop blanks. Do it by hand or build a query?",
-    options: [
-      "Build a Power Query with the steps recorded once",
-      "Do it by hand — twenty minutes is quicker than learning the tool",
-      "Record a macro of the manual cleaning steps instead",
-      "Write formulas on a working sheet that reference the raw paste"
+    "id": "8.7.q3",
+    "type": "mcq",
+    "question": "Next month the source file has new data. How do you update the cleaned table?",
+    "options": [
+      "Run the steps again by hand",
+      "Copy and paste the table",
+      "Refresh the query",
+      "Rebuild the query"
     ],
-    correct: 0,
-    explanation: "Twenty minutes monthly is four hours a year, and the query replaces it with one keystroke. Option 4 is a genuine alternative and works well for lighter cleaning, but it needs the raw paste to land in exactly the same shape each time. A macro (option 3) records clicks rather than a data pipeline and breaks when row counts change. The real cost of Power Query is the dependency on consistent source structure — worth accepting, but worth stating to whoever sends you the file."
+    "correct": 2,
+    "explanation": "The recorded steps run again on the new data. Refresh All updates every query and pivot at once."
   }
-]
+];

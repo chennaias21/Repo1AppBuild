@@ -200,31 +200,42 @@ Step 1: typically 8–10 pages, split columns, headers only on page 1 · Step 7:
 
 export const quiz = [
   {
-    id: "2.6.q1",
-    type: "mcq",
-    question: "Your 200-row report prints across 6 pages, but only page 1 has column headers. Which setting fixes this?",
-    options: ["Scale to Fit", "Print Titles", "Print Area", "Margins"],
-    correct: 1,
-    explanation: "Page Layout → Print Titles → Rows to repeat at top → $1:$1 prints the header row at the top of every page. The same dialog has Columns to repeat at left, which matters on wide reports where a second page-width would otherwise show figures with no identifying column attached."
-  },
-  {
-    id: "2.6.q2",
-    type: "truefalse",
-    question: "\"Fit Sheet on One Page\" is the best scaling option for a 250-row dataset.",
-    correct: false,
-    explanation: "It compresses both width and height onto a single sheet, which on 250 rows means shrinking to roughly 15% and producing text around 2pt — technically one page, practically illegible. Use Width: 1 page with Height: Automatic, which fits the columns horizontally and lets the report run as many pages as it needs."
-  },
-  {
-    id: "2.6.q3",
-    type: "scenario",
-    question: "A colleague asks you to print a 28-column raw data export \"so the team can review it in the meeting\". What do you do?",
-    options: [
-      "Set it up as well as possible and print it — the request is clear",
-      "Push back and offer a summary, because 28 columns on one page width is unreadable in a meeting",
-      "Print it in portrait across multiple pages so the text stays large",
-      "Export it as a PDF instead, which handles wide data better"
+    "id": "2.6.q1",
+    "type": "mcq",
+    "question": "Your report prints on 6 pages but only page 1 shows the column headings. Which setting fixes this?",
+    "options": [
+      "Print Area",
+      "Margins",
+      "Print Titles (Rows to repeat at top)",
+      "Gridlines"
     ],
-    correct: 1,
-    explanation: "Twenty-eight columns squeezed to one page width produces text too small to read, and even done well it's several pages of dense raw data nobody will work through live. A pivot table showing the three or four dimensions that need discussing, or a one-page dashboard, serves the actual purpose. Send the Excel file for anyone needing detail. The instinct worth developing: when printing is hard, it's usually because the output is wrong, not the print settings."
+    "correct": 2,
+    "explanation": "Print Titles repeats the heading row at the top of every printed page."
+  },
+  {
+    "id": "2.6.q2",
+    "type": "mcq",
+    "question": "Your sheet is too wide for one page. Which setting shrinks it to one page wide?",
+    "options": [
+      "Fit All Columns on One Page",
+      "Show Gridlines",
+      "Print Area",
+      "Page Break Preview"
+    ],
+    "correct": 0,
+    "explanation": "Scaling to one page wide keeps all columns together, while the number of pages tall can still grow."
+  },
+  {
+    "id": "2.6.q3",
+    "type": "mcq",
+    "question": "Which setting prints only a selected part of the sheet?",
+    "options": [
+      "Print Titles",
+      "Orientation",
+      "Print Area",
+      "Scaling"
+    ],
+    "correct": 2,
+    "explanation": "Select the cells, then choose Print Area → Set Print Area. Excel then prints only that block."
   }
-]
+];

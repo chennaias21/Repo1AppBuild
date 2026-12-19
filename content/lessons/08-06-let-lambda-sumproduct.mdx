@@ -294,40 +294,40 @@ export const quiz = [
   {
     "id": "8.6.q1",
     "type": "mcq",
-    "question": "Which LET formula defines profit as SUM(Rev) minus SUM(Cost), then returns 10% of profit if it exceeds 500000, otherwise 5%?",
+    "question": "What does LET do in a formula?",
     "options": [
-      "=LET(profit,SUM(Rev)-SUM(Cost),IF(profit>500000,profit*0.05,profit*0.1))",
-      "=LET(profit,SUM(Rev),IF(profit>500000,profit*0.1,profit*0.05))",
-      "=LET(profit,SUM(Rev)-SUM(Cost),IF(profit>500000,profit*0.1,profit*0.05))",
-      "=LET(profit,SUM(Rev)-SUM(Cost),IF(profit<500000,profit*0.1,profit*0.05))"
+      "Locks a cell so it cannot be edited",
+      "Lists the unique values",
+      "Loads data from another file",
+      "Gives a name to part of a calculation so you can reuse it"
     ],
-    "correct": 2,
-    "explanation": "LET takes pairs of name and value, then one final expression that must be the result — ending on a bare name gives #VALUE!. Beyond readability, each name is evaluated once, so an expensive lookup defined as a LET name runs a single time instead of once per mention."
+    "correct": 3,
+    "explanation": "LET makes a long formula easier to read, and Excel works out each named part only once."
   },
   {
     "id": "8.6.q2",
-    "type": "decision",
-    "question": "You need the total of Units × UnitPrice for rows where Region is \"North\", and there is no Revenue column. Which function?",
+    "type": "mcq",
+    "question": "B2:B4 holds 2, 3 and 4. C2:C4 holds 10, 20 and 30. What does =SUMPRODUCT(B2:B4,C2:C4) return?",
     "options": [
-      "SUMPRODUCT — it can multiply two columns inside a conditional total",
-      "SUMIFS, pointing at the Units column",
-      "SUMIF with a helper column added first",
-      "A pivot table with a calculated field"
+      "90",
+      "24",
+      "200",
+      "60"
     ],
-    "correct": 0,
-    "explanation": "SUMIFS can only sum an existing column, and with no Revenue column there's nothing for it to point at. SUMPRODUCT multiplies the two columns row by row and applies the condition in one pass. Option 3 works but adds a column to maintain. Option 4 is the trap from Lesson 7.7 — a calculated field would multiply the summed units by the summed price and return a meaningless number. Use SUMIFS by default; SUMPRODUCT when you need a product of columns."
+    "correct": 2,
+    "explanation": "SUMPRODUCT multiplies matching pairs and adds them: 2×10 + 3×20 + 4×30 = 200. It is ideal for totals such as units × price."
   },
   {
     "id": "8.6.q3",
-    "type": "scenario",
-    "question": "A colleague opens your workbook and every cell using your custom Margin function shows #NAME?. You're on Microsoft 365; they're on Excel 2021. Why?",
+    "type": "mcq",
+    "question": "What does LAMBDA let you do?",
     "options": [
-      "The Name Manager entry didn't save with the file",
-      "LAMBDA requires Microsoft 365 — it doesn't exist in Excel 2021",
-      "They need to enable macros",
-      "The function name conflicts with a built-in"
+      "Create your own reusable function",
+      "Draw a chart",
+      "Import a file",
+      "Lock a sheet"
     ],
-    "correct": 1,
-    "explanation": "LET and LAMBDA both require Microsoft 365; Excel 2021 has dynamic arrays and XLOOKUP but not these. Nothing can rescue it in the file — IFERROR can't help when the function itself is unrecognised. For mixed-version workbooks, write the logic out as a plain formula, or keep the LAMBDA version for your own analysis and distribute a values-only copy. Note that LAMBDA needs no macros, so the file stays a normal .xlsx."
+    "correct": 0,
+    "explanation": "You write the calculation once, give it a name in Name Manager, and then use it like any other function."
   }
 ];

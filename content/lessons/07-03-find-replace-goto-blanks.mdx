@@ -236,34 +236,40 @@ export const quiz = [
   {
     "id": "7.3.q1",
     "type": "mcq",
-    "question": "After selecting blanks with Go To Special, which keystrokes fill every blank with the value from the cell above?",
+    "question": "Which shortcut opens Find & Replace?",
     "options": [
-      "Type =, press the Down arrow, then Ctrl+Enter",
-      "Type =, press the Up arrow, then Ctrl+Enter",
-      "Type =, press the Up arrow, then Enter",
-      "Press the Up arrow, then Ctrl+Enter"
+      "Ctrl+B",
+      "Ctrl+H",
+      "Ctrl+R",
+      "Ctrl+G"
     ],
     "correct": 1,
-    "explanation": "The equals-and-arrow creates a relative reference to the cell directly above, and Ctrl+Enter applies it to every selected blank simultaneously — so the value cascades down the column. Follow with Copy → Paste Values, or the cells hold formulas that break the moment anyone sorts the data."
+    "explanation": "Ctrl+F opens Find and Ctrl+H opens Replace. You can search the sheet or the whole workbook."
   },
   {
     "id": "7.3.q2",
-    "type": "scenario",
-    "question": "You replaced \"HR\" with \"Human Resources\" across a workbook and now some cells read \"CHuman ResourcesIS\". What went wrong?",
+    "type": "mcq",
+    "question": "Which Go To Special option selects every empty cell in a range?",
     "options": [
-      "The replace was applied twice",
-      "Match entire cell contents was not ticked, so HR matched inside longer words",
-      "The workbook needs recalculating",
-      "Wildcards were enabled"
+      "Formulas",
+      "Errors",
+      "Constants",
+      "Blanks"
     ],
-    "correct": 1,
-    "explanation": "Without Match entire cell contents, Find & Replace matches the string anywhere it appears — so HR inside CHRIS gets replaced too. Always tick it when replacing a short string, and click Find All before Replace All to see how many cells will actually change. If the count surprises you, your search is wrong."
+    "correct": 3,
+    "explanation": "Press F5, choose Special and tick Blanks. You can then type or fill all the blank cells at once."
   },
   {
     "id": "7.3.q3",
-    "type": "truefalse",
-    "question": "Go To Special → Blanks will select cells containing \"\" returned by a formula.",
-    "correct": false,
-    "explanation": "A cell holding \"\" from a formula is not blank — it contains an empty text string — so Go To Special skips it, ISBLANK returns FALSE, and COUNTBLANK doesn't count it. This is why a column that looks empty can behave as though it isn't, and it's a common source of \"why won't my fill-blanks work\" confusion. Convert such cells to genuinely empty with Paste Values and a manual delete, or test with =IF(A2=\"\",...) instead."
+    "type": "mcq",
+    "question": "You replace HR with Human Resources and CHRIS becomes CHuman ResourcesIS. Which option prevents this?",
+    "options": [
+      "Match case",
+      "Within: Sheet",
+      "Match entire cell contents",
+      "Look in: Values"
+    ],
+    "correct": 2,
+    "explanation": "Without it, Excel replaces HR wherever the letters appear, even inside other words. Tick this option so only whole cells are changed."
   }
 ];

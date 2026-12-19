@@ -206,36 +206,42 @@ Step 6: the three filtered-out tiles return `#REF!` · Step 8: the plain referen
 
 export const quiz = [
   {
-    id: "7.8.q1",
-    type: "mcq",
-    question: "Why does Excel write GETPIVOTDATA instead of a plain cell reference when you click a pivot cell?",
-    options: [
-      "To make the formula harder to accidentally edit",
-      "Because it fetches the figure by label rather than by position, so it survives the pivot changing shape",
-      "Because pivot cells cannot be referenced directly",
-      "To speed up recalculation on large pivots"
+    "id": "7.8.q1",
+    "type": "mcq",
+    "question": "What is a PivotChart?",
+    "options": [
+      "A chart made from a picture",
+      "A chart linked to a PivotTable that changes when the pivot changes",
+      "A chart that cannot be edited",
+      "A chart that only shows totals"
     ],
-    correct: 1,
-    explanation: "A pivot changes shape whenever the data does — a category disappears and every row below shifts up. A plain =B6 then returns whichever region now occupies that position, a real number attached to the wrong label and with no error. GETPIVOTDATA asks for a named slice, so it either returns the right figure or errors. Pivot cells can be referenced directly; you can turn the behaviour off in PivotTable Analyze → Options."
+    "correct": 1,
+    "explanation": "Filtering or rearranging the pivot updates the chart at once, so one table can drive a whole dashboard."
   },
   {
-    id: "7.8.q2",
-    type: "truefalse",
-    question: "Hiding field buttons on a pivot chart also removes the underlying pivot table's filters.",
-    correct: false,
-    explanation: "Hiding field buttons is purely cosmetic — it removes the grey dropdowns from the chart while the pivot's own filters and slicers keep working exactly as before. Do it on every pivot chart: the buttons are clutter on a dashboard and they let viewers change your chart by accident."
+    "id": "7.8.q2",
+    "type": "mcq",
+    "question": "Which option removes the clutter of field buttons from a PivotChart?",
+    "options": [
+      "Group the chart",
+      "Delete the pivot",
+      "Hide All Field Buttons on Chart",
+      "Turn off the legend"
+    ],
+    "correct": 2,
+    "explanation": "The field buttons are useful while building, but they make a finished chart look untidy. Hiding them does not affect the pivot."
   },
   {
-    id: "7.8.q3",
-    type: "scenario",
-    question: "Your GETPIVOTDATA KPI tiles show #REF! whenever someone uses the Region slicer. What's happening and what's the fix?",
-    options: [
-      "The pivot needs refreshing; add Alt+F5 to your routine",
-      "Filtering removes those labels from the pivot, so GETPIVOTDATA can't find them — wrap each tile in IFERROR",
-      "GETPIVOTDATA doesn't work with slicers; use plain cell references instead",
-      "The slicer needs reconnecting via Report Connections"
+    "id": "7.8.q3",
+    "type": "mcq",
+    "question": "Why does Excel write GETPIVOTDATA when you click a PivotTable cell inside a formula?",
+    "options": [
+      "It makes the file smaller",
+      "It locks the pivot",
+      "It refreshes the pivot",
+      "It finds the value by its name, so it still works if the pivot changes shape"
     ],
-    correct: 1,
-    explanation: "GETPIVOTDATA returns #REF! when its requested label isn't present in the current pivot, and filtering to one region removes the others. Wrap each tile in IFERROR with 0 or \"\" as the fallback, choosing deliberately — 0 keeps the tile summable, \"\" leaves it blank. Option 3 is the wrong lesson to draw: plain references are what caused the misattributed tiles in the first place."
+    "correct": 3,
+    "explanation": "A normal cell reference breaks if rows move. GETPIVOTDATA looks the value up by label, so KPI tiles stay correct."
   }
-]
+];

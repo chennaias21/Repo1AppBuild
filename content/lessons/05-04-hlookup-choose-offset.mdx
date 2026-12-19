@@ -256,34 +256,40 @@ export const quiz = [
   {
     "id": "5.4.q1",
     "type": "mcq",
-    "question": "Why should you generally replace OFFSET with INDEX?",
+    "question": "When do you use HLOOKUP instead of VLOOKUP?",
     "options": [
-      "OFFSET doesn't work in Excel 365",
-      "OFFSET is volatile — it recalculates on every change anywhere in the workbook, making files slow",
-      "OFFSET cannot return a range, only a single cell",
-      "INDEX is easier to type"
+      "When the values to look up run across the top row",
+      "When there are more than 100 rows",
+      "When the data is sorted",
+      "When you need an exact match"
     ],
-    "correct": 1,
-    "explanation": "OFFSET recalculates whenever anything in the workbook changes, regardless of whether its own inputs moved. A handful is harmless; several hundred makes a file slow to the point of being unusable, and nothing in the formula hints at the cause. INDEX returns a reference computed at runtime just as OFFSET does, handles ranges just as well, and is not volatile — so there's rarely a reason to accept the cost."
+    "correct": 0,
+    "explanation": "HLOOKUP is VLOOKUP turned sideways. It searches along the first row and returns a value from a row below."
   },
   {
     "id": "5.4.q2",
-    "type": "truefalse",
-    "question": "INDIRECT can pull a value from a specific cell in a workbook that is currently closed.",
-    "correct": false,
-    "explanation": "INDIRECT requires the source workbook to be open — against a closed file it returns #REF!. It also breaks silently if a referenced sheet is renamed, and it's volatile. Those three limitations together make it a last resort; for combining data across sheets or files, Power Query (Lesson 10.5) is the right tool."
+    "type": "mcq",
+    "question": "What does =CHOOSE(2,\"Low\",\"Medium\",\"High\") return?",
+    "options": [
+      "High",
+      "Low",
+      "2",
+      "Medium"
+    ],
+    "correct": 3,
+    "explanation": "CHOOSE picks the item at the position you give. Position 2 is the second item."
   },
   {
     "id": "5.4.q3",
     "type": "mcq",
-    "question": "A date is in A2. Which formula returns the fiscal quarter for an April-to-March financial year, so April falls in Q1 and January falls in Q4?",
+    "question": "Why should you be careful with OFFSET?",
     "options": [
-      "=\"Q\"&ROUNDUP(MONTH(A2)/3,0)",
-      "=CHOOSE(MONTH(A2),\"Q4\",\"Q4\",\"Q4\",\"Q1\",\"Q1\",\"Q1\",\"Q2\",\"Q2\",\"Q2\",\"Q3\",\"Q3\",\"Q3\")",
-      "=CHOOSE(MONTH(A2),\"Q1\",\"Q1\",\"Q1\",\"Q2\",\"Q2\",\"Q2\",\"Q3\",\"Q3\",\"Q3\",\"Q4\",\"Q4\",\"Q4\")",
-      "=CHOOSE(MONTH(A2),\"Q3\",\"Q3\",\"Q3\",\"Q4\",\"Q4\",\"Q4\",\"Q1\",\"Q1\",\"Q1\",\"Q2\",\"Q2\",\"Q2\")"
+      "It deletes the data it moves",
+      "It recalculates constantly, which can slow a large workbook",
+      "It cannot be copied",
+      "It only works on text"
     ],
     "correct": 1,
-    "explanation": "MONTH returns 1 to 12, and CHOOSE maps each number to a label — so positions 1, 2 and 3 (January to March) give Q4, while positions 4, 5 and 6 (April to June) give Q1. Listing all twelve looks verbose but it states the fiscal calendar explicitly, which makes it reviewable. A nested IF would need eleven levels to do the same thing."
+    "explanation": "OFFSET is volatile, so Excel recalculates it after every change. INDEX does the same job without that cost."
   }
 ];

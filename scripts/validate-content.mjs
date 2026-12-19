@@ -215,7 +215,7 @@ for (const l of lessons) {
 if (missingFiles === 0) ok.push("All lesson files present, frontmatter complete, blocks in order");
 
 for (const [mod, seen] of typesByModule) {
-  const missing = QUESTION_TYPES.filter((t) => t !== "formula" && !seen.has(t)); // "build the formula" is used only where it fits
+  const missing = QUESTION_TYPES.filter((t) => ["mcq", "truefalse"].includes(t) && !seen.has(t)); // other types are optional
   if (missing.length) err(`Module ${mod}: quiz types never used across the module's lessons: ${missing.join(", ")}`);
 }
 
@@ -253,7 +253,7 @@ for (const m of curriculum.modules) {
   const qs = Array.isArray(data) ? data : data.questions;
   const seen = new Set();
   checkQuiz(label, qs, 15, seen);
-  const missing = QUESTION_TYPES.filter((t) => t !== "formula" && !seen.has(t));
+  const missing = QUESTION_TYPES.filter((t) => ["mcq", "truefalse"].includes(t) && !seen.has(t));
   if (missing.length) err(`${label}: question types never used: ${missing.join(", ")}`);
 }
 

@@ -213,31 +213,48 @@ Step 8: cartons  =ROUNDUP(137/12,0)   → 12
 
 export const quiz = [
   {
-    id: "3.4.q1",
-    type: "mcq",
-    question: "What does =ROUND(4567.89,-2) return?",
-    options: ["4567.89", "4600", "4567", "4500"],
-    correct: 1,
-    explanation: "A negative num_digits rounds to the left of the decimal point: −1 to the nearest ten, −2 to the nearest hundred, −3 to the nearest thousand. 4567.89 to the nearest hundred is 4,600. This is genuinely useful for salary banding and for reporting figures where false precision would mislead."
-  },
-  {
-    id: "3.4.q2",
-    type: "truefalse",
-    question: "Formatting a cell to zero decimal places and using =ROUND(value,0) produce the same stored result.",
-    correct: false,
-    explanation: "Formatting changes only what's displayed; the cell still holds the full-precision value, and every formula referencing it uses that. ROUND changes the stored value itself. The practical consequence is that a column of formatted values can display figures that don't add up to the displayed total — which is exactly the penny discrepancy that made Deepa's filing fail reconciliation for two years."
-  },
-  {
-    id: "3.4.q3",
-    type: "decision",
-    question: "You need to know how many delivery vans are required for 2,340 packages when each van holds 400. Which function?",
-    options: [
-      "ROUNDUP or CEILING",
-      "ROUND — 5.85 rounds to 6 anyway",
-      "ROUNDDOWN, to avoid over-provisioning",
-      "INT, since vans must be whole numbers"
+    "id": "3.4.q1",
+    "type": "mcq",
+    "question": "What does =ROUND(2.567,2) return?",
+    "options": [
+      "2.56",
+      "2.57",
+      "3",
+      "2.5"
     ],
-    correct: 0,
-    explanation: "ROUND happens to give 6 here because .85 rounds up — but consider 2,140 packages: 5.35 vans, and ROUND gives 5. Five vans carry 2,000 packages, leaving 140 undelivered. Whenever a fractional result means \"you still need another whole one\", the answer is always ROUNDUP or CEILING, never ROUND. The same logic applies to cartons, licences, seats and interviewers; use ROUNDDOWN or FLOOR for the reverse case, like how many complete units you can make from available stock."
+    "correct": 1,
+    "explanation": "The second number says how many decimal places to keep. ROUND looks at the next digit, 7, and rounds up."
+  },
+  {
+    "id": "3.4.q2",
+    "type": "mcq",
+    "question": "25 items must be packed 12 to a carton. Which formula gives the number of cartons to order?",
+    "options": [
+      "=INT(25/12)",
+      "=ROUNDUP(25/12,0)",
+      "=ROUNDDOWN(25/12,0)",
+      "=ROUND(25/12,0)"
+    ],
+    "correct": 1,
+    "explanation": "25 ÷ 12 is 2.08, but you cannot order part of a carton. ROUNDUP always rounds up, so the answer is 3."
+  },
+  {
+    "id": "3.4.q3",
+    "type": "formula",
+    "question": "Basic pay is in B2 and PF is 12% of it. Build a formula for PF rounded to whole rupees.",
+    "tokens": [
+      "INT(",
+      "0.12,",
+      "ROUND(",
+      "ROUNDUP(",
+      "B2",
+      "0",
+      "*",
+      ")"
+    ],
+    "accept": [
+      "=ROUND(B2*0.12,0)"
+    ],
+    "explanation": "ROUND changes the stored value, so your totals add up exactly. Formatting alone only changes how a number looks."
   }
-]
+];

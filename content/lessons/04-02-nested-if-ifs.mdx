@@ -222,31 +222,36 @@ Test block check column:
 
 export const quiz = [
   {
-    id: "4.2.q1",
-    type: "mcq",
-    question: "A formula reads =IF(B2>=60,\"Meets\",IF(B2>=75,\"Exceeds\",IF(B2>=90,\"Outstanding\",\"Needs Improvement\"))). What does it return for a score of 95?",
-    options: ["Outstanding", "Exceeds", "Meets", "#VALUE!"],
-    correct: 2,
-    explanation: "It returns Meets. Excel evaluates tests left to right and stops at the first TRUE. Since 95 is indeed at least 60, the first test fires and the formula never reaches the Exceeds or Outstanding tests. Every high performer is silently downgraded. Banded tests must run from the most extreme threshold inward — highest first when testing with >=."
-  },
-  {
-    id: "4.2.q2",
-    type: "truefalse",
-    question: "An IFS formula without a final TRUE catch-all returns a blank cell when nothing matches.",
-    correct: false,
-    explanation: "It returns #N/A. IFS has no default result, so an unmatched value produces an error. That's arguably safer than a wrong answer because it's visible, but it will break any SUM or AVERAGE over the column. Always end IFS with TRUE followed by your fallback — TRUE is always true, so it fires when nothing else has."
-  },
-  {
-    id: "4.2.q3",
-    type: "decision",
-    question: "Your rating bands have changed three times in two years, and the thresholds are hard-coded into nested IFs across four columns on six sheets. What's the right move?",
-    options: [
-      "Move the bands into a lookup table and use approximate-match VLOOKUP",
-      "Use Find & Replace to update all the thresholds at once",
-      "Convert to IFS so the formulas are shorter and easier to edit",
-      "Add a comment to each formula documenting the current bands"
+    "id": "4.2.q1",
+    "type": "mcq",
+    "question": "What does =IF(A1>=90,\"A\",IF(A1>=75,\"B\",\"C\")) return when A1 contains 80?",
+    "options": [
+      "B",
+      "FALSE",
+      "A",
+      "C"
     ],
-    correct: 0,
-    explanation: "A lookup table makes the bands data rather than logic. They become cells anyone can read and edit, visible on the sheet instead of buried in formulas, and a band change is one edit that propagates everywhere. Find & Replace on numbers inside formulas is risky — the same number may be a threshold in one place and something unrelated elsewhere. IFS improves readability but leaves the thresholds hard-coded in exactly the same number of places. The rule: if a business rule changes, it belongs in a cell, not a formula."
+    "correct": 0,
+    "explanation": "80 fails the first test (90 or more) but passes the second (75 or more), so the result is B."
+  },
+  {
+    "id": "4.2.q2",
+    "type": "truefalse",
+    "question": "In a nested IF, the order of the tests does not matter.",
+    "correct": false,
+    "explanation": "Excel stops at the first test that is true. If you test >=60 before >=90, a score of 95 gets the lower result."
+  },
+  {
+    "id": "4.2.q3",
+    "type": "mcq",
+    "question": "Which function lets you list several conditions one after another without nesting IFs?",
+    "options": [
+      "CHOOSE",
+      "IFS",
+      "IFERROR",
+      "COUNTIFS"
+    ],
+    "correct": 1,
+    "explanation": "IFS takes pairs of a test and a result, so the formula is much easier to read than deeply nested IFs."
   }
-]
+];

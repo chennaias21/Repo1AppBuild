@@ -231,37 +231,42 @@ Step 5: select E2:E8 → Top/Bottom Rules → Top 10 Items → change 10 to 3
 
 export const quiz = [
   {
-    id: "6.5.q1",
-    type: "mcq",
-    question: "You want to compare revenue magnitudes down a single column at a glance. Which conditional format?",
-    options: ["Colour scale", "Data bars", "Icon set", "Highlight Cells Rules"],
-    correct: 1,
-    explanation: "Data bars give an in-cell bar proportional to the value, which is exactly the comparison you want in one column of comparable numbers. Colour scales are for finding hot and cold spots across a grid; icon sets are for a handful of discrete states like OK/watch/critical. Set the Minimum to Number 0 rather than Automatic, or the smallest value shows no bar and reads as zero."
+    "id": "6.5.q1",
+    "type": "mcq",
+    "question": "Which conditional format shows longer bars for bigger numbers?",
+    "options": [
+      "Icon Sets",
+      "Top/Bottom Rules",
+      "Colour Scales",
+      "Data Bars"
+    ],
+    "correct": 3,
+    "explanation": "Data bars let you compare the size of numbers in a column at a glance. Colour scales and icon sets show ranges and bands."
   },
   {
-    id: "6.5.q2",
-    type: "scenario",
-    question: "A cell meets your \"less than 10, red fill\" rule but shows no red at all. The rule looks correct. What's the most likely cause?",
-    options: [
-      "The cell is formatted as text",
-      "Another conditional formatting rule is applying later and overriding it",
-      "Conditional formatting doesn't work on filtered data",
-      "The rule needs to be reapplied after every data change"
+    "id": "6.5.q2",
+    "type": "mcq",
+    "question": "The low-stock limit may change. How should you set up the rule?",
+    "options": [
+      "Point the rule at a cell that holds the limit, such as =$F$1",
+      "Make one rule for each possible limit",
+      "Type the number into the rule",
+      "Colour the cells by hand"
     ],
-    correct: 1,
-    explanation: "Rules apply in the order listed in Manage Rules, and a later rule can override an earlier one on the same cell. Copy-pasting formatted cells silently accumulates duplicate and overlapping rules, which is how this happens without anyone adding a rule deliberately. Open Manage Rules set to This Worksheet, check the order, and use Stop If True to halt evaluation once a rule matches."
+    "correct": 0,
+    "explanation": "With a cell reference, you change the limit in one place and the formatting updates. Label that cell so others can find it."
   },
   {
-    id: "6.5.q3",
-    type: "decision",
-    question: "Your low-stock alert threshold may change as the business adjusts its policy. How do you set up the rule?",
-    options: [
-      "Reference a labelled cell in the rule, e.g. Less Than =$G$1",
-      "Type the number into the rule and note it in a comment",
-      "Create one rule per possible threshold and enable the relevant one",
-      "Use a colour scale so no threshold is needed"
+    "id": "6.5.q3",
+    "type": "mcq",
+    "question": "Where do you see, reorder and delete all conditional formatting rules?",
+    "options": [
+      "Data → Data Validation",
+      "Review → Track Changes",
+      "Conditional Formatting → Manage Rules",
+      "Home → Find & Select"
     ],
-    correct: 0,
-    explanation: "A threshold typed into a rule is buried — invisible on the sheet and findable only through Manage Rules, so the next person maintaining the file won't know it exists. Referencing a labelled cell puts the number in plain sight, makes changing it a one-cell edit, and applies the change everywhere the rule reaches. It's the same reasoning as keeping rates and band thresholds in cells rather than formulas: a rule that might change belongs in data, not in configuration nobody can see."
+    "correct": 2,
+    "explanation": "Copying and pasting often creates duplicate rules. Manage Rules lets you clean them up so files stay fast."
   }
-]
+];

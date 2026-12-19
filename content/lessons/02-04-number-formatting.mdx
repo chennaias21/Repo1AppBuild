@@ -236,34 +236,40 @@ export const quiz = [
   {
     "id": "2.4.q1",
     "type": "mcq",
-    "question": "A cell contains 0.4567 and is formatted as Percentage with 0 decimals, displaying 46%. What value does a formula referencing it use?",
+    "question": "A cell holds 0.4567 and is formatted as a percentage with no decimals, so it shows 46%. What value do formulas use?",
     "options": [
       "46",
-      "0.46",
       "0.4567",
+      "0.46",
       "46%"
     ],
-    "correct": 2,
-    "explanation": "Number formatting changes only what you see. The stored value is untouched and is what every formula, chart and pivot table uses. This is why a column displaying 46%, 46%, 46% can total 137% rather than 138% — the displayed figures were each rounded for display, the real ones weren't."
+    "correct": 1,
+    "explanation": "Formatting changes only how a value looks. The stored value stays 0.4567, and formulas use that."
   },
   {
     "id": "2.4.q2",
-    "type": "truefalse",
-    "question": "Applying Percentage format to a cell containing 45 will display 45%.",
-    "correct": false,
-    "explanation": "It displays 4500%, because Percentage format multiplies the stored value by 100. To get 45% you type 45% directly — Excel then stores 0.45 — or type 0.45 into an already-formatted cell. This catches people constantly when pasting raw percentage figures from another system."
+    "type": "mcq",
+    "question": "What is the difference between formatting a cell to 2 decimals and using ROUND(C2,2)?",
+    "options": [
+      "Formatting changes the stored value; ROUND only changes how it looks",
+      "ROUND only works on whole numbers",
+      "Formatting changes only how it looks; ROUND changes the stored value",
+      "They are exactly the same"
+    ],
+    "correct": 2,
+    "explanation": "A formatted cell can show 5.13 while still holding 5.134. Totals use the stored value, so a column can look as if it does not add up."
   },
   {
     "id": "2.4.q3",
     "type": "mcq",
-    "question": "Which custom number format shows positives with a thousands separator, negatives in red inside parentheses, and zeros as a dash?",
+    "question": "Which number format lines up the currency symbols and decimal points down a column of money?",
     "options": [
-      "\"-\";[Red](#,##0);#,##0",
-      "#,##0;(#,##0)[Red];\"-\"",
-      "#,##0;[Red](#,##0);\"-\"",
-      "#,##0;[Red](#,##0);0"
+      "Accounting",
+      "Text",
+      "Percentage",
+      "General"
     ],
-    "correct": 2,
-    "explanation": "Three sections separated by semicolons: positive, negative, zero. The colour code must come at the start of its section. Add a fourth section with @ if you also want to control how text displays in that cell. This exact code is the standard for any variance or difference column in a business report."
+    "correct": 0,
+    "explanation": "Accounting format aligns the symbols and decimals, so a column of amounts is easy to read."
   }
 ];

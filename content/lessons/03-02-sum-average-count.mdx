@@ -239,49 +239,43 @@ export const quiz = [
   {
     "id": "3.2.q1",
     "type": "mcq",
-    "question": "Column D contains 40 department names and 10 blanks. What does =COUNT(D2:D51) return?",
+    "question": "Column D has 40 names and 10 empty cells (D2:D51). What does =COUNTA(D2:D51) return?",
     "options": [
-      "50",
       "40",
+      "0",
       "10",
-      "0"
+      "50"
     ],
-    "correct": 3,
-    "explanation": "COUNT counts numbers only, and department names are text — so none qualify. To count them you need =COUNTA(D2:D51), which returns 40. This is the most common function mix-up in beginner Excel, and it's dangerous precisely because 0 looks like a legitimate answer rather than an error."
+    "correct": 0,
+    "explanation": "COUNTA counts every cell that is not empty, text included. COUNT counts only cells that hold numbers."
   },
   {
     "id": "3.2.q2",
     "type": "formula",
-    "question": "Build a formula returning the average of C2:C100, treating blank cells as zero.",
+    "question": "Build a formula that returns the average of the values in C2:C100.",
     "tokens": [
+      "C2:C100",
+      "SUM(",
       ")",
-      "ROWS(",
       "AVERAGE(",
-      ")",
-      "C2:C100",
-      "*",
-      "C2:C100",
-      "/",
-      "SUM("
+      "COUNT("
     ],
     "accept": [
-      "=SUM(C2:C100)/ROWS(C2:C100)",
-      "=SUM(C2:C100)/99",
-      "=AVERAGEA(C2:C100)"
+      "=AVERAGE(C2:C100)"
     ],
-    "explanation": "SUM ignores blanks (contributing nothing, which equals zero) and ROWS returns the full count regardless of content. AVERAGE alone would divide only by the cells holding numbers, inflating the result by however many blanks there are. Alternatively, fill the zeros in explicitly — which has the advantage of making the assumption visible in the data rather than hidden in a formula."
+    "explanation": "AVERAGE adds the numbers and divides by how many numbers there are, ignoring blank cells."
   },
   {
     "id": "3.2.q3",
-    "type": "scenario",
-    "question": "Your training report shows an average of 12.4 hours per employee, but you know only a third of the workforce attended anything. What happened?",
+    "type": "mcq",
+    "question": "Blank cells in C2:C100 mean the employee had no training. Which formula averages the hours across ALL employees, counting blanks as zero?",
     "options": [
-      "The data contains text-numbers that inflated the total",
-      "AVERAGE excluded the non-attendees, so it divided by attendees rather than headcount",
-      "The range extends beyond the data",
-      "Training hours were double-counted across quarters"
+      "=AVERAGE(C2:C100)",
+      "=COUNT(C2:C100)/ROWS(C2:C100)",
+      "=SUM(C2:C100)/COUNT(C2:C100)",
+      "=SUM(C2:C100)/ROWS(C2:C100)"
     ],
-    "correct": 1,
-    "explanation": "AVERAGE ignores blanks entirely — from both the sum and the count — so it returned the average among attendees while being presented as the average across the workforce. Report three figures instead: average across all employees (SUM ÷ headcount), average among attendees (AVERAGE), and the participation rate. All three are meaningful, none is misleading, and the participation rate is usually what leadership actually wants."
+    "correct": 3,
+    "explanation": "AVERAGE ignores blank cells, so it averages only the people who attended. Dividing the total by ROWS divides by everyone."
   }
 ];

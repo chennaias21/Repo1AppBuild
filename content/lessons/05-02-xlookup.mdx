@@ -253,41 +253,40 @@ export const quiz = [
   {
     "id": "5.2.q1",
     "type": "truefalse",
-    "question": "XLOOKUP needs a fourth argument set to 0 for exact matching, the same as VLOOKUP.",
-    "correct": false,
-    "explanation": "Exact match is XLOOKUP's default, so there's nothing to remember and nothing to forget. Its fourth argument is the not-found result instead — what to display when no match exists, replacing the need for IFNA. The optional fifth argument (match_mode) is where you'd deliberately ask for approximate matching or wildcards."
+    "question": "XLOOKUP looks for an exact match unless you tell it otherwise.",
+    "correct": true,
+    "explanation": "Exact match is the default, so there is no 0 or FALSE argument to remember."
   },
   {
     "id": "5.2.q2",
     "type": "formula",
-    "question": "EmpIDs are in A2 downward. The master has EmpID in H2:H300 and designation in K2:K300. Build an XLOOKUP for B2 that shows \"Not found\" when there's no match.",
+    "question": "IDs are in H2:H6 and names are in I2:I6. Build a formula that looks up the ID in A2 and shows \"Not found\" if there is no match.",
     "tokens": [
-      "$H$2:$H$300,",
-      "$A$2,",
+      "$H$2:$H$6,",
+      "IFNA(",
       "XLOOKUP(",
       "VLOOKUP(",
       ")",
-      "$K$2:$K$300,",
+      "$I$2:$I$6,",
       "A2,",
       "\"Not found\""
     ],
     "accept": [
-      "=XLOOKUP(A2,$H$2:$H$300,$K$2:$K$300,\"Not found\")",
-      "=XLOOKUP(A2,$H$2:$H$300,$K$2:$K$300,\"not found\")"
+      "=XLOOKUP(A2,$H$2:$H$6,$I$2:$I$6,\"Not found\")"
     ],
-    "explanation": "You point at the return column directly rather than counting positions, so inserting a column into the master can't break it. Both ranges need locking with F4, and they must span the same number of rows or you get #VALUE!. The fourth argument handles not-found internally — no IFNA needed."
+    "explanation": "XLOOKUP takes what to find, where to look, what to return and, optionally, what to show if nothing matches."
   },
   {
     "id": "5.2.q3",
-    "type": "decision",
-    "question": "You're building a workbook that will be shared with a team, some of whom are still on Excel 2019. You need a robust lookup that won't break when columns are inserted. What do you use?",
+    "type": "mcq",
+    "question": "Which function can return a value from a column to the LEFT of the column you search?",
     "options": [
-      "INDEX MATCH — it's equally robust and works in every Excel version",
-      "XLOOKUP, and ask the team to upgrade",
-      "VLOOKUP, since it works everywhere",
-      "XLOOKUP with an IFERROR fallback for older versions"
+      "HLOOKUP",
+      "VLOOKUP",
+      "XLOOKUP",
+      "COUNTIF"
     ],
-    "correct": 0,
-    "explanation": "XLOOKUP returns #NAME? on Excel 2019 and earlier, and option 4 doesn't help — IFERROR can't rescue a function the version doesn't recognise, it just hides the failure. INDEX MATCH (Lesson 5.3) references the return column directly like XLOOKUP does, so it survives column insertions, looks in any direction, and works in every version ever shipped. That combination of robustness and compatibility is exactly why it remains the professional default in mixed-version environments."
+    "correct": 2,
+    "explanation": "VLOOKUP can only return values to the right of its lookup column. XLOOKUP looks in any direction. It needs Microsoft 365 or Excel 2021."
   }
 ];

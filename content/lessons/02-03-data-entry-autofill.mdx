@@ -216,42 +216,42 @@ Step 8: =TEXT(C2,"ddd")
 
 export const quiz = [
   {
-    id: "2.3.q1",
-    type: "mcq",
-    question: "You have 5,000 rows of names in column A and one formula in B2. What's the fastest way to copy that formula down to B5000?",
-    options: [
-      "Drag the fill handle down 5,000 rows",
+    "id": "2.3.q1",
+    "type": "mcq",
+    "question": "What is the fastest way to copy a formula down a long column of data?",
+    "options": [
+      "Retype the formula in each cell",
+      "Drag it down row by row",
       "Double-click the fill handle",
-      "Copy B2, select B3:B5000, paste",
-      "Use the Series dialog"
+      "Copy and paste into each cell"
     ],
-    correct: 1,
-    explanation: "Double-clicking the fill handle fills down automatically, stopping where the adjacent column stops — instant, and it can't overshoot or fall short. Option 3 also works and is the right fallback when the adjacent column has gaps, since the double-click would stop at the first one."
+    "correct": 2,
+    "explanation": "Double-clicking the small square at the corner of the cell fills the formula down to the last row of neighbouring data."
   },
   {
-    id: "2.3.q2",
-    type: "scenario",
-    question: "Your visitor log's pivot table shows 340 distinct company names, but you know there are only about 60 real companies. What caused this?",
-    options: [
-      "The pivot table needs refreshing",
-      "Free-text entry created typos, trailing spaces and capitalisation variants, each becoming its own category",
-      "The company column is formatted as text rather than General",
-      "The pivot is counting rows rather than unique values"
+    "id": "2.3.q2",
+    "type": "mcq",
+    "question": "Which is a good rule for laying out a data table?",
+    "options": [
+      "Use two header rows to add more detail",
+      "One header row, one record per row, and no blank rows",
+      "Put the totals inside the data block",
+      "Leave a blank row between records"
     ],
-    correct: 1,
-    explanation: "Excel compares text literally, so \"Infosys\", \"infosys\" and \"Infosys \" with a trailing space are three separate categories. Two preventions: Alt+↓ while typing shows existing entries to pick from (free, no setup, but relies on discipline), and data validation with a dropdown makes anything else impossible to enter — which is the proper fix."
+    "correct": 1,
+    "explanation": "Filters, pivot tables and lookups all expect a clean, unbroken block of data. Keep totals outside it."
   },
   {
-    id: "2.3.q3",
-    type: "decision",
-    question: "You need to mark 200 filtered rows as \"Approved\" in the Status column. Type it once and copy-paste down, or something else?",
-    options: [
-      "Select the visible cells, type it once, and press Ctrl+Enter",
-      "Copy-paste down the filtered range",
-      "Clear the filter first, then fill down",
-      "Use the fill handle on the filtered rows"
+    "id": "2.3.q3",
+    "type": "mcq",
+    "question": "Why can department names typed freely cause problems in reports?",
+    "options": [
+      "Excel cannot store text",
+      "Spelling and spacing differences count as different values",
+      "The column becomes read-only",
+      "Reports only accept numbers"
     ],
-    correct: 0,
-    explanation: "Ctrl+Enter respects the filter reliably, filling only the visible rows. Copy-paste on a filtered range behaves inconsistently and, depending on how you paste, can write into the hidden rows underneath — silently changing records you deliberately filtered out. That's a data-corruption bug that's very hard to notice and harder to trace afterwards."
+    "correct": 1,
+    "explanation": "HR and H R are different values to Excel. A drop-down list keeps entries consistent so totals and pivot tables are correct."
   }
-]
+];

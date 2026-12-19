@@ -222,36 +222,36 @@ Step 3: .xlsm — .xlsx discards the macro with a warning · Step 4: the origina
 
 export const quiz = [
   {
-    id: "8.8.q1",
-    type: "truefalse",
-    question: "Ctrl+Z will undo the actions performed by a macro.",
-    correct: false,
-    explanation: "Running a macro clears the undo stack, so there's no way back. That's why you save before running an untested macro and test on a copy rather than live data — an absolute-reference macro aimed at the wrong row can overwrite real records with no recovery path."
+    "id": "8.8.q1",
+    "type": "mcq",
+    "question": "What does the Macro Recorder do?",
+    "options": [
+      "Records your actions so they can be replayed with one click",
+      "Backs up the workbook",
+      "Checks for errors",
+      "Writes formulas for you"
+    ],
+    "correct": 0,
+    "explanation": "Anything you do while recording is saved as a macro. It is ideal for repeating the same formatting or clean-up steps."
   },
   {
-    id: "8.8.q2",
-    type: "scenario",
-    question: "You recorded a macro to highlight \"the current row\", but it always highlights row 5 regardless of where your cursor is. What went wrong?",
-    options: [
-      "The macro needs to be stored in the Personal Macro Workbook",
-      "It was recorded with absolute references; Use Relative References must be ticked before recording",
-      "The file was saved as .xlsx so part of the macro was lost",
-      "The macro needs a shortcut key assigned to work correctly"
-    ],
-    correct: 1,
-    explanation: "By default the recorder stores exact cell addresses, so it replays on row 5 forever. Use Relative References — on the Record Macro menu — records positions relative to the active cell instead. This is the commonest macro failure, and it's destructive: a macro meant to format \"this row\" will overwrite the same row every run, with no undo available."
+    "id": "8.8.q2",
+    "type": "truefalse",
+    "question": "A normal .xlsx workbook can store macros.",
+    "correct": false,
+    "explanation": "Macros are lost if you save as .xlsx. Save the workbook as .xlsm (Excel Macro-Enabled Workbook) to keep them."
   },
   {
-    id: "8.8.q3",
-    type: "mcq",
-    question: "You need to highlight every row where Status is \"Overdue\", on data that changes weekly. What's the right tool?",
-    options: [
-      "A recorded macro run after each update",
-      "Formula-based conditional formatting",
-      "Written VBA with a loop",
-      "A pivot table filtered to Overdue"
+    "id": "8.8.q3",
+    "type": "mcq",
+    "question": "What does Use Relative References change when you record?",
+    "options": [
+      "The macro asks before running",
+      "The macro is protected",
+      "The macro works from the active cell instead of fixed cell addresses",
+      "The macro runs faster"
     ],
-    correct: 1,
-    explanation: "The recorder captures actions, not decisions — it can't test a condition per row. Conditional formatting with =$D2=\"Overdue\" applies the rule to every row automatically and updates as the data changes, with no .xlsm file and no security warnings. Written VBA could loop but is far more work for a worse outcome here. Use macros for repeating fixed actions; use conditional formatting when the action depends on the data."
+    "correct": 2,
+    "explanation": "With relative references the macro acts wherever the cursor is when you run it. With absolute references it always acts on the same cells."
   }
-]
+];

@@ -228,42 +228,42 @@ Step 4: yes — months are a continuous ordered scale · Step 5: no — regions 
 
 export const quiz = [
   {
-    id: "8.1.q1",
-    type: "mcq",
-    question: "You need to compare revenue across eleven sales territories. Which chart?",
-    options: [
-      "A pie chart, so the shares of the whole are visible",
-      "A bar chart sorted descending",
-      "A line chart connecting the territories",
-      "A 3-D column chart to make it visually engaging"
+    "id": "8.1.q1",
+    "type": "mcq",
+    "question": "You want to compare revenue across 11 sales territories. Which chart is best?",
+    "options": [
+      "A pie chart",
+      "A bar chart, sorted from largest to smallest",
+      "A 3-D column chart",
+      "A line chart"
     ],
-    correct: 1,
-    explanation: "Pie charts stop working past about four slices — the eye can't compare angles well and an eleven-item legend becomes a puzzle. A line implies a progression, but territories have no order, so re-sorting them would change the apparent trend. 3-D distorts the data outright, making front values look larger than equal ones behind. A sorted bar chart handles any number of categories and answers \"which is largest\" instantly."
+    "correct": 1,
+    "explanation": "Bars are easy to compare, and sorting them tells the reader the ranking at a glance. Eleven pie slices would be unreadable."
   },
   {
-    id: "8.1.q2",
-    type: "decision",
-    question: "Your column chart has four categories. Keep the vertical axis and gridlines, or replace them with data labels?",
-    options: [
-      "Data labels, and delete both the axis and the gridlines",
-      "Keep the axis and gridlines; data labels duplicate them",
-      "Keep gridlines but delete the axis",
-      "Add data labels and keep everything for maximum precision"
+    "id": "8.1.q2",
+    "type": "mcq",
+    "question": "Which chart is best for showing how revenue changes month by month?",
+    "options": [
+      "A bar chart sorted by size",
+      "A pie chart",
+      "A line chart",
+      "A histogram"
     ],
-    correct: 0,
-    explanation: "With few categories, data labels give exact figures at the point of interest, which makes the axis and gridlines redundant scaffolding. Removing them cuts visual clutter substantially and the chart reads faster. Option 4 is the common instinct and it's the worst outcome — the same information three times. Keep the axis when there are many categories or when the reader needs to judge intermediate values."
+    "correct": 2,
+    "explanation": "A line connects the months in order, so the direction of the trend is obvious."
   },
   {
-    id: "8.1.q3",
-    type: "scenario",
-    question: "A manager asks which of your eleven territories is third largest, and nobody can tell from your chart. What went wrong and what's the two-minute fix?",
-    options: [
-      "The chart needs a larger font; increase the text size",
-      "It's a pie chart with too many slices — replace it with a bar chart sorted descending",
-      "The data needs filtering to the top five territories only",
-      "The legend should move below the chart rather than beside it"
+    "id": "8.1.q3",
+    "type": "mcq",
+    "question": "A pie chart works best when you have:",
+    "options": [
+      "A few slices, about five or fewer",
+      "Values that change over time",
+      "Many categories",
+      "Negative numbers"
     ],
-    correct: 1,
-    explanation: "Ranking questions are what sorted bar charts are for, and they're precisely what pie charts fail at once there are more than a handful of slices. Sorting descending means rank is readable by position alone, with no legend-matching required. Option 3 hides data to work around a chart choice, which loses information the manager may need. Font size and legend placement don't address the underlying problem: the encoding itself can't answer the question."
+    "correct": 0,
+    "explanation": "The eye cannot compare many slices. If there are many categories, use a sorted bar chart."
   }
-]
+];

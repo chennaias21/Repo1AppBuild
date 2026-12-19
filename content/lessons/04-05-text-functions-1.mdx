@@ -227,49 +227,39 @@ J2: =LEFT(I2,FIND(" ",I2)-1)
 export const quiz = [
   {
     "id": "4.5.q1",
-    "type": "formula",
-    "question": "Cell A2 contains \"MUM-E1001\". Build a formula that returns everything after the hyphen, and that would still work if the code were \"HYDERABAD-E100456\".",
-    "tokens": [
-      "+",
-      "A2,",
-      "1,",
-      "100",
-      "LEFT(",
-      "A2",
-      "-",
-      "MID(",
-      ")",
-      "$A$2,",
-      "$A$2",
-      "FIND(",
-      "\"-\",",
-      ")"
+    "type": "mcq",
+    "question": "Cell A2 contains MUM-E1001. What does =LEFT(A2,3) return?",
+    "options": [
+      "E1001",
+      "1001",
+      "MUM",
+      "MUM-"
     ],
-    "accept": [
-      "=MID(A2,FIND(\"-\",A2)+1,100)",
-      "=MID(A2,FIND(\"-\",A2)+1,LEN(A2))",
-      "=MID(A2,SEARCH(\"-\",A2)+1,100)"
-    ],
-    "explanation": "FIND locates the hyphen wherever it is, +1 starts one character past it, and a generously large third argument takes everything remaining — MID never errors for asking beyond the end of the text. Using RIGHT with a fixed length would break the moment either the prefix or the ID changed length."
+    "correct": 2,
+    "explanation": "LEFT takes the number of characters you ask for from the start of the text."
   },
   {
     "id": "4.5.q2",
     "type": "truefalse",
-    "question": "If =LEN(A2) returns 11 and =LEN(TRIM(A2)) returns 10, cell A2 contains a hidden space.",
+    "question": "If =LEN(A2) is larger than =LEN(TRIM(A2)), the cell has extra spaces.",
     "correct": true,
-    "explanation": "TRIM removes leading and trailing spaces and collapses multiple internal spaces to one, so any difference in length means there was extra whitespace. This comparison is the only reliable way to see a trailing space — it's invisible on screen, and it makes \"Sales \" a completely different value from \"Sales\", which breaks lookups, splits pivot categories and undercounts COUNTIFs with no visible symptom."
+    "explanation": "TRIM removes extra spaces. If the length changes after TRIM, there were spaces at the start, the end or between words."
   },
   {
     "id": "4.5.q3",
-    "type": "mcq",
-    "question": "You apply TRIM to a column copied from a web page, but the spaces remain. What's the most likely cause?",
-    "options": [
-      "TRIM only works on numbers",
-      "The spaces are non-breaking spaces (character 160), which TRIM doesn't remove",
-      "You need to press F9 to recalculate",
-      "The column is formatted as Text"
+    "type": "formula",
+    "question": "Cell A2 contains MUM-E1001. Build a formula that returns the last 5 characters.",
+    "tokens": [
+      ")",
+      "MID(",
+      "5",
+      "RIGHT(",
+      "LEFT(",
+      "A2,"
     ],
-    "correct": 1,
-    "explanation": "Web pages and PDFs often use non-breaking spaces (CHAR(160)) rather than ordinary spaces, and TRIM only handles character 32. Fix with =TRIM(SUBSTITUTE(A2,CHAR(160),\" \")) — convert them to real spaces first, then trim. This is the single most common reason people conclude TRIM is broken."
+    "accept": [
+      "=RIGHT(A2,5)"
+    ],
+    "explanation": "RIGHT takes characters from the end of the text, which is handy for codes of a fixed length."
   }
 ];

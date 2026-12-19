@@ -225,36 +225,36 @@ Make it a habit: on any inherited workbook, press <Kbd>Ctrl</Kbd>+<Kbd>F3</Kbd> 
 
 export const quiz = [
   {
-    id: "3.6.q1",
-    type: "mcq",
-    question: "Why does =B2*PFRate not need $ signs to survive being filled down?",
-    options: [
-      "Filling down never changes references to named ranges by coincidence",
-      "Named ranges are absolute by default",
-      "Excel adds the $ signs automatically behind the scenes",
-      "It does need them; the formula only appears to work"
+    "id": "3.6.q1",
+    "type": "mcq",
+    "question": "What is the main benefit of naming the PF rate cell PFRate?",
+    "options": [
+      "It stops the value from changing",
+      "It makes the file smaller",
+      "A formula like =B2*PFRate is easy to read and needs no $ signs",
+      "It hides the cell"
     ],
-    correct: 1,
-    explanation: "A name refers to a fixed location, so it behaves like an absolute reference without any $ — which removes a whole class of fill-drift bug. It's also self-documenting: =B2*PFRate tells a reviewer what's happening, where =B2*$H$1 requires them to go and check what's in H1."
+    "correct": 2,
+    "explanation": "A name points to its cell wherever you copy the formula, and it tells the next person what the number means."
   },
   {
-    id: "3.6.q2",
-    type: "truefalse",
-    question: "You can name a cell Q4 to represent fourth-quarter data.",
-    correct: false,
-    explanation: "Excel rejects any name that looks like a cell address, because Q4 is a real cell reference and the ambiguity would be unresolvable. Use Q4_Sales or Qtr4 instead. Names also can't contain spaces or start with a number — PF_Rate works, PF Rate doesn't."
+    "id": "3.6.q2",
+    "type": "mcq",
+    "question": "Which tool lists every name in the workbook and lets you edit or delete them?",
+    "options": [
+      "Data Validation",
+      "Find & Replace",
+      "Name Manager",
+      "Go To"
+    ],
+    "correct": 2,
+    "explanation": "Open Name Manager from the Formulas tab (or press Ctrl+F3). It is the first place to look in an inherited workbook."
   },
   {
-    id: "3.6.q3",
-    type: "decision",
-    question: "You've inherited a workbook with forty named ranges and three formulas returning #REF!. The formulas look correct. What's your first action?",
-    options: [
-      "Open Name Manager and use Filter → Names with Errors",
-      "Rewrite the three formulas using direct cell references",
-      "Check each formula's precedents with Ctrl+[",
-      "Recalculate the workbook with F9"
-    ],
-    correct: 0,
-    explanation: "A name pointing at a deleted range shows #REF! in Name Manager while the formula using it still reads perfectly — the spelling is right and the logic is sound, so nobody thinks to look there. Filter → Names with Errors isolates them in one click. Option 2 removes the readability that made the model maintainable; option 3 would work but is slower across forty names."
+    "id": "3.6.q3",
+    "type": "truefalse",
+    "question": "You can name a single cell Q4 to hold fourth-quarter figures.",
+    "correct": false,
+    "explanation": "Q4 is already a cell address (column Q, row 4), so Excel does not allow it as a name. Use something like Qtr4 instead."
   }
-]
+];

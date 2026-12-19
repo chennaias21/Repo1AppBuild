@@ -219,36 +219,42 @@ Step 7: =SUMIFS(Orders[Revenue],Orders[Region],"North")
 
 export const quiz = [
   {
-    id: "6.1.q1",
-    type: "mcq",
-    question: "You add 200 new rows beneath an Excel Table that feeds three pivot tables and two charts. What do you need to update?",
-    options: [
-      "The pivot source ranges and the chart data ranges",
-      "Nothing — refresh the pivots and everything includes the new rows",
-      "The Table's range definition in Table Design",
-      "Only the charts; pivots update automatically"
+    "id": "6.1.q1",
+    "type": "mcq",
+    "question": "Which shortcut turns a range of data into an Excel Table?",
+    "options": [
+      "Ctrl+Shift+T",
+      "Ctrl+T",
+      "Alt+T",
+      "Ctrl+L"
     ],
-    correct: 1,
-    explanation: "A Table expands to absorb adjacent new rows, and anything referencing it by name follows. Pivots need a refresh to re-read the data, but their source doesn't change. This is the single biggest reason to convert a range to a Table before building anything on it — it removes range maintenance as a category of work, and with it the risk of updating three sources out of four."
+    "correct": 1,
+    "explanation": "A Table adds filters, banded rows and formulas that fill themselves. Make it your first step with any new data."
   },
   {
-    id: "6.1.q2",
-    type: "truefalse",
-    question: "A Table's Total Row shows the same figure whether or not a filter is applied.",
-    correct: false,
-    explanation: "The Total Row uses SUBTOTAL, which ignores rows hidden by a filter — so filtering to one region shows that region's total. That's exactly what you want, and it's why the Total Row is safer than a manual =SUM() below the data. A manual SUM would keep displaying the full total while the visible rows showed a subset, leaving two contradictory numbers on screen."
+    "id": "6.1.q2",
+    "type": "mcq",
+    "question": "You type new data in the row directly below a Table. What happens?",
+    "options": [
+      "The new row is ignored",
+      "The Table is deleted",
+      "The Table grows to include it, and formulas, pivots and charts follow",
+      "Nothing, you must resize it by hand"
+    ],
+    "correct": 2,
+    "explanation": "Tables expand automatically. That is why charts, pivots and lookups built on a Table keep working as data is added."
   },
   {
-    id: "6.1.q3",
-    type: "decision",
-    question: "You've just pasted a 5,000-row export that will feed lookups, a pivot table and a chart. What's your first action?",
-    options: [
-      "Press Ctrl+T to convert it to a Table and rename it",
-      "Add filter buttons and freeze the header row",
-      "Define a named range covering the data",
-      "Build the pivot table first, then tidy the source"
+    "id": "6.1.q3",
+    "type": "mcq",
+    "question": "In a Table, what does =[@Units]*[@UnitPrice] mean?",
+    "options": [
+      "Copy the Units column",
+      "Add all Units to all UnitPrice",
+      "Multiply Units by UnitPrice in the same row",
+      "Multiply the first row only"
     ],
-    correct: 0,
-    explanation: "Ctrl+T takes ten seconds and delivers filter buttons, frozen headers, banded formatting, a usable name and auto-expansion at once — so options 2 and 3 become unnecessary. Doing it first also means every formula and pivot you build afterwards references the Table rather than a fixed range, which is what makes next month's refresh a paste-and-refresh instead of a range-editing exercise. Option 4 is the common habit and it's the one that creates the maintenance burden."
+    "correct": 2,
+    "explanation": "[@Column] means 'this row's value in that column'. The formula fills the whole column and is easy to read."
   }
-]
+];

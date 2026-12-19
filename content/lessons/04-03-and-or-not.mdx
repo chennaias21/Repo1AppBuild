@@ -218,35 +218,49 @@ L2: =IF(OR(AND(D2="Notice",C2="Meets"),AND(F2<20,B2>=$I$1)),"Review","")
 export const quiz = [
   {
     "id": "4.3.q1",
-    "type": "truefalse",
-    "question": "=AND(C2=\"Exceeds\",\"Outstanding\") correctly tests whether C2 contains either rating.",
-    "correct": false,
-    "explanation": "The second argument is just the text \"Outstanding\" — not a comparison — so it isn't a logical test and AND ignores it. The formula effectively tests only the first condition. You must repeat the cell reference and use OR: =OR(C2=\"Exceeds\",C2=\"Outstanding\"). Dangerous because it returns a plausible TRUE/FALSE rather than an error."
+    "type": "mcq",
+    "question": "Which function returns TRUE only when every condition is true?",
+    "options": [
+      "OR",
+      "AND",
+      "IFERROR",
+      "NOT"
+    ],
+    "correct": 1,
+    "explanation": "AND needs all of its conditions to be true. OR needs only one of them."
   },
   {
     "id": "4.3.q2",
     "type": "mcq",
-    "question": "Which formula in G2 returns \"Eligible\" when months of service in B2 is at least 12 AND the rating in C2 is either \"Exceeds\" or \"Outstanding\", otherwise \"Not eligible\"?",
+    "question": "Employees qualify if the rating in C2 is Exceeds or Outstanding. Which formula tests this?",
     "options": [
-      "=IF(OR(B2>=12,AND(C2=\"Exceeds\",C2=\"Outstanding\")),\"Eligible\",\"Not eligible\")",
-      "=IF(AND(B2>=12,C2=\"Exceeds\",C2=\"Outstanding\"),\"Eligible\",\"Not eligible\")",
-      "=IF(AND(B2>12,OR(C2=\"Exceeds\",C2=\"Outstanding\")),\"Eligible\",\"Not eligible\")",
-      "=IF(AND(B2>=12,OR(C2=\"Exceeds\",C2=\"Outstanding\")),\"Eligible\",\"Not eligible\")"
+      "=OR(C2=\"Exceeds\",\"Outstanding\")",
+      "=AND(C2=\"Exceeds\",\"Outstanding\")",
+      "=NOT(C2=\"Exceeds\")",
+      "=OR(C2=\"Exceeds\",C2=\"Outstanding\")"
     ],
     "correct": 3,
-    "explanation": "The OR sits as a single argument inside the AND, because \"Exceeds or Outstanding\" is one condition made of alternatives. The structure AND(x, OR(a,b)) expresses most real eligibility rules — a requirement that can be met in more than one way, combined with requirements that must all hold."
+    "explanation": "Each condition needs its own full test, such as C2=\"Outstanding\". A cell cannot equal two ratings at once, so you use OR."
   },
   {
     "id": "4.3.q3",
-    "type": "scenario",
-    "question": "Your bonus formula returned all 240 employees as eligible, including people with two months' service. It reads =IF(OR(B2>=12,C2=\"Exceeds\",D2<>\"Notice\"),\"Eligible\",\"Not eligible\"). What went wrong?",
-    "options": [
-      "The thresholds need absolute references",
-      "OR was used where AND was needed — one satisfied condition is enough for OR",
-      "The Status column contains trailing spaces",
-      "IF cannot handle three conditions"
+    "type": "formula",
+    "question": "Build a formula that returns TRUE when B2 is between 1,000 and 5,000, including both.",
+    "tokens": [
+      "OR(",
+      "5000",
+      "1000,",
+      ")",
+      "B2",
+      "B2",
+      "AND(",
+      ">=",
+      "<=",
+      "<"
     ],
-    "correct": 1,
-    "explanation": "With OR, satisfying any single condition returns TRUE. Someone with two months' service still satisfies D2<>\"Notice\" if they're active, so every active employee passes on that condition alone. Fix: AND at the top level, with OR only around the genuine alternatives. Note this error always fails permissively — it approves people it shouldn't — which is why it reaches Finance rather than being caught as an obviously empty list."
+    "accept": [
+      "=AND(B2>=1000,B2<=5000)"
+    ],
+    "explanation": "AND checks both conditions at once. Both must be true for the result to be TRUE."
   }
 ];

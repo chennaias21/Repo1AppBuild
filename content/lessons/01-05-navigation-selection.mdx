@@ -192,31 +192,42 @@ Build a practice file: `EmpID` in A1, `Date` in B1, `Status` in C1. Fill A2:A100
 
 export const quiz = [
   {
-    id: "1.5.q1",
-    type: "truefalse",
-    question: "Ctrl+↓ always takes you to the last row of your dataset.",
-    correct: false,
-    explanation: "It takes you to the edge of the current contiguous block. With a blank cell at row 300 of a 5,000-row column it stops at 299, and pressing it again jumps to the start of the next block. That's precisely what makes it a good gap detector — and precisely why assuming it reached the bottom produces a formula covering half your data."
-  },
-  {
-    id: "1.5.q2",
-    type: "scenario",
-    question: "You're reconciling a 38,000-row export against a summary that won't match. What's your first diagnostic step?",
-    options: [
-      "Rebuild the summary formulas from scratch",
-      "Press Ctrl+↓ down each key column to find where the data breaks",
-      "Sort the data and compare row counts visually",
-      "Re-download the export in case it was corrupted"
+    "id": "1.5.q1",
+    "type": "mcq",
+    "question": "Your column has data with no blank cells. Which shortcut jumps to the last filled cell?",
+    "options": [
+      "Ctrl+Home",
+      "Alt+↓",
+      "Ctrl+↓",
+      "Page Down"
     ],
-    correct: 1,
-    explanation: "A blank row mid-dataset makes every range-based formula stop short, and the resulting total looks entirely plausible. Ctrl+↓ down each column finds it in seconds — if the columns stop at different rows, you have your answer. Rebuilding the formulas wouldn't help, since they'd stop at the same gap. Ctrl+End also tells you the true extent of the used range for comparison."
+    "correct": 2,
+    "explanation": "Ctrl with an arrow key jumps to the edge of the data block. It is the fastest way to move through long lists."
   },
   {
-    id: "1.5.q3",
-    type: "mcq",
-    question: "You're in A1 of a column filled to A5000 with no gaps. Which keystroke selects A1:A5000?",
-    options: ["Ctrl + ↓", "Ctrl + Shift + ↓", "Shift + End", "Ctrl + A"],
-    correct: 1,
-    explanation: "Ctrl alone moves the cursor without selecting; adding Shift extends the selection as it travels. Ctrl+A also works here — it selects the current contiguous block — but it behaves differently once the cursor is outside the data, and it stops at gaps just as Ctrl+Shift+↓ does."
+    "id": "1.5.q2",
+    "type": "mcq",
+    "question": "Which shortcut selects from the active cell down to the last filled cell in the column?",
+    "options": [
+      "Ctrl+A",
+      "Shift+End",
+      "Ctrl+↓",
+      "Ctrl+Shift+↓"
+    ],
+    "correct": 3,
+    "explanation": "Adding Shift to Ctrl+↓ selects everything you pass over, so you can select thousands of rows in one step."
+  },
+  {
+    "id": "1.5.q3",
+    "type": "mcq",
+    "question": "A column has a blank cell in the middle. What does Ctrl+↓ do from the first cell?",
+    "options": [
+      "It stops at the last cell before the blank",
+      "It jumps to the very last row of the sheet",
+      "It skips the blank and carries on",
+      "It selects the whole column"
+    ],
+    "correct": 0,
+    "explanation": "Ctrl+↓ moves to the edge of a block of data and stops at a gap. If it stops early, there is a blank cell in your data."
   }
-]
+];

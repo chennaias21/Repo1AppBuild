@@ -237,36 +237,36 @@ Step 8: =FILTER(A2:E9,(B2:B9="North")*(D2:D9>10),"None found")
 
 export const quiz = [
   {
-    id: "6.3.q1",
-    type: "truefalse",
-    question: "=SUM(D2:D200) changes its result when you apply a filter to the data.",
-    correct: false,
-    explanation: "SUM reads every cell in the range whether or not it's hidden, so the total stays the same while the visible rows show a subset. That mismatch is how a correct total ends up looking wrong to a reader. Use =SUBTOTAL(109,D2:D200) for a filter-aware total, or a Table's Total Row, which uses SUBTOTAL automatically."
+    "id": "6.3.q1",
+    "type": "truefalse",
+    "question": "=SUM(E2:E9) still includes the rows that a filter has hidden.",
+    "correct": true,
+    "explanation": "Normal formulas do not notice filters. SUM adds hidden rows too, so a filtered list can show a total you did not expect."
   },
   {
-    id: "6.3.q2",
-    type: "scenario",
-    question: "A date column's filter dropdown offers Text Filters — Contains, Begins With — rather than Date Filters like This Month. What does that tell you?",
-    options: [
-      "The column needs a Date number format applied",
-      "The dates are stored as text, not as date serial numbers",
-      "The filter needs to be removed and re-added",
-      "The column contains a mix of past and future dates"
+    "id": "6.3.q2",
+    "type": "mcq",
+    "question": "Which formula totals only the rows visible after filtering?",
+    "options": [
+      "=MAX(E2:E9)",
+      "=COUNT(E2:E9)",
+      "=SUBTOTAL(109,E2:E9)",
+      "=SUM(E2:E9)"
     ],
-    correct: 1,
-    explanation: "Excel offers filter types based on what the column actually contains, so text filters on a date column mean the values are text. Applying a Date format won't help — formatting changes appearance, not the stored type (Lesson 2.4). Fix it with DATEVALUE or Text to Columns, setting the DMY/MDY order explicitly. Usefully, the filter menu doubles as a free data-type diagnostic."
+    "correct": 2,
+    "explanation": "SUBTOTAL with 109 adds only the visible cells. A Table's Total Row uses it for you."
   },
   {
-    id: "6.3.q3",
-    type: "decision",
-    question: "You're building a report that colleagues will filter themselves before reading the totals. Dropdown filters or slicers?",
-    options: [
-      "Slicers — the active filter is visible on screen",
-      "Dropdown filters — they take no space",
-      "Neither; lock the sheet so nobody can filter",
-      "Both, to give people a choice"
+    "id": "6.3.q3",
+    "type": "mcq",
+    "question": "What is the main advantage of a slicer over a filter drop-down?",
+    "options": [
+      "It shows the active filter as buttons on screen",
+      "It removes duplicates",
+      "It filters faster",
+      "It works without a Table"
     ],
-    correct: 0,
-    explanation: "A dropdown gives no indication that a filter is active — the only signals are blue row numbers and gaps in the row sequence, and nobody checks those. A slicer shows the current selection as highlighted buttons, so anyone reading the report can see what it's showing. That matters most when the report leaves your hands: the commonest filter accident is someone reporting one region's figures believing them to be company-wide. Slicers also drive multiple pivots at once, which is the basis of a dashboard."
+    "correct": 0,
+    "explanation": "Slicers make the filter visible to anyone reading the sheet, and they are easy to click."
   }
-]
+];

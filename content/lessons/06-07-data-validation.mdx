@@ -254,39 +254,35 @@ Two mitigations. **Circle Invalid Data** (Data → Data Validation → the dropd
 export const quiz = [
   {
     "id": "6.7.q1",
-    "type": "formula",
-    "question": "A department name is in cell C2, and you have named ranges matching each department. Build the Data Validation list source for a dependent designation dropdown.",
-    "tokens": [
-      "C2",
-      "$C$2",
-      ")",
-      "INDIRECT(",
-      "OFFSET("
+    "type": "mcq",
+    "question": "What does a Data Validation list do?",
+    "options": [
+      "Locks the cell so no one can edit it",
+      "Sorts the entries alphabetically",
+      "Lets people pick from a drop-down instead of typing",
+      "Removes duplicate entries"
     ],
-    "accept": [
-      "=INDIRECT(C2)",
-      "=INDIRECT($C2)"
-    ],
-    "explanation": "INDIRECT converts the text in C2 into a reference to the range of that name, so choosing Sales in C2 makes the dropdown show the range named Sales. The named ranges must match the parent values exactly — and because range names can't contain spaces, a value like \"Human Resources\" needs =INDIRECT(SUBSTITUTE(C2,\" \",\"_\")) with underscored range names."
+    "correct": 2,
+    "explanation": "A drop-down keeps entries consistent, so your counts, filters and pivots do not split one department into several spellings."
   },
   {
     "id": "6.7.q2",
-    "type": "decision",
-    "question": "Your Dept dropdown feeds a pivot table. Which Error Alert style do you choose?",
-    "options": [
-      "Stop — it rejects the entry outright",
-      "Warning — friendlier, lets people proceed if they're sure",
-      "Information — notifies without interrupting",
-      "None — rely on the dropdown being convenient"
-    ],
-    "correct": 0,
-    "explanation": "Warning and Information both accept the invalid value if the user proceeds, and people do proceed — a dialog offering to continue reads as optional rather than as a rule. Since a single variant like \"sales \" splits a pivot category and quietly undercounts, anything feeding a pivot or lookup needs Stop, which has no way through. Reserve Warning for genuinely advisory checks where an unusual-but-legitimate value is possible."
+    "type": "truefalse",
+    "question": "Data Validation stops people from pasting invalid values into a cell.",
+    "correct": false,
+    "explanation": "Pasting bypasses validation completely. Use Circle Invalid Data to find entries that slipped through."
   },
   {
     "id": "6.7.q3",
-    "type": "truefalse",
-    "question": "Data Validation prevents invalid values from being pasted into a validated range.",
-    "correct": false,
-    "explanation": "Validation intercepts typed entries only — a paste writes straight past it with no prompt and nothing logged. This is its most important limitation, because copying a block from last month's sheet can reintroduce every value you thought you'd blocked. Use Data → Data Validation → Circle Invalid Data to find what got through, and protect the sheet with only entry cells unlocked to stop most casual pasting."
+    "type": "mcq",
+    "question": "Which Error Alert style rejects an invalid entry completely?",
+    "options": [
+      "Warning",
+      "Stop",
+      "None",
+      "Information"
+    ],
+    "correct": 1,
+    "explanation": "Stop will not let the entry through. Warning and Information let people carry on, so they do not enforce the list."
   }
 ];

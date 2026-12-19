@@ -181,36 +181,36 @@ The rule from here on: **if a number can be calculated from other numbers, never
 
 export const quiz = [
   {
-    id: "1.1.q1",
-    type: "mcq",
-    question: "What makes Excel more useful than a calculator for workplace data?",
-    options: [
-      "It has more functions available",
-      "It remembers the relationships between cells and recalculates automatically",
+    "id": "1.1.q1",
+    "type": "mcq",
+    "question": "Why is Excel more useful than a calculator for work data?",
+    "options": [
+      "It has more buttons",
+      "It recalculates automatically when the numbers change",
       "It can print results",
-      "It handles larger numbers"
+      "It can store bigger numbers"
     ],
-    correct: 1,
-    explanation: "A calculator gives you an answer once. Excel maintains the answer forever — change an input and everything connected to it updates. That automatic recalculation is the core value, and it's why a typed total is a liability while a formula is an asset."
+    "correct": 1,
+    "explanation": "Excel remembers how cells relate to each other, so changing one number updates every total that depends on it."
   },
   {
-    id: "1.1.q2",
-    type: "truefalse",
-    question: "Excel is the right tool for storing customer records that fifty people need to edit simultaneously every day.",
-    correct: false,
-    explanation: "That's a database job. Under that load Excel produces file locks, conflicting copies and the familiar \"report_FINAL_v3_updated.xlsx\" problem. Knowing when not to use Excel is a genuinely valuable skill — it's also bad at holding sensitive data securely and stops at 1,048,576 rows per sheet."
+    "id": "1.1.q2",
+    "type": "truefalse",
+    "question": "Excel is the right tool for a customer list that dozens of people update every day.",
+    "correct": false,
+    "explanation": "Excel is built for analysis and reports. A list that many people edit at once belongs in a shared database or system."
   },
   {
-    id: "1.1.q3",
-    type: "scenario",
-    question: "Your manager wants a monthly sales report that gets new figures each month. Should you type the totals or calculate them?",
-    options: [
-      "Type them — it's faster and the figures are already known",
-      "Calculate them, because a typed total silently stays wrong when the source data changes",
-      "Type them but add a note showing when they were last checked",
-      "Either works as long as you double-check each month"
+    "id": "1.1.q3",
+    "type": "scenario",
+    "question": "Your monthly sales report gets new figures every month. How should the totals be produced?",
+    "options": [
+      "Typed in, then checked once a year",
+      "It makes no difference",
+      "With formulas, so they update when the data changes",
+      "Typed in by hand, because it is faster"
     ],
-    correct: 1,
-    explanation: "A typed total is frozen at the moment you typed it. Next month someone updates the source and the typed figure stays as it was — looking exactly like a real number, with nothing to flag it. Nobody catches it because there's no symptom. A formula cannot go stale, which is why the habit is absolute rather than a judgement call."
+    "correct": 2,
+    "explanation": "A typed total stays the same even when the data changes. A formula always shows the current result."
   }
-]
+];

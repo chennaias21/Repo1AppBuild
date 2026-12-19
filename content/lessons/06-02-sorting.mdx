@@ -237,49 +237,41 @@ Step 6: =SORT(EmpMaster,5,-1)
 export const quiz = [
   {
     "id": "6.2.q1",
-    "type": "scenario",
-    "question": "A colleague selected just the Salary column in a 180-row employee list, sorted it descending, and saved. What has happened?",
+    "type": "mcq",
+    "question": "Why should you never select a single column and sort it?",
     "options": [
-      "Nothing — Excel always sorts complete rows",
-      "Every salary is now attached to the wrong employee, with no error shown",
-      "Excel would have refused the sort",
-      "Only the first and last rows are affected"
+      "Excel will refuse to sort",
+      "The file becomes read-only",
+      "The column loses its format",
+      "Only that column moves, so values end up next to the wrong rows"
     ],
-    "correct": 1,
-    "explanation": "Sorting a selected column moves only that column's values and leaves every other column in place, so each salary lands beside whichever name happens to occupy that row now. Nothing errors and the result looks entirely plausible — a clean descending column of salaries next to names. Excel does warn via the Sort Warning dialog, but it's routinely dismissed. Ctrl+Z recovers it instantly; after a save and close, it doesn't."
+    "correct": 3,
+    "explanation": "Every salary would be attached to the wrong person, with no warning. Click one cell in the list, or choose Expand the selection."
   },
   {
     "id": "6.2.q2",
     "type": "mcq",
-    "question": "You need designations sorted as Executive, Analyst, Lead, Manager, Sr Manager. What do you use?",
+    "question": "You want employees sorted by Department and, inside each department, by CTC. What do you use?",
     "options": [
-      "Sort A→Z, then manually move rows",
-      "A Custom List, set via the Order dropdown in the Sort dialog",
-      "Add a hidden numeric column and sort on that",
-      "Sort Z→A instead"
+      "Sort A to Z twice on the same column",
+      "Filter, then sort",
+      "Data → Sort, with two levels (Add Level)",
+      "A pivot table"
     ],
-    "correct": 1,
-    "explanation": "A Custom List lets you define any sequence, and Excel remembers it for future sorts and for AutoFill. Option 3 works and is sometimes used, but it means maintaining a parallel column that can fall out of sync with the designations — a custom list needs no extra data. Alphabetical order agrees with a real hierarchy only by coincidence, which is why neither A→Z nor Z→A helps here."
+    "correct": 2,
+    "explanation": "Multi-level sorting applies the levels in order: first Department, then CTC within each department."
   },
   {
     "id": "6.2.q3",
-    "type": "formula",
-    "question": "On Microsoft 365, build a formula returning a Table named EmpMaster sorted by its 5th column, largest to smallest, without changing the source data.",
-    "tokens": [
-      "+",
-      "6,",
-      "SORT(",
-      "-",
-      "5,",
-      "EmpMaster,",
-      "1",
-      "FILTER(",
-      ")"
+    "type": "mcq",
+    "question": "How do you sort designations in a set order such as Executive, Analyst, Lead, Manager?",
+    "options": [
+      "Use a Custom List in the Sort dialog",
+      "Sort A to Z",
+      "Rename each designation with a number",
+      "Sort Z to A"
     ],
-    "accept": [
-      "=SORT(EmpMaster,5,-1)",
-      "=SORT(EmpMaster, 5, -1)"
-    ],
-    "explanation": "SORT returns a live sorted copy and leaves the original order intact — which matters because physically sorting a range moves cells, changing what relative references elsewhere point at. The -1 gives descending order; 1 or omitting it gives ascending. On older Excel versions you'd need to sort a duplicate of the data instead."
+    "correct": 0,
+    "explanation": "A custom list tells Excel the order you want, which is not alphabetical."
   }
 ];

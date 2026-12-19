@@ -231,42 +231,42 @@ The `#DIV/0!` on row 3 is **expected behaviour**, not a bug — a claim with no 
 
 export const quiz = [
   {
-    id: "7.4.q1",
-    type: "mcq",
-    question: "A formula that worked yesterday now returns #REF!. What most likely happened?",
-    options: [
-      "The file needs recalculating",
-      "A row, column or sheet the formula referenced was deleted",
-      "The cell format changed to text",
-      "The workbook is in Manual calculation mode"
+    "id": "7.4.q1",
+    "type": "mcq",
+    "question": "What does #REF! usually mean?",
+    "options": [
+      "The file needs saving",
+      "A number is too large",
+      "A cell the formula referred to was deleted",
+      "The text is too long"
     ],
-    correct: 1,
-    explanation: "#REF! means a broken reference — something the formula pointed at no longer exists. Deleting a column inside a lookup range, removing a sheet, or deleting rows a formula depended on all produce it. Unlike #N/A, this is always a bug rather than a fact about the data, which is why wrapping lookups in IFNA rather than IFERROR matters: IFERROR would hide it."
+    "correct": 2,
+    "explanation": "Deleting a row, column or sheet that a formula uses breaks the reference. Press Ctrl+Z, or rebuild the formula."
   },
   {
-    id: "7.4.q2",
-    type: "scenario",
-    question: "Your #NAME? error appears on a formula using XLOOKUP that works perfectly on your own machine. A colleague on Excel 2019 sees the error. What's the cause?",
-    options: [
-      "Their file is corrupted",
-      "XLOOKUP requires Microsoft 365 or Excel 2021 — it doesn't exist in 2019",
-      "They need to enable an add-in",
-      "The lookup range is on a closed workbook"
+    "id": "7.4.q2",
+    "type": "mcq",
+    "question": "What does #NAME? usually mean?",
+    "options": [
+      "The cell is empty",
+      "A number is too small",
+      "Excel does not recognise a function or name, often a typing mistake",
+      "The sheet name is too long"
     ],
-    correct: 1,
-    explanation: "#NAME? means Excel doesn't recognise a name — usually a misspelled function, text without quotes, or a function that version doesn't have. XLOOKUP, IFS, TEXTJOIN, CONCAT, FILTER, LET and LAMBDA all need newer versions. Wrapping it in IFERROR won't help, because the function itself is unrecognised. For mixed-version teams, INDEX MATCH works everywhere (Lesson 5.3)."
+    "correct": 2,
+    "explanation": "Check the spelling of the function, such as SUMM instead of SUM, and any named ranges."
   },
   {
-    id: "7.4.q3",
-    type: "decision",
-    question: "A lookup returns #N/A for 5% of rows because those employees genuinely left the company. The column feeds a report others read. What's the best response?",
-    options: [
-      "Wrap it in IFNA with a clear label such as \"Not in master\"",
-      "Wrap it in IFERROR with \"\" so the report looks clean",
-      "Leave the #N/A visible — errors should never be hidden",
-      "Delete those rows from the report"
+    "id": "7.4.q3",
+    "type": "mcq",
+    "question": "Which error does a lookup return when it cannot find the value?",
+    "options": [
+      "#DIV/0!",
+      "#VALUE!",
+      "#N/A",
+      "#REF!"
     ],
-    correct: 0,
-    explanation: "IFNA handles the one error you expect while leaving structural bugs like #REF! visible, and a meaningful label tells the reader what actually happened rather than hiding it. Option 2 uses the broader IFERROR and destroys the information — it would also mask a broken column index. Option 3 leaves a report others can't read and breaks any SUM over the column. Option 4 silently changes the dataset, which is worse than any error message."
+    "correct": 2,
+    "explanation": "#N/A means not available: the value was not found. Check for spaces and text-versus-number differences."
   }
-]
+];

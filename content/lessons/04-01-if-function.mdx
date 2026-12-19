@@ -215,56 +215,47 @@ export const quiz = [
   {
     "id": "4.1.q1",
     "type": "mcq",
-    "question": "What does =IF(C2>100,\"High\") return when C2 contains 50?",
+    "question": "What does =IF(C2>=24,\"Full\",\"Short\") return when C2 contains 19?",
     "options": [
-      "A blank cell",
-      "The word FALSE",
-      "0",
-      "#VALUE!"
+      "19",
+      "Full",
+      "FALSE",
+      "Short"
     ],
-    "correct": 1,
-    "explanation": "Omitting the third argument makes Excel return the literal word FALSE — dangerous because it looks like a deliberate value rather than a mistake. Write \"\" as the third argument if you want the cell to appear blank."
+    "correct": 3,
+    "explanation": "19 is not 24 or more, so the test is false and IF returns the third argument, the value for false."
   },
   {
     "id": "4.1.q2",
     "type": "formula",
-    "question": "Days worked are in D2, the standard month is in $H$1, and the overtime rate per extra day is in $H$2. Build a formula returning overtime pay, or 0 if none was earned.",
+    "question": "Days present are in C2. Build a formula that shows \"Full\" for 24 days or more, otherwise \"Short\".",
     "tokens": [
-      "IF(",
-      ">",
-      "D2",
-      "-",
-      "*",
-      "$H$2,",
-      "$H$1",
-      "(",
-      "H1,",
+      "C2",
+      ">=",
+      "24,",
       "IFS(",
-      "$H$1,",
+      "IF(",
       "<",
-      "D2",
-      "$D$2",
-      "0",
-      ")",
+      "\"Short\"",
+      "\"Full\",",
       ")"
     ],
     "accept": [
-      "=IF(D2>$H$1,(D2-$H$1)*$H$2,0)",
-      "=IF(D2>$H$1,$H$2*(D2-$H$1),0)"
+      "=IF(C2>=24,\"Full\",\"Short\")"
     ],
-    "explanation": "The IF prevents a negative result — without it, anyone below the standard month gets paid a negative amount. Note both thresholds are referenced rather than typed, so a rate change is a single edit instead of one per row."
+    "explanation": "IF has three parts: the test, the result if it is true, and the result if it is false."
   },
   {
     "id": "4.1.q3",
-    "type": "scenario",
-    "question": "Your formula =IF(D2<20,\"Review\",\"OK\") flagged four employees whose day-counts are blank because their records haven't synced yet. What happened?",
+    "type": "mcq",
+    "question": "What does =IF(C2>24,\"Yes\") show when C2 contains 19?",
     "options": [
-      "Excel treated the blanks as errors; wrap the formula in IFERROR",
-      "Excel treated the blanks as 0, which is below 20 — test for blank first",
-      "The operator should be <= rather than <",
-      "D2 needs an absolute reference"
+      "\"No\"",
+      "FALSE",
+      "0",
+      "A blank cell"
     ],
     "correct": 1,
-    "explanation": "An empty cell evaluates as 0 in a numeric comparison, and 0 is below 20. Nothing errors — the formula runs correctly and produces output that looks legitimate, which is why this reaches managers before anyone catches it. Fix: =IF(D2=\"\",\"\",IF(D2<20,\"Review\",\"OK\")). The rule: on anything where falling below a threshold has a consequence for a person, test for blank before you test for value."
+    "explanation": "If you leave out the third argument, IF shows the word FALSE when the test fails. Add a third argument, such as \"No\", to control what appears."
   }
 ];

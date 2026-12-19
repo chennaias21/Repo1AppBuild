@@ -203,48 +203,41 @@ Step 6: =TRIM(B2) in a helper column, Paste Values back, then split
 export const quiz = [
   {
     "id": "7.1.q1",
-    "type": "formula",
-    "question": "Build a formula that counts how many cells in D2:D500 are text rather than numbers.",
-    "tokens": [
-      "D2:D500",
-      "--",
-      ")",
-      "ISTEXT(",
-      "SUMPRODUCT(",
-      "SUM(",
-      ")",
-      "ISNUMBER("
+    "type": "mcq",
+    "question": "Which tool splits one column, such as MUM-E1001, into two columns at the hyphen?",
+    "options": [
+      "Flash Fill only",
+      "Text to Columns",
+      "Find & Replace",
+      "Remove Duplicates"
     ],
-    "accept": [
-      "=SUMPRODUCT(--ISTEXT(D2:D500))",
-      "=COUNTIF(D2:D500,\"*\")"
-    ],
-    "explanation": "ISTEXT returns an array of TRUE/FALSE, the double minus converts those to 1/0, and SUMPRODUCT adds them. Run this on every numeric column of a new export — anything other than 0 means SUM will silently skip those rows and understate your total with no error."
+    "correct": 1,
+    "explanation": "Text to Columns splits text at a delimiter such as a comma, space or hyphen. It is on the Data tab."
   },
   {
     "id": "7.1.q2",
     "type": "mcq",
-    "question": "You're about to split a Name column into First and Last. What must you do first?",
+    "question": "What should you do before using Text to Columns on a column?",
     "options": [
-      "Sort the column alphabetically",
-      "Insert blank columns to the right of the Name column",
-      "Format the column as Text",
-      "Remove the header row"
+      "Insert blank columns to its right",
+      "Sort the column",
+      "Convert it to a Table",
+      "Delete the header row"
     ],
-    "correct": 1,
-    "explanation": "Text to Columns overwrites the columns to its right, and the only warning is a generic prompt that's easy to click through. Splitting into two columns destroys whatever sits in the next column — which in an HR export is often salary or joining date. Insert as many blank columns as you're about to create, every time."
+    "correct": 0,
+    "explanation": "The split text spills into the columns on the right and overwrites anything already there."
   },
   {
     "id": "7.1.q3",
-    "type": "scenario",
-    "question": "A CSV export gives dates as 03/04/2026. Your tenure calculations return #VALUE!. Why is Text to Columns safer than DATEVALUE here?",
+    "type": "mcq",
+    "question": "Numbers from an export are left-aligned and SUM returns 0. What is a quick way to fix them?",
     "options": [
-      "DATEVALUE only works on Microsoft 365",
-      "03/04/2026 is ambiguous — Text to Columns makes you state DMY or MDY, while DATEVALUE guesses from regional settings",
-      "DATEVALUE cannot handle slashes as separators",
-      "Text to Columns is faster on large datasets"
+      "Select the cells, use Text to Columns, and click Finish",
+      "Change the font",
+      "Sort the column",
+      "Add a filter"
     ],
-    "correct": 1,
-    "explanation": "Is that 3 April or 4 March? DATEVALUE resolves it using your machine's regional settings and will silently produce the wrong date for every ambiguous value — a bug you may not notice for months, because the dates all look plausible. Text to Columns step 3 requires you to state the source order explicitly, so the conversion is correct by construction rather than by luck."
+    "correct": 0,
+    "explanation": "Running Text to Columns without changing anything converts text-numbers into real numbers in one step."
   }
 ];

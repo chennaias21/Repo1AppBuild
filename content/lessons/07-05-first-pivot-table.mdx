@@ -218,36 +218,36 @@ Step 2: South (1,185,000) · Step 3: South Q2 (810,000) · Step 4: 1,080,000 · 
 
 export const quiz = [
   {
-    id: "7.5.q1",
-    type: "mcq",
-    question: "You drag a numeric Revenue field into the Values zone and Excel shows \"Count of Revenue\" instead of Sum. What does that tell you?",
-    options: [
-      "Pivot tables always default to Count",
-      "The Revenue column contains text values, not numbers",
-      "The Values zone needs a second field",
-      "The pivot needs refreshing"
+    "id": "7.5.q1",
+    "type": "mcq",
+    "question": "Which four areas does a PivotTable have?",
+    "options": [
+      "Header, Body, Footer and Total",
+      "Filters, Columns, Rows and Values",
+      "Data, Format, Chart and Print",
+      "Sort, Filter, Group and Total"
     ],
-    correct: 1,
-    explanation: "Excel chooses Sum for numeric fields and Count for text. Getting Count on a column you believe is numeric means those values are text — the Lesson 2.2 problem surfacing. Pivot tables are a useful text-number detector because of this. Fix the source with Text to Columns, then refresh; changing the aggregation to Sum manually would return 0."
+    "correct": 1,
+    "explanation": "Rows and Columns decide how the data is laid out, Values holds the numbers to summarise, and Filters narrows the whole table."
   },
   {
-    id: "7.5.q2",
-    type: "truefalse",
-    question: "A pivot table updates automatically when you change the source data.",
-    correct: false,
-    explanation: "It keeps showing the previous figures until you refresh with Alt+F5, or Ctrl+Alt+F5 for every pivot in the workbook. There's no warning and no stale-data indicator, which is why reporting from an unrefreshed pivot is such a common error. Make refreshing the reflex immediately after pasting new data, before you read any figure."
+    "id": "7.5.q2",
+    "type": "truefalse",
+    "question": "A PivotTable updates automatically when you change the source data.",
+    "correct": false,
+    "explanation": "You must refresh it (Data → Refresh All). Forgetting to refresh is the most common reason a pivot shows old numbers."
   },
   {
-    id: "7.5.q3",
-    type: "decision",
-    question: "You're about to build a pivot on a 5,000-row export that gets replaced monthly. What do you do to the source first?",
-    options: [
-      "Convert it to a Table with Ctrl+T",
-      "Define a named range covering the data",
-      "Add filter buttons and freeze the headers",
-      "Nothing — point the pivot at the range"
+    "id": "7.5.q3",
+    "type": "mcq",
+    "question": "A Revenue field shows \"Count of Revenue\" instead of the sum. What does that usually mean?",
+    "options": [
+      "The field is in the wrong zone",
+      "The Values area is full",
+      "Some of the revenue cells hold text or are blank",
+      "The pivot needs to be refreshed"
     ],
-    correct: 0,
-    explanation: "A Table expands to absorb new rows, so next month's larger export needs only a refresh rather than re-pointing the pivot source. Options 2 and 4 both leave you editing the source range every month, and the classic failure is updating three of four pivots and reporting a figure that's short by the new rows. Option 3 is useful but a Table gives you filters and frozen headers anyway."
+    "correct": 2,
+    "explanation": "Excel sums a field only when every cell in it is a number. Fix the text-numbers in the source, then refresh."
   }
-]
+];

@@ -225,42 +225,42 @@ Sheets: Dashboard (green) · Pivots (blue) · Working (blue) · RawData (grey) �
 
 export const quiz = [
   {
-    id: "8.3.q1",
-    type: "decision",
-    question: "You've built fourteen charts covering every dimension of your data. What should you do before sharing the dashboard?",
-    options: [
-      "Cut it to five to seven elements, keeping only those where a change would trigger an action",
-      "Split it across two screens so everything fits legibly",
-      "Add a table of contents so readers can find what they need",
-      "Keep all fourteen — more information is more useful to the reader"
+    "id": "8.3.q1",
+    "type": "mcq",
+    "question": "How many numbers (KPIs) should a dashboard show at most?",
+    "options": [
+      "As many as possible",
+      "Exactly twelve",
+      "Five to seven",
+      "Only one"
     ],
-    correct: 0,
-    explanation: "A dashboard's job is to make the important thing obvious, and fourteen elements guarantees nothing is. The test for each is whether anyone would act differently if that number changed — metrics that fail it are decoration and belong on a detail sheet. Splitting across two screens or adding navigation treats a curation problem as a layout problem, which is what Meera's first attempt did before the CHRO asked her to just send one number."
+    "correct": 2,
+    "explanation": "Too many numbers hide the important ones. Keep only those that lead to an action."
   },
   {
-    id: "8.3.q2",
-    type: "scenario",
-    question: "Your dashboard uses red fills for below-target figures and green for above. A colleague says he can't tell them apart. What's the fix?",
-    options: [
-      "Use brighter shades of red and green",
-      "Pair the colour with a second signal — an arrow, an icon, or a +/− sign",
-      "Add a legend explaining the colour coding",
-      "Switch to blue and orange instead"
+    "id": "8.3.q2",
+    "type": "mcq",
+    "question": "What should you decide before you build a dashboard?",
+    "options": [
+      "Which colours to use",
+      "Which fonts look best",
+      "How many charts fit",
+      "The decision it supports and who will read it"
     ],
-    correct: 1,
-    explanation: "Around 8% of men have some red-green colour blindness, so colour alone excludes a meaningful share of readers — and brighter shades don't help, because the problem is hue discrimination rather than intensity. Pairing colour with a shape or symbol means the signal survives without it. Option 4 is a genuine improvement for accessibility and worth considering, but it still relies on colour as the only channel; a legend doesn't help someone who can't distinguish the fills in the first place."
+    "correct": 3,
+    "explanation": "A dashboard exists to help someone decide something. Start from that decision, not from the data you have."
   },
   {
-    id: "8.3.q3",
-    type: "mcq",
-    question: "Where should the raw monthly data export live in a dashboard workbook?",
-    options: [
-      "On the Dashboard sheet, below the charts",
-      "On its own sheet, converted to a Table, never edited directly",
-      "In a separate workbook linked by formulas",
-      "Pasted directly into the pivot table source range each month"
+    "id": "8.3.q3",
+    "type": "mcq",
+    "question": "Where should the raw data live in a dashboard workbook?",
+    "options": [
+      "On its own sheet, separate from the dashboard",
+      "In a text box",
+      "On the dashboard sheet, under the charts",
+      "In a separate file by email"
     ],
-    correct: 1,
-    explanation: "A dedicated RawData sheet holding a Table means next month is paste-and-refresh: the Table absorbs new rows and every pivot, chart and tile follows. Keeping it on the Dashboard sheet makes the file slow and the layout fragile. A separate workbook adds broken-link risk for no benefit here. And editing the source range by hand each month is exactly the maintenance burden Tables exist to remove."
+    "correct": 0,
+    "explanation": "Keeping data, calculations and the dashboard on separate sheets lets you update the data without breaking the layout."
   }
-]
+];

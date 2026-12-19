@@ -205,42 +205,42 @@ The `!` in `expense_export!D2:D6` separates a sheet name from a cell address, an
 
 export const quiz = [
   {
-    id: "1.4.q1",
-    type: "mcq",
-    question: "You've built twelve columns of formulas in a file you opened as a .csv, and you keep pressing Ctrl+S. What is happening?",
-    options: [
-      "Nothing — Excel preserves formulas in any format",
-      "Every formula is being converted to a fixed value on each save",
-      "Excel is creating a hidden .xlsx backup alongside it",
-      "The formulas are kept but the formatting is lost"
+    "id": "1.4.q1",
+    "type": "mcq",
+    "question": "Which file format keeps your formulas, formatting and charts?",
+    "options": [
+      ".txt",
+      ".csv",
+      ".xlsx",
+      ".pdf"
     ],
-    correct: 1,
-    explanation: "CSV is plain text with no concept of formulas, multiple sheets or formatting, so each save keeps only the active sheet's values. Excel does warn you, but the warning appears on every save and people learn to click through it. That's exactly how Sandeep lost four months of calculation logic. Press F12 and save as .xlsx before doing any work on a CSV."
+    "correct": 2,
+    "explanation": "A .xlsx file is a normal Excel workbook. Formats such as .csv and .txt store only plain values."
   },
   {
-    id: "1.4.q2",
-    type: "scenario",
-    question: "A colleague sends headcount.csv. You need to add lookups and a pivot table, and you'll update it monthly. What's your first action?",
-    options: [
-      "Start building — you can convert the format later",
-      "Press F12 and save it as .xlsx before touching anything",
-      "Copy the data into a new workbook by hand",
-      "Ask them to resend it as an Excel file"
+    "id": "1.4.q2",
+    "type": "mcq",
+    "question": "What is a .csv file?",
+    "options": [
+      "A PDF copy of a sheet",
+      "A password-protected workbook",
+      "A workbook that can contain macros",
+      "A plain text file with values separated by commas"
     ],
-    correct: 1,
-    explanation: "Converting first takes two seconds and protects everything you build afterwards. Option 3 works but is slower and risks transcription errors. Option 4 delays you for no reason — CSV is a perfectly good transport format, it's just not a working format. Keep the original CSV as your untouched raw source so next month you replace only that file."
+    "correct": 3,
+    "explanation": "CSV files hold only the data. They keep no formulas, formatting or charts, which makes them easy to share between systems."
   },
   {
-    id: "1.4.q3",
-    type: "decision",
-    question: "You're about to spend three hours building a model in a file saved on your local drive, not OneDrive. What two settings do you check first?",
-    options: [
-      "AutoRecover interval and Calculation mode",
-      "Print area and page orientation",
-      "The file format and the sheet count",
-      "Gridlines and the default font"
+    "id": "1.4.q3",
+    "type": "scenario",
+    "question": "A colleague sends data as a .csv file. You want to add formulas and charts to it. What do you do first?",
+    "options": [
+      "Keep working in the .csv and save often",
+      "Save it as an .xlsx workbook",
+      "Add the formulas first and convert it later",
+      "Copy the data into a Word document"
     ],
-    correct: 0,
-    explanation: "A local file has no AutoSave, so set AutoRecover to 2 minutes — the default 10 means a crash can cost you ten minutes of a three-hour build. And confirm Calculation is Automatic, because building on stale results makes every check you do along the way meaningless. Worth adding a third: press F12 and save a named version immediately, so Ctrl+S works silently from then on."
+    "correct": 1,
+    "explanation": "A .csv file cannot keep formulas or charts, so they would be lost when you save. Save as .xlsx before you start building."
   }
-]
+];

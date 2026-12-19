@@ -241,48 +241,47 @@ export const quiz = [
   {
     "id": "5.1.q1",
     "type": "mcq",
-    "question": "What does the fourth argument of VLOOKUP control, and what happens if you leave it out?",
+    "question": "What does the last argument, 0 (or FALSE), do in VLOOKUP?",
     "options": [
-      "Whether the range is locked; omitting it causes #REF!",
-      "Exact vs approximate match; omitting it defaults to approximate, which returns wrong values on unsorted data",
-      "Which column to return; omitting it returns column 1",
-      "Case sensitivity; omitting it makes the match case-sensitive"
+      "It returns the first column",
+      "It sorts the table first",
+      "It ignores errors",
+      "It looks for an exact match only"
     ],
-    "correct": 1,
-    "explanation": "0 or FALSE means exact match. 1 or TRUE means approximate, and that is the default when the argument is omitted. On unsorted data, approximate match returns whatever value it stopped near — a plausible wrong answer with no error. Always type the ,0) explicitly. The only time you want approximate match is a deliberately sorted band table (Lesson 5.5)."
+    "correct": 3,
+    "explanation": "Exact match is what you want for IDs and codes. Leaving it out means approximate match, which can return the wrong row."
   },
   {
     "id": "5.1.q2",
     "type": "formula",
-    "question": "EmpIDs are in A2 downward. The master occupies H2:L300 with EmpID in column H and designation in column K. Build the formula for B2, ready to fill down.",
+    "question": "EmpID is in A2. The table H2:J6 has EmpID in column H, Name in I and Department in J. Build a formula that returns the department.",
     "tokens": [
-      "4,",
-      "A2,",
-      "0",
-      "VLOOKUP(",
-      ")",
       "HLOOKUP(",
-      "$H$2:$L$300,",
-      "5,",
-      "$A$2,"
+      "A2,",
+      "VLOOKUP(",
+      "0",
+      ")",
+      "$H$2:$J$6,",
+      "3,",
+      "2,"
     ],
     "accept": [
-      "=VLOOKUP(A2,$H$2:$L$300,4,0)",
-      "=VLOOKUP(A2,$H$2:$L$300,4,FALSE)"
+      "=VLOOKUP(A2,$H$2:$J$6,3,0)",
+      "=VLOOKUP(A2,$H$2:$J$6,3,FALSE)"
     ],
-    "explanation": "Column K is the 4th column of the range H:L — counted from the start of your range, not from column A of the sheet. The range must be locked with F4, or filling down shifts it one row per row and the lower rows search a range that no longer holds the records. And the 0 is not optional."
+    "explanation": "The 3 means the third column of the table. The $ signs lock the table so it stays put when you fill the formula down."
   },
   {
     "id": "5.1.q3",
-    "type": "scenario",
-    "question": "Your VLOOKUP returns #N/A for about 30 of 400 rows. The IDs look identical in both sheets. What are the two things to check first?",
+    "type": "mcq",
+    "question": "VLOOKUP returns #N/A even though the ID looks the same in both lists. What is a common cause?",
     "options": [
-      "Whether the table range is locked, and whether the column index is correct",
-      "Trailing spaces (compare LEN and LEN(TRIM)) and data type (compare ISNUMBER on both sides)",
-      "Whether the master is sorted, and whether the file needs recalculating",
-      "Whether IFNA is wrapping the formula, and whether the sheet is protected"
+      "The formula is in the wrong column",
+      "The table has too many rows",
+      "An extra space, or one ID is stored as text and the other as a number",
+      "The sheet is protected"
     ],
-    "correct": 1,
-    "explanation": "Both causes are invisible on screen, which is why they account for most real-world VLOOKUP failures. A trailing space makes \"E1001 \" a different value from \"E1001\" — check with =LEN(A2) against =LEN(TRIM(A2)). A text ID will not match a numeric one — check with =ISNUMBER() on both sides; they must agree. Option 1 lists real problems, but an unlocked range fails on a contiguous block of lower rows rather than a scattered 30, and a wrong column index returns wrong values rather than #N/A."
+    "correct": 2,
+    "explanation": "Matching must be exact, and invisible differences count. Check with LEN, TRIM and ISNUMBER."
   }
 ];

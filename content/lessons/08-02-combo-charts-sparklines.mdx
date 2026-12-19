@@ -219,34 +219,40 @@ export const quiz = [
   {
     "id": "8.2.q1",
     "type": "mcq",
-    "question": "You plot revenue (around 1,000,000) and margin percentage (around 0.3) as columns on one chart. What happens?",
+    "question": "Revenue is around 1,000,000 and margin is around 0.3. How can both show clearly on one chart?",
     "options": [
-      "Excel automatically creates a secondary axis",
-      "The margin series is invisible, rendering as effectively zero height",
-      "Excel returns an error about incompatible scales",
-      "Both series scale proportionally and display correctly"
+      "Make both columns and hope",
+      "Use a pie chart",
+      "Use a combo chart with margin on a secondary axis",
+      "Delete the margin series"
     ],
-    "correct": 1,
-    "explanation": "On a single axis running to a million, a value of 0.3 has no visible height — the series is technically plotted and practically invisible. Excel doesn't warn you or intervene. The fix is a combo chart: columns for the amount, a line for the rate, with the line on a secondary axis so it gets its own scale."
+    "correct": 2,
+    "explanation": "Without a second scale, the small margin values would be invisible next to revenue."
   },
   {
     "id": "8.2.q2",
-    "type": "truefalse",
-    "question": "Sparklines scale independently by default, so each row's chart uses its own minimum and maximum.",
-    "correct": true,
-    "explanation": "That's the default, and it makes a column of sparklines misleading for comparison — a row moving from 10 to 12 looks as dramatic as one moving from 10 to 1,000. Set Sparkline → Axis → Same for All Sparklines on both minimum and maximum whenever the rows are meant to be compared with each other. Independent scaling is only appropriate when you care about each row's own shape rather than relative magnitude."
+    "type": "mcq",
+    "question": "What is a sparkline?",
+    "options": [
+      "A type of pivot table",
+      "A chart on its own sheet",
+      "A tiny chart that sits inside a single cell",
+      "A conditional format"
+    ],
+    "correct": 2,
+    "explanation": "Sparklines show a trend beside the numbers in a table row, so you can see the direction at a glance."
   },
   {
     "id": "8.2.q3",
     "type": "mcq",
-    "question": "Which custom number format displays 1,250,000 on a chart axis as 1M?",
+    "question": "What is the risk of a secondary axis?",
     "options": [
-      "#,##0,\"M\"",
-      "#,##0\"M\"",
-      "#,##0,,\"M\"",
-      "#,##0,,M"
+      "It cannot be formatted",
+      "It only works with pie charts",
+      "It can mislead if the two scales are chosen carelessly",
+      "It deletes data"
     ],
     "correct": 2,
-    "explanation": "Each trailing comma divides the display by 1,000, so two commas give millions, and the quoted text appends the unit. The stored value is untouched — this is display formatting only (Lesson 2.4). Note that lakhs and crores can't be done with commas, since a lakh isn't a power of 1,000; those need a helper column or a TEXT formula."
+    "explanation": "Changing the scale can make two lines look related or exaggerate a change. Label both axes clearly."
   }
 ];

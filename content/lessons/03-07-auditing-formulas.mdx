@@ -232,40 +232,40 @@ export const quiz = [
   {
     "id": "3.7.q1",
     "type": "mcq",
-    "question": "You press Ctrl+` on an inherited workbook. What are you looking for?",
+    "question": "Which shortcut shows all the formulas on a sheet instead of their results?",
     "options": [
-      "Cells with the most complex formulas",
-      "Cells in a formula column that have no = sign",
-      "Cells with absolute references",
-      "Cells referencing other worksheets"
+      "F9",
+      "Ctrl+Shift+F",
+      "Ctrl+` (the key above Tab)",
+      "Ctrl+F"
     ],
-    "correct": 1,
-    "explanation": "A cell in a formula column holding a typed value is where someone \"corrected\" a figure by hand, and it has never updated since. It's invisible in normal view — the number looks entirely plausible — and unmistakable in Show Formulas. F5 → Special → Constants finds the same thing systematically, which is worth running on every formula column before a monthly filing."
+    "correct": 2,
+    "explanation": "Press it once to see every formula and again to switch back. It quickly shows typed-over values that should be formulas."
   },
   {
     "id": "3.7.q2",
-    "type": "scenario",
-    "question": "A payroll figure doesn't match 12% of the employee's basic. The formula looks correct, the rate cell is correct, and recalculating changes nothing. What's the likely cause?",
+    "type": "mcq",
+    "question": "Which tool draws arrows from the cells that feed into a formula?",
     "options": [
-      "The workbook is in Manual calculation mode",
-      "That cell holds a typed value rather than the formula, so it never updates",
-      "The rate cell needs absolute references",
-      "The basic salary is stored as text"
+      "Remove Arrows",
+      "Trace Precedents",
+      "Show Formulas",
+      "Error Checking"
     ],
     "correct": 1,
-    "explanation": "If the formula you're reading is correct, you may not be reading the cell that's wrong — a typed value in a formula column looks identical to a calculated one. Ctrl+` reveals it in a second. Manual calculation mode would affect every formula rather than one, and a text basic would produce #VALUE! rather than a plausible figure."
+    "explanation": "Trace Precedents shows where a number comes from. Trace Dependents shows which formulas use the selected cell."
   },
   {
     "id": "3.7.q3",
     "type": "mcq",
-    "question": "You've used F9 to evaluate part of a formula and can see the result. Which key restores the formula, and what happens if you press Enter instead?",
+    "question": "You pressed F9 on part of a formula to check it. Which key puts the formula back as it was?",
     "options": [
-      "Enter restores it; Esc replaces that part with a fixed value",
-      "Esc restores it; Enter recalculates the whole workbook",
-      "Ctrl+Z restores it; Enter does nothing",
-      "Esc restores it; Enter replaces that part of the formula with a fixed value"
+      "Tab",
+      "Enter",
+      "Delete",
+      "Esc"
     ],
     "correct": 3,
-    "explanation": "Esc restores the formula intact. Enter commits the evaluated fragment as a literal value, permanently replacing that part of your logic — so the cell shows the right answer today and never updates again. That's the same silent staleness this lesson exists to detect, which makes it a particularly easy mistake to make while auditing."
+    "explanation": "Esc cancels the check and restores the formula. Pressing Enter replaces that part of the formula with a fixed number for good."
   }
 ];

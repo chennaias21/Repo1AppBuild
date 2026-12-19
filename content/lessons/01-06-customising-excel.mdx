@@ -200,31 +200,42 @@ Step 3: **B2** · Step 6: the window divides into independently scrolling panes 
 
 export const quiz = [
   {
-    id: "1.6.q1",
-    type: "decision",
-    question: "You use Paste Values around thirty times a day. Memorise Ctrl+Alt+V, V, Enter, or put it on the Quick Access Toolbar?",
-    options: [
-      "Quick Access Toolbar, so it becomes Alt+1",
-      "Memorise the keyboard sequence — no setup required",
-      "Use right-click → Paste Options each time",
-      "Record a macro for it"
+    "id": "1.6.q1",
+    "type": "mcq",
+    "question": "What is the Quick Access Toolbar used for?",
+    "options": [
+      "Showing the formula you are typing",
+      "Listing the worksheets in the file",
+      "Checking spelling",
+      "Keeping your favourite commands one click away"
     ],
-    correct: 0,
-    explanation: "Ctrl+Alt+V, V, Enter is five key presses across three actions with a dialog in the middle that can shift focus. Alt+1 is two keys, one action, no dialog. Over thirty daily uses that's roughly ninety fewer keystrokes and nothing to mis-click. The general rule: any command you use more than ten times a day that lacks a two-key native shortcut belongs on the QAT."
+    "correct": 3,
+    "explanation": "You can add commands you use often, such as Paste Values, so you do not have to search the ribbon for them."
   },
   {
-    id: "1.6.q2",
-    type: "mcq",
-    question: "You want row 1 and columns A and B to stay visible while scrolling. Which cell do you select before clicking Freeze Panes?",
-    options: ["A1", "B2", "C2", "C1"],
-    correct: 2,
-    explanation: "Everything above and to the left of the selected cell freezes. Row 1 is above C2, and columns A and B are to its left. Selecting B2 would freeze only row 1 and column A. Reading the rule as \"click below and right of what you want frozen\" makes it impossible to get wrong."
+    "id": "1.6.q2",
+    "type": "mcq",
+    "question": "You want row 1 and column A to stay visible while you scroll. Which cell do you select before Freeze Panes?",
+    "options": [
+      "A2",
+      "B1",
+      "A1",
+      "B2"
+    ],
+    "correct": 3,
+    "explanation": "Freeze Panes keeps everything above and to the left of the selected cell in view. B2 freezes row 1 and column A."
   },
   {
-    id: "1.6.q3",
-    type: "truefalse",
-    question: "Commands added to the Quick Access Toolbar apply only to the workbook that was open when you added them.",
-    correct: false,
-    explanation: "QAT customisations are stored in your Excel installation, not in a workbook, so they follow you across every file on that machine. That's also why exporting them matters — File → Options → Quick Access Toolbar → Import/Export lets you restore your whole setup on a new laptop in ten seconds rather than rebuilding it from memory."
+    "id": "1.6.q3",
+    "type": "mcq",
+    "question": "Which calculation mode should normally be selected under File → Options → Formulas?",
+    "options": [
+      "Manual",
+      "Off",
+      "Automatic",
+      "Automatic except for data tables"
+    ],
+    "correct": 2,
+    "explanation": "Automatic recalculation keeps every formula up to date. In Manual mode old totals can stay on screen with no warning."
   }
-]
+];
