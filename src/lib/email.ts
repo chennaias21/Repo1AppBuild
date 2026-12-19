@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { ALL_LESSONS, lessonHref } from "@/lib/curriculum";
 import path from "node:path";
 import { Resend } from "resend";
 import { SITE } from "@/lib/site";
@@ -109,7 +110,7 @@ function cheatSheet(): { filename: string; content: Buffer }[] | undefined {
 export async function sendRegistrationEmail(to: string, name: string) {
   if (!(await underDailyLimit())) return;
   const first = firstName(name);
-  const start = `${SITE_URL()}/learn/1/what-excel-does`;
+  const start = `${SITE_URL()}${lessonHref(ALL_LESSONS[0])}`;
   const pricing = `${SITE_URL()}/pricing`;
   const attachments = cheatSheet();
 
