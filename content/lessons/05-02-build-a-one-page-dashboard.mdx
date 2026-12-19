@@ -1,0 +1,201 @@
+---
+id: "5.2"
+module: 5
+lesson: 2
+slug: "build-a-one-page-dashboard"
+title: "Build a One-Page Dashboard"
+shortTitle: "One-Page Dashboard"
+stage: "Business-Ready"
+durationMin: 15
+access: "paid"
+objectives:
+  - "Decide what a dashboard must show before you build it"
+  - "Build KPI tiles, charts and a slicer on one sheet"
+  - "Refresh the whole dashboard with one command"
+keys: ["Ctrl+Alt+F5"]
+datasets: ["Sales_Transactions"]
+functions: ["GETPIVOTDATA", "IFERROR"]
+excelVersion: "all"
+shotCount: 2
+prev: "5.1"
+next: "5.3"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** build a one-page sales dashboard from raw data, with KPI tiles, two charts and a slicer, that updates with a single Refresh All.
+
+## How it works
+
+A dashboard answers one question for one reader. Before you build, write down **the decision it supports**. Then show only **five to seven numbers** that lead to an action, and keep everything else on a detail sheet.
+
+Keep three layers on **separate sheets**: the **raw data** (a Table), the **calculations** (pivots), and the **dashboard** itself. Then next month you paste in new data, click **Refresh All**, and nothing else needs rebuilding.
+
+Layout: a title row, a row of **KPI tiles**, charts below, and slicers at the top right.
+
+Build each KPI tile from a pivot: type `=` and click the pivot cell, and Excel writes **GETPIVOTDATA**, which finds the figure by name. Because the pivot follows the slicers, the tile does too. Wrap it in `IFERROR(…,0)` so a filtered-out value shows 0, not an error. Colour should carry meaning, and a red figure needs a second signal such as an arrow, because some people cannot tell red from green.
+
+## Do it
+
+Use the sales file from Module 4 with its `Sales` Table and `Revenue` column.
+
+1. **Decide first.** Write one sentence: *"This dashboard helps the sales manager see where revenue comes from and when."*
+2. **Sketch the layout:** a title row, three KPI tiles, two charts and a slicer at the top right.
+
+<Shot id="8.3.3" alt="A dashboard wireframe: title row, KPI tiles, two charts and slicers" />
+
+3. On a new sheet named `Pivots`, build three pivots from the `Sales` Table:
+   - **P1:** nothing in Rows. Put **Revenue** (Sum) and **OrderID** (Count) in Values.
+   - **P2:** **Region** in Rows and **Revenue** in Values.
+   - **P3:** **Date grouped by Months** in Rows and **Revenue** in Values.
+4. Click P2 → **PivotTable Analyze → PivotChart** → a clustered bar chart. Click P3 and add a line chart. For each chart, right-click → **Hide All Field Buttons on Chart**.
+5. On a new sheet named `Dashboard`, build the tiles. In a cell type `=` and **click the Revenue figure in P1**. Excel writes a `GETPIVOTDATA` formula for you. Wrap it so it reads `=IFERROR(…,0)`. Do the same for the order count.
+6. Add a third tile: the revenue tile divided by the orders tile (average order value). Format each tile with a large bold number and a small label above.
+
+<Shot id="8.4.3" alt="KPI tiles read from the pivot with GETPIVOTDATA and a large bold number" />
+
+7. Type a title in **B2**, select **B2:K2**, press <Kbd>Ctrl</Kbd>+<Kbd>1</Kbd> and use **Center Across Selection**. **View → untick Gridlines.**
+8. Cut each chart from `Pivots` and paste it on `Dashboard` under the tiles.
+9. Click P1 → **Insert → Slicer** → **Category**. Place it top right. Right-click it → **Report Connections** → tick **P1, P2 and P3**.
+10. Click the slicer buttons. The tiles and both charts change together. Then press <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>F5</Kbd> (Refresh All).
+
+If Excel writes a plain cell reference instead of GETPIVOTDATA in step 5, switch on **PivotTable Analyze → Options → Generate GetPivotData**.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Ctrl` + `Alt` + `F5` | Refreshes every pivot and query | After pasting new data | Update the whole dashboard in one step |
+| `Ctrl` + `1` | Opens format options for the selected cell or chart | Styling tiles and chart parts | Select a tile, press Ctrl+1 |
+| `Alt` + `N` + `V` | Inserts a PivotTable | Starting a new pivot from a Table | Click in the Sales Table, press Alt+N+V |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Everything that could be measured** | Nobody can find the number that matters | Five to seven KPIs; apply the decision test |
+| Requires scrolling | Readers see only the top half | Design for 1366×768 and check at that size |
+| Raw data on the dashboard sheet | Impossible to refresh cleanly; slow | Separate RawData sheet, as a Table |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="5.2.e1">
+
+<Scenario>
+Rebuild the three KPI tiles and check them against the totals you already know.
+</Scenario>
+
+<Dataset name="Sales_Transactions">
+
+Use your `Sales` Table with its `Revenue` column. 2,000 orders in rows 2 to 2001.
+
+</Dataset>
+
+<Task>
+
+1. Build pivot P1 with **Revenue** (Sum) and **OrderID** (Count) in Values and nothing in Rows.
+2. Write the **Total revenue** and **Orders** tiles by typing `=`, clicking the pivot cell, and wrapping the result in `IFERROR(…,0)`.
+3. Write the **Average order value** tile as revenue divided by orders, formatted with no decimals.
+
+</Task>
+
+<Expected>
+Total revenue = 761,891,350 · Orders = 2,000 · Average order value = 380,946
+</Expected>
+
+<Solution>
+
+```
+Total revenue tile: =IFERROR(GETPIVOTDATA("Sum of Revenue",Pivots!$A$3),0)   (Excel writes the exact field name for you)
+Orders tile: =IFERROR(GETPIVOTDATA("Count of OrderID",Pivots!$B$3),0)
+Average order value: =revenue tile / orders tile
+```
+
+</Solution>
+
+<Why>
+
+Because each tile reads from a pivot by name, clicking a slicer button changes the tiles and the charts together. A tile typed as a plain cell address can point at the wrong figure when the pivot changes shape.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "5.2.q1",
+    "type": "mcq",
+    "question": "How many numbers (KPIs) should a dashboard show at most?",
+    "options": [
+      "As many as possible",
+      "Exactly twelve",
+      "Five to seven",
+      "Only one"
+    ],
+    "correct": 2,
+    "explanation": "Too many numbers hide the important ones. Keep only those that lead to an action."
+  },
+  {
+    "id": "5.2.q2",
+    "type": "mcq",
+    "question": "What should you decide before you build a dashboard?",
+    "options": [
+      "Which colours to use",
+      "Which fonts look best",
+      "How many charts fit",
+      "The decision it supports and who will read it"
+    ],
+    "correct": 3,
+    "explanation": "A dashboard exists to help someone decide something. Start from that decision, not from the data you have."
+  },
+  {
+    "id": "5.2.q3",
+    "type": "mcq",
+    "question": "What lets a viewer click once and filter every chart on the dashboard?",
+    "options": [
+      "A drop-down list in each chart title",
+      "A separate slicer on each chart",
+      "A slicer connected to all the PivotTables",
+      "A macro button"
+    ],
+    "correct": 2,
+    "explanation": "Use Report Connections so one slicer controls every pivot. That is what makes the dashboard feel interactive."
+  },
+  {
+    "id": "5.2.q4",
+    "type": "mcq",
+    "question": "Why does Excel write GETPIVOTDATA when you click a PivotTable cell inside a formula?",
+    "options": [
+      "It makes the file smaller",
+      "It locks the pivot",
+      "It refreshes the pivot",
+      "It finds the value by its name, so it still works if the pivot changes shape"
+    ],
+    "correct": 3,
+    "explanation": "A normal cell reference breaks if rows move. GETPIVOTDATA looks the value up by label, so KPI tiles stay correct."
+  },
+  {
+    "id": "5.2.q5",
+    "type": "mcq",
+    "question": "Next month you paste new data into the source table. What do you do to update the dashboard?",
+    "options": [
+      "Rebuild each pivot",
+      "Copy the charts again",
+      "Retype the totals",
+      "Data → Refresh All"
+    ],
+    "correct": 3,
+    "explanation": "Refreshing updates every pivot, and therefore every chart and tile, in one step. A well-built dashboard needs nothing else."
+  }
+];

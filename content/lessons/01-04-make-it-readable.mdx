@@ -1,0 +1,218 @@
+---
+id: "1.4"
+module: 1
+lesson: 4
+slug: "make-it-readable"
+title: "Make It Readable"
+shortTitle: "Make It Readable"
+stage: "Beginner"
+durationMin: 9
+access: "free"
+objectives:
+  - "Apply currency, percentage and date formats without changing the value"
+  - "Centre a title across columns without merging cells"
+  - "Format a table so it is easy to scan"
+keys: ["Ctrl+1", "Ctrl+Shift+5"]
+datasets: ["Team_Pay"]
+functions: ["ROUND"]
+excelVersion: "all"
+shotCount: 3
+prev: "1.3"
+next: "1.5"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** turn a block of raw numbers into a table a manager can read in ten seconds, without altering a single value underneath.
+
+## How it works
+
+**Formatting changes how a number looks, never what it is.** A cell showing 46% still holds 0.4567, and every formula uses the stored value. If you need the stored value itself to change, use ROUND, which you meet in Module 2.
+
+Pick the format that matches the data: **Accounting** lines up currency symbols and decimals in a column of money, **Percentage** multiplies by 100 for display, and **Date** turns a serial number into a readable date. Numbers stay **right-aligned**, so the digits line up.
+
+For a title that spans columns, use **Center Across Selection** (Ctrl+1 → Alignment) instead of Merge & Center. It looks the same, but the cells stay separate, so sorting and filtering still work.
+
+## Do it
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| **1** | Name | CTC | Hike | Variance |
+| **2** | Anil Kumar | 640000 | 0.085 | 24000 |
+| **3** | Meera Nair | 1250000 | 0.12 | −18000 |
+| **4** | Rahul Shah | 810000 | 0.065 | 0 |
+
+1. Select column B. **Home → Number Format → Accounting.** Click **Decrease Decimal** twice.
+2. Select column C. Press <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>5</Kbd> for Percentage, then **Increase Decimal** once → `8.5%`.
+3. Select column D. Press <Kbd>Ctrl</Kbd>+<Kbd>1</Kbd> → **Custom** → type `#,##0;[Red](#,##0);"-"` → OK.
+4. Row 3 shows red `(18,000)`. Row 4 shows `-`.
+
+<Shot id="2.4.2" />
+
+### Prove formatting isn't rounding
+
+5. In F1 and F2 both type `2.567`. Format both to 2 decimals — both display `2.57`.
+6. In F3: `=F1+F2`. It displays **5.13**, because the true total is 5.134.
+7. In G1 and G2: `=ROUND(2.567,2)`. In G3: `=G1+G2` → **5.14**.
+
+**5.13 versus 5.14.** Two cells. Scale that to a 400-row payroll register and finance sends it back.
+
+<Shot id="2.4.3" />
+
+### Centre a title without merging
+
+8. Type a title in **A1** above a table, such as `Team pay summary`.
+9. Select **A1:D1**, press <Kbd>Ctrl</Kbd>+<Kbd>1</Kbd>, open the **Alignment** tab and set Horizontal to **Center Across Selection**. OK.
+10. Click **C1**. The Name Box says C1 and the cell is empty, yet the title still looks centred.
+
+<Shot id="2.5.4" alt="A title centred across columns without merging cells" />
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Ctrl` + `1` | Format Cells dialog | Custom formats, and everything else | Select the range first |
+| `Ctrl` + `Shift` + `~` | General format — strips all formatting | Seeing the real stored value behind a mask | A date becomes its serial number |
+| `Ctrl` + `1` | Format Cells | **Center Across Selection** lives here, and everything else | Select A1:E1 first |
+| `Alt` + `H` + `O` + `I` | AutoFit column width | After every paste — reveals truncated content and `#####` | Ctrl+A first, then this |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Believing display rounding rounds the value** | A column of displayed figures doesn't add to the displayed total | `ROUND()` the values if exactness matters |
+| `h:mm` on totals over 24 hours | 43 hours shows as 19:00 | `[h]:mm` |
+| **Merge & Center for titles** | Sorting refuses; filters and pivots silently return partial results | Center Across Selection |
+| Centring number columns | Digits don't align; comparison becomes slow and error-prone | Leave numbers right-aligned |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="1.4.e1">
+
+<Scenario>
+Finance sent this summary with every number unformatted. Make it readable for the review meeting.
+</Scenario>
+
+<Dataset name="Team_Pay" starter="starter/01-04-make-it-readable.xlsx">
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| **1** | Q3 Expense Summary | | | |
+| **2** | Category | Amount | Share | Month start |
+| **3** | Travel | 125000 | 0.25 | 46266 |
+| **4** | Meals | 80000 | 0.16 | 46273 |
+| **5** | Accommodation | 150000 | 0.30 | 46280 |
+| **6** | Training | 95000 | 0.19 | 46266 |
+| **7** | Telecom | 50000 | 0.10 | 46273 |
+
+</Dataset>
+
+<Task>
+
+1. Format **B3:B7** as **Accounting** with no decimals.
+2. Format **C3:C7** as **Percentage** with no decimals, and **D3:D7** as a date like `01-Sep-2026`.
+3. Centre the title across **A1:D1** using Center Across Selection.
+
+</Task>
+
+<Expected>
+B shows amounts such as 125,000 with a currency symbol · C shows 25%, 16%, 30%, 19%, 10% · D shows 01-Sep-2026, 08-Sep-2026 and 15-Sep-2026 · the title is centred but A1:D1 is not merged
+</Expected>
+
+<Solution>
+
+```
+B3:B7: Home → Number Format → Accounting, Decrease Decimal x2
+C3:C7: Ctrl+Shift+5
+D3:D7: Ctrl+1 → Custom → dd-mmm-yyyy
+A1:D1: Ctrl+1 → Alignment → Center Across Selection
+```
+
+</Solution>
+
+<Why>
+
+The dates started as plain serial numbers such as 46266. They were always dates, and the format only changed how they look. Because nothing was merged, you can still sort and filter this table.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "1.4.q1",
+    "type": "mcq",
+    "question": "A cell holds 0.4567 and is formatted as a percentage with no decimals, so it shows 46%. What value do formulas use?",
+    "options": [
+      "46",
+      "0.4567",
+      "0.46",
+      "46%"
+    ],
+    "correct": 1,
+    "explanation": "Formatting changes only how a value looks. The stored value stays 0.4567, and formulas use that."
+  },
+  {
+    "id": "1.4.q2",
+    "type": "mcq",
+    "question": "What is the difference between formatting a cell to 2 decimals and using ROUND(C2,2)?",
+    "options": [
+      "Formatting changes the stored value; ROUND only changes how it looks",
+      "ROUND only works on whole numbers",
+      "Formatting changes only how it looks; ROUND changes the stored value",
+      "They are exactly the same"
+    ],
+    "correct": 2,
+    "explanation": "A formatted cell can show 5.13 while still holding 5.134. Totals use the stored value, so a column can look as if it does not add up."
+  },
+  {
+    "id": "1.4.q3",
+    "type": "mcq",
+    "question": "Which number format lines up the currency symbols and decimal points down a column of money?",
+    "options": [
+      "Accounting",
+      "Text",
+      "Percentage",
+      "General"
+    ],
+    "correct": 0,
+    "explanation": "Accounting format aligns the symbols and decimals, so a column of amounts is easy to read."
+  },
+  {
+    "id": "1.4.q4",
+    "type": "mcq",
+    "question": "How should a column of numbers be aligned?",
+    "options": [
+      "Left-aligned",
+      "Justified",
+      "Centred",
+      "Right-aligned"
+    ],
+    "correct": 3,
+    "explanation": "Right alignment lines up the digits so you can compare amounts at a glance. Excel does this by default, so do not override it."
+  },
+  {
+    "id": "1.4.q5",
+    "type": "mcq",
+    "question": "Why is Merge & Center a poor choice inside a data table?",
+    "options": [
+      "It deletes the formulas",
+      "It makes the font smaller",
+      "Merged cells break sorting and filtering",
+      "It changes the file format"
+    ],
+    "correct": 2,
+    "explanation": "Merged cells confuse sorting, filtering and pivot tables. Use Center Across Selection for titles instead."
+  }
+];

@@ -85,7 +85,7 @@ export function lessonHref(l: Pick<LessonWithModule, "slug"> & { module: { numbe
 }
 
 export function projectHref(slug: string): string {
-  return `/learn/8/project/${slug}`;
+  return `/learn/5/project/${slug}`;
 }
 
 export const FREE_LESSONS = ALL_LESSONS.filter((l) => l.access === "free");

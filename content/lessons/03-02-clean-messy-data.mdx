@@ -1,0 +1,213 @@
+---
+id: "3.2"
+module: 3
+lesson: 2
+slug: "clean-messy-data"
+title: "Clean Messy Data"
+shortTitle: "Clean Messy Data"
+stage: "Intermediate"
+durationMin: 12
+access: "paid"
+objectives:
+  - "Spot and convert numbers stored as text"
+  - "Remove extra spaces from text with TRIM"
+  - "Find and remove duplicate rows safely"
+keys: ["Alt+A+E", "Alt+A+M"]
+datasets: ["Messy_Claims"]
+functions: ["TRIM", "COUNTIF"]
+excelVersion: "all"
+shotCount: 1
+prev: "3.1"
+next: "3.3"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** take an export full of hidden problems (spaces, text-numbers, duplicates) and make it safe to total, look up and report on.
+
+## How it works
+
+Exports from other systems are rarely clean. Three problems cause most wrong totals:
+
+- **Numbers stored as text.** They are left-aligned, often with a small green triangle, and SUM skips them. The fix is **Text to Columns → Finish** (Alt+A+E), which converts a whole column in four clicks.
+- **Extra spaces.** `"Anil Kumar "` is not the same as `"Anil Kumar"`, so lookups and duplicates fail. **TRIM** removes the extra spaces. Copy the result and **Paste Values** over the original.
+- **Duplicates.** Find them first with `=COUNTIF($A$2:$A$20,A2)>1`, then use **Data → Remove Duplicates**. It keeps the first copy of each and deletes the rest, so look before you delete.
+
+Do these in this order: convert, trim, then remove duplicates. A row only counts as a duplicate once its spaces are cleaned.
+
+## Do it
+
+An HR export where two salaries arrived as text.
+
+| | A | B | C |
+|---|---|---|---|
+| **1** | Employee Code | Full Name | CTC |
+| **2** | MUM-E1001 | Anil Kumar | 640000 |
+| **3** | PUN-E1002 | Meera Nair | '520000 |
+| **4** | BLR-E1003 | Rahul Shah | '810000 |
+
+C3 and C4 are text (typed with a leading apostrophe), so they are left-aligned.
+
+1. In **E2** put `=SUM(C2:C4)`. It shows **640000**, not 1,970,000. SUM silently skipped the two text-numbers.
+2. Select **C2:C4**. Press <Kbd>Alt</Kbd>+<Kbd>A</Kbd>+<Kbd>E</Kbd> → Next → Next → **Finish**.
+3. E2 now shows **1,970,000**. Four clicks, no formula.
+
+<Shot id="2.2.4" alt="Text to Columns converting a whole column of text-numbers in four clicks" />
+
+### Remove the extra spaces
+
+4. In **D2**, type `=TRIM(B2)` and fill down. This removes spaces at the start and end, and double spaces in the middle.
+5. Copy **D2:D4** and use <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>V</Kbd> → **Values** over column B. Delete column D.
+
+### Find duplicates before deleting them
+
+6. Add a copy of row 2 at the bottom of the table.
+7. In **F2** type `=COUNTIF($A$2:$A$6,A2)>1` and fill down. The two matching rows show TRUE.
+8. Select the table and press <Kbd>Alt</Kbd>+<Kbd>A</Kbd>+<Kbd>M</Kbd>, tick only the Employee Code column, and click OK. Excel reports how many it removed and keeps the **first** copy.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Alt` + `A` + `E` | Opens Text to Columns | Splitting a column, or converting text-numbers in four clicks | Select the column, Alt+A+E, Next, Next, Finish |
+| `Ctrl` + `Shift` + `~` | Applies General format | Checking whether a "date" is a real date serial or text | A date that stays looking like a date is text |
+| `Ctrl` + `E` | Flash Fill — infers the pattern from your examples | Reshaping text where writing the formula would take longer than showing one example | Type `A. Kumar`, press Ctrl+E |
+| `Alt` + `A` + `M` | Opens Remove Duplicates | **After** you've flagged and reviewed the duplicates, never before | Tick the columns that define a duplicate |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Not inserting blank columns first** | The column to the right is silently destroyed | Insert as many blanks as you'll create |
+| Skipping step 3's data type | Leading zeros in IDs vanish; dates read wrong | Set each column to Text or Date explicitly |
+| **Removing duplicates before reviewing them** | Rows gone; you can't tell which, and can't recover after saving | Flag with `COUNTIF` first, look, then delete |
+| Ticking too few columns | Two different people with the same name merged into one | Tick the combination that genuinely defines a duplicate |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="3.2.e1">
+
+<Scenario>
+An expense export has extra spaces, two amounts stored as text, and a repeated row. Clean it before reporting.
+</Scenario>
+
+<Dataset name="Messy_Claims" starter="starter/03-02-clean-messy-data.xlsx">
+
+| | A | B | C |
+|---|---|---|---|
+| **1** | Name | Amount | Dept |
+| **2** | `  Anil Kumar` | 4500 | Sales |
+| **3** | `Meera Nair ` | '1200 | HR |
+| **4** | `Rahul  Shah` | 15000 | Sales |
+| **5** | Anil Kumar | 4500 | Sales |
+| **6** | `Sneha Rao ` | '900 | Finance |
+| **7** | Kabir Menon | 2300 | Ops |
+| **8** | Divya Iyer | 7800 | HR |
+
+</Dataset>
+
+<Task>
+
+1. Check `=SUM(B2:B8)`, then convert the two text-numbers with Text to Columns and check it again.
+2. Clean the names with `TRIM` in a helper column and paste the values back over column A.
+3. Remove the duplicate row. How many rows are left and what is the new total?
+
+</Task>
+
+<Expected>
+Before converting: 34,100 · after converting: 36,200 · after trimming, rows 2 and 5 are identical · after Remove Duplicates (all three columns ticked): 6 rows remain and the total is 31,700
+</Expected>
+
+<Solution>
+
+```
+1: B2:B8 → Alt+A+E → Finish
+2: D2: =TRIM(A2), fill down, copy, Paste Values over A
+3: Select A1:C8 → Alt+A+M → tick Name, Amount, Dept
+```
+
+</Solution>
+
+<Why>
+
+The order matters. Until the spaces were trimmed, `Anil Kumar` with leading spaces looked different from `Anil Kumar`, so Remove Duplicates would have kept both. Clean first, then deduplicate.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "3.2.q1",
+    "type": "mcq",
+    "question": "Numbers in a column are left-aligned. What does this usually mean?",
+    "options": [
+      "They are formatted as currency",
+      "The column is too narrow",
+      "They are negative numbers",
+      "They are stored as text and will not calculate"
+    ],
+    "correct": 3,
+    "explanation": "Excel right-aligns numbers and left-aligns text. Numbers stored as text are ignored by SUM and other calculations."
+  },
+  {
+    "id": "3.2.q2",
+    "type": "mcq",
+    "question": "Numbers from an export are left-aligned and SUM returns 0. What is a quick way to fix them?",
+    "options": [
+      "Select the cells, use Text to Columns, and click Finish",
+      "Change the font",
+      "Sort the column",
+      "Add a filter"
+    ],
+    "correct": 0,
+    "explanation": "Running Text to Columns without changing anything converts text-numbers into real numbers in one step."
+  },
+  {
+    "id": "3.2.q3",
+    "type": "truefalse",
+    "question": "If =LEN(A2) is larger than =LEN(TRIM(A2)), the cell has extra spaces.",
+    "correct": true,
+    "explanation": "TRIM removes extra spaces. If the length changes after TRIM, there were spaces at the start, the end or between words."
+  },
+  {
+    "id": "3.2.q4",
+    "type": "mcq",
+    "question": "When Remove Duplicates finds two matching rows, which one does it keep?",
+    "options": [
+      "The one with the largest number",
+      "The first one",
+      "The last one",
+      "It asks you to choose"
+    ],
+    "correct": 1,
+    "explanation": "It keeps the first occurrence and deletes the rest. Find duplicates first with COUNTIF so you know what will go."
+  },
+  {
+    "id": "3.2.q5",
+    "type": "formula",
+    "question": "Cell A2 contains extra spaces. Build a formula that removes them.",
+    "tokens": [
+      "TRIM(",
+      "UPPER(",
+      "A2",
+      ")",
+      "LEN("
+    ],
+    "accept": [
+      "=TRIM(A2)"
+    ],
+    "explanation": "TRIM removes spaces at the start and end of the text, and reduces double spaces to single ones."
+  }
+];

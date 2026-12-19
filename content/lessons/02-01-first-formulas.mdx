@@ -1,0 +1,214 @@
+---
+id: "2.1"
+module: 2
+lesson: 1
+slug: "first-formulas"
+title: "Your First Formulas"
+shortTitle: "First Formulas"
+stage: "Beginner"
+durationMin: 10
+access: "free"
+objectives:
+  - "Write formulas that follow the correct order of operations"
+  - "Use SUM, AVERAGE, COUNT, COUNTA, MAX and MIN"
+  - "Choose the right average when some cells are blank"
+keys: ["Alt+=", "F9"]
+datasets: ["Expense_Claims"]
+functions: ["SUM", "AVERAGE", "COUNT", "COUNTA", "MAX", "MIN"]
+excelVersion: "all"
+shotCount: 2
+prev: "1.5"
+next: "2.2"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** answer the five questions every manager asks (total, average, how many, biggest, smallest) from 600 rows in under a minute.
+
+## How it works
+
+Every formula starts with `=` and uses **cell references** instead of typed numbers. Excel works in a fixed order: brackets first, then `^`, then `×` and `÷`, then `+` and `−`. So `=10+5*2` gives 20, and `=(10+5)*2` gives 30.
+
+Six functions cover most everyday questions: **SUM** (total), **AVERAGE**, **COUNT** (how many cells hold *numbers*), **COUNTA** (how many cells are *not empty*, text included), **MAX** and **MIN**.
+
+One detail matters: **AVERAGE ignores blank cells**. If blanks mean zero, such as people who did no training, divide the total by the number of rows instead: `=SUM(C2:C7)/ROWS(C2:C7)`.
+
+## Do it
+
+| | A | B | C | D | E |
+|---|---|---|---|---|---|
+| **1** | Employee | Basic | HRA % | Deductions | Net Pay |
+| **2** | Anil Kumar | 45000 | 0.40 | 5200 | ? |
+| **3** | Meera Nair | 62000 | 0.40 | 7800 | ? |
+| **4** | Rahul Shah | 38000 | 0.35 | 4100 | ? |
+
+Net Pay = Basic + (Basic × HRA%) − Deductions
+
+1. Click **E2**. Type `=`.
+2. Click **B2**, type `+(`, click **B2** again, type `*`, click **C2**, type `)`.
+3. Type `-`, click **D2**. Press <Kbd>Enter</Kbd> → **57,800**.
+4. Double-click the fill handle. Click **E3** — it reads `=B3+(B3*C3)-D3`. Excel adjusted every reference.
+5. Change **B2** to `50000`. E2 becomes **64,800** instantly.
+
+<Shot id="3.1.1" />
+
+| | A | B | C |
+|---|---|---|---|
+| **1** | Employee | Dept | Training Hours |
+| **2** | Anil Kumar | Sales | 12 |
+| **3** | Meera Nair | HR | 8 |
+| **4** | Rahul Shah | Sales | |
+| **5** | Sneha Rao | Finance | 15 |
+| **6** | Kabir Menon | Ops | 6 |
+| **7** | Divya Iyer | Sales | |
+
+6. In **E1** click, press <Kbd>Alt</Kbd>+<Kbd>=</Kbd>. Check the range Excel guessed, correct it to `C2:C7`, press Enter → **41**.
+7. In E2: `=AVERAGE(C2:C7)` → **10.25**
+8. In E3: `=COUNT(C2:C7)` → **4**
+9. In E4: `=COUNTA(A2:A7)` → **6** — the team size, from the name column
+10. In E5: `=COUNT(A2:A7)` → **0**. Names are text. **This is the trap.**
+11. In E6: `=COUNTBLANK(C2:C7)` → **2**
+12. In E7: `=ROWS(C2:C7)` → **6**
+
+<Shot id="3.2.2" />
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `F9` on a selected part of a formula | Evaluates just that piece | A formula returns the wrong number and you need to know which part | Select `B2*C2` → `18000`, then Esc |
+| `Ctrl` + `` ` `` | Shows every formula instead of results | Reviewing a sheet you didn't build — spots where someone typed over a formula | The odd cell with no `=` is your suspect |
+| `Alt` + `=` | AutoSum — guesses the range and totals it | Any column total. **Check the range it guessed** before pressing Enter. | It stops at blanks and can grab a header that looks numeric |
+| `Alt` + `=` on a selected block | Row and column totals at once | Cross-tab summaries | Select the data plus one empty row and column |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Hard-coding a value** | The report goes stale silently when the value changes | Reference a labelled cell |
+| Missing brackets | `=B2+C2/2` halves only C2 | `=(B2+C2)/2` |
+| **`COUNT` on a text column** | Returns 0 — looks like a real answer | Use `COUNTA` |
+| **`AVERAGE` where blanks mean zero** | An average inflated by however many blanks there are | `=SUM(range)/ROWS(range)` |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="2.1.e1">
+
+<Scenario>
+Your manager asks five questions about this month's expense claims.
+</Scenario>
+
+<Dataset name="Expense_Claims">
+
+Columns: `ClaimID`, `EmpID`, `Date`, `Category`, `Amount`, `Trips`, `Status`, `ApprovedBy`. 600 claims in rows 2 to 601. The `ApprovedBy` cell is empty for claims that are not approved.
+
+</Dataset>
+
+<Task>
+
+1. In **J2** find the total of all amounts, and in **J3** the average claim.
+2. In **J4** count all the claims, and in **J5** count how many have an approver (use `ApprovedBy`).
+3. In **J6** find the largest claim and in **J7** the smallest.
+
+</Task>
+
+<Expected>
+Total = 3,672,530 · Average = 6,120.88 · 600 claims · 422 have an approver · Largest = 25,000 · Smallest = 180
+</Expected>
+
+<Solution>
+
+```
+J2: =SUM(E2:E601)
+J3: =AVERAGE(E2:E601)
+J4: =COUNTA(A2:A601)
+J5: =COUNTA(H2:H601)
+J6: =MAX(E2:E601)
+J7: =MIN(E2:E601)
+```
+
+</Solution>
+
+<Why>
+
+Task 2 shows why COUNTA exists: ApprovedBy holds names, not numbers, so COUNT would return 0. COUNTA counts every cell that is not empty, so it tells you how many claims have an approver.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "2.1.q1",
+    "type": "mcq",
+    "question": "What does =10+5*2 return?",
+    "options": [
+      "25",
+      "30",
+      "15",
+      "20"
+    ],
+    "correct": 3,
+    "explanation": "Excel multiplies before it adds, so 5*2 = 10 is worked out first, and then 10 is added. Use brackets to change the order."
+  },
+  {
+    "id": "2.1.q2",
+    "type": "truefalse",
+    "question": "=B2+C2/2 and =(B2+C2)/2 give the same result.",
+    "correct": false,
+    "explanation": "In the first formula only C2 is divided by 2. The brackets in the second formula make Excel add first, so it gives the average of the two cells."
+  },
+  {
+    "id": "2.1.q3",
+    "type": "mcq",
+    "question": "Column D has 40 names and 10 empty cells (D2:D51). What does =COUNTA(D2:D51) return?",
+    "options": [
+      "40",
+      "0",
+      "10",
+      "50"
+    ],
+    "correct": 0,
+    "explanation": "COUNTA counts every cell that is not empty, text included. COUNT counts only cells that hold numbers."
+  },
+  {
+    "id": "2.1.q4",
+    "type": "formula",
+    "question": "Build a formula that returns the average of the values in C2:C100.",
+    "tokens": [
+      "C2:C100",
+      "SUM(",
+      ")",
+      "AVERAGE(",
+      "COUNT("
+    ],
+    "accept": [
+      "=AVERAGE(C2:C100)"
+    ],
+    "explanation": "AVERAGE adds the numbers and divides by how many numbers there are, ignoring blank cells."
+  },
+  {
+    "id": "2.1.q5",
+    "type": "mcq",
+    "question": "Blank cells in C2:C100 mean the employee had no training. Which formula averages the hours across ALL employees, counting blanks as zero?",
+    "options": [
+      "=AVERAGE(C2:C100)",
+      "=COUNT(C2:C100)/ROWS(C2:C100)",
+      "=SUM(C2:C100)/COUNT(C2:C100)",
+      "=SUM(C2:C100)/ROWS(C2:C100)"
+    ],
+    "correct": 3,
+    "explanation": "AVERAGE ignores blank cells, so it averages only the people who attended. Dividing the total by ROWS divides by everyone."
+  }
+];

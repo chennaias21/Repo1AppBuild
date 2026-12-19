@@ -1,0 +1,210 @@
+---
+id: "2.3"
+module: 2
+lesson: 3
+slug: "count-and-total-by-condition"
+title: "Count and Total by Condition"
+shortTitle: "Count and Total by Condition"
+stage: "Beginner"
+durationMin: 11
+access: "free"
+objectives:
+  - "Count rows that meet a condition with COUNTIF"
+  - "Total amounts that meet a condition with SUMIF"
+  - "Combine two conditions with COUNTIFS and SUMIFS"
+keys: ["F4"]
+datasets: ["Expense_Claims"]
+functions: ["COUNTIF", "SUMIF", "COUNTIFS", "SUMIFS"]
+excelVersion: "all"
+shotCount: 2
+prev: "2.2"
+next: "2.4"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** answer questions such as 'how much did we spend on travel?' with one formula, instead of filtering and adding up by hand.
+
+## How it works
+
+**COUNTIF** counts the cells that meet a condition, and **SUMIF** adds up the numbers in rows that meet one. Each takes a **range to test**, a **condition**, and (for SUMIF) a **range to add**.
+
+Text conditions go in quotes: `"Travel"`. A condition with an operator also goes in quotes, and you join a cell reference with `&`: `">"&G1`. The `*` wildcard matches any text, so `"*Manager*"` finds Manager and Sr Manager.
+
+For **two or more conditions**, use **COUNTIFS** and **SUMIFS**. In SUMIFS the range to add comes **first**. All ranges must be the same size.
+
+## Do it
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| **1** | Employee | Dept | Designation | CTC |
+| **2** | Anil Kumar | Sales | Manager | 640000 |
+| **3** | Meera Nair | HR | Executive | 520000 |
+| **4** | Rahul Shah | Sales | Sr Manager | 810000 |
+| **5** | Sneha Rao | Finance | Analyst | 470000 |
+| **6** | Kabir Menon | Ops | Lead | 920000 |
+| **7** | Divya Iyer | Sales | Analyst | 725000 |
+| **8** | Arjun Das | HR | Manager | 580000 |
+
+Put the threshold `700000` in **G1**.
+
+1. **F1** — count of Sales staff: `=COUNTIF($B$2:$B$8,"Sales")` → **3**
+2. **F2** — total Sales payroll: `=SUMIFS($D$2:$D$8,$B$2:$B$8,"Sales")` → **2,175,000**
+3. **F3** — average Sales salary: `=AVERAGEIFS($D$2:$D$8,$B$2:$B$8,"Sales")` → **725,000**
+
+<Shot id="3.5.2" />
+
+4. **F4** — how many earn above the threshold: `=COUNTIF($D$2:$D$8,">"&$G$1)` → **3**
+5. Change G1 to `600000`. F4 becomes **4**. The `&` is what makes that work.
+6. Now try `=COUNTIF($D$2:$D$8,">$G$1")` — it returns **0**, because Excel searched for the literal text.
+
+<Shot id="3.5.3" />
+
+### Two conditions
+
+7. **F5** — Sales staff earning above the threshold: `=COUNTIFS($B$2:$B$8,"Sales",$D$2:$D$8,">"&$G$1)` → **2**
+8. **F6** — their combined payroll: `=SUMIFS($D$2:$D$8,$B$2:$B$8,"Sales",$D$2:$D$8,">"&$G$1)`
+
+Note the sum range comes **first** in `SUMIFS`, and a range can appear twice — once as a criteria range and once as the thing being summed.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `F4` | Locks the ranges | **Every criteria range and sum range**, before filling down | Unlocked ranges drift and give wrong counts on lower rows |
+| `F9` on a criteria argument | Shows what the criteria actually resolves to | Debugging `">"&$G$1` — you'll see `">600000"` | Select the argument, press F9, then Esc |
+| `Ctrl` + `Shift` + `↓` | Selects the column's data | Building a criteria range quickly | But check it didn't stop at a gap |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **`SUMIF` vs `SUMIFS` argument order** | `#VALUE!` or a wrong total | `SUMIF` sum range last; `SUMIFS` first. Use `IFS` always. |
+| `">=H1"` instead of `">="&H1` | Returns 0 — Excel searched for literal text | The `&` joins the operator to the reference |
+| Ranges not locked | Counts drift on lower rows | `F4` on every range |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="2.3.e1">
+
+<Scenario>
+Finance wants a quick view of travel spending from this month's claims.
+</Scenario>
+
+<Dataset name="Expense_Claims">
+
+Columns: `ClaimID`, `EmpID`, `Date`, `Category`, `Amount`, `Trips`, `Status`, `ApprovedBy`. 600 claims in rows 2 to 601. Category is in **D**, Amount in **E**, Status in **G**.
+
+</Dataset>
+
+<Task>
+
+1. In **J2**, count the Travel claims.
+2. In **J3**, total the Travel amounts.
+3. In **J4**, count the Travel claims that are Pending.
+4. In **J5**, total the Travel claims that are Approved.
+
+</Task>
+
+<Expected>
+124 Travel claims · Travel total = 778,340 · 22 Pending Travel claims · Approved Travel total = 552,330
+</Expected>
+
+<Solution>
+
+```
+J2: =COUNTIF(D2:D601,"Travel")
+J3: =SUMIF(D2:D601,"Travel",E2:E601)
+J4: =COUNTIFS(D2:D601,"Travel",G2:G601,"Pending")
+J5: =SUMIFS(E2:E601,D2:D601,"Travel",G2:G601,"Approved")
+```
+
+</Solution>
+
+<Why>
+
+Tasks 1 and 2 use one condition, tasks 3 and 4 use two. Notice that SUMIFS lists the range to add first, then pairs of range and condition. Change a status in the data and every answer updates.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "2.3.q1",
+    "type": "formula",
+    "question": "Departments are in B2:B8. Build a formula that counts the employees in Sales.",
+    "tokens": [
+      "AVERAGE(",
+      ")",
+      "MIN(",
+      "SUMIF(",
+      "\"Sales\"",
+      "B2:B8,",
+      "COUNTIF(",
+      "COUNT("
+    ],
+    "accept": [
+      "=COUNTIF(B2:B8,\"Sales\")",
+      "=COUNTIF($B$2:$B$8,\"Sales\")"
+    ],
+    "explanation": "COUNTIF counts the cells that meet one condition. The condition goes in quotes when it is text."
+  },
+  {
+    "id": "2.3.q2",
+    "type": "mcq",
+    "question": "Which function totals the CTC for the Sales department only?",
+    "options": [
+      "SUMIF",
+      "SUM",
+      "COUNTIF",
+      "MAXIFS"
+    ],
+    "correct": 0,
+    "explanation": "SUMIF adds up the numbers in rows that meet a condition. Use SUMIFS when you have more than one condition."
+  },
+  {
+    "id": "2.3.q3",
+    "type": "mcq",
+    "question": "What does =COUNTIF(C2:C8,\"*Manager*\") count?",
+    "options": [
+      "Only cells that are exactly Manager",
+      "Cells that contain the word Manager, such as Manager and Sr Manager",
+      "Every non-empty cell",
+      "Cells that start with M"
+    ],
+    "correct": 1,
+    "explanation": "The * wildcard stands for any text. Putting it on both sides matches the word anywhere in the cell."
+  },
+  {
+    "id": "2.3.q4",
+    "type": "mcq",
+    "question": "Which function counts the claims that are both Travel and Pending?",
+    "options": [
+      "COUNTIFS",
+      "SUMIFS",
+      "COUNTA",
+      "COUNTIF"
+    ],
+    "correct": 0,
+    "explanation": "COUNTIFS takes a range and a condition for each rule, and counts only the rows where all of them are true."
+  },
+  {
+    "id": "2.3.q5",
+    "type": "truefalse",
+    "question": "In SUMIF, the range that is tested and the range that is added up must be the same size.",
+    "correct": true,
+    "explanation": "Excel pairs the cells row by row, so both ranges need the same number of rows."
+  }
+];

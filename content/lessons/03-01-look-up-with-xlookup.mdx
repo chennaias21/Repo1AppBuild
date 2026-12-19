@@ -1,0 +1,220 @@
+---
+id: "3.1"
+module: 3
+lesson: 1
+slug: "look-up-with-xlookup"
+title: "Look Up Data from Another List"
+shortTitle: "Look Up Data"
+stage: "Intermediate"
+durationMin: 12
+access: "paid"
+objectives:
+  - "Pull a value from another list with XLOOKUP"
+  - "Show a clear message when there is no match"
+  - "Recognise the VLOOKUP version and the causes of #N/A"
+keys: ["F4"]
+datasets: ["Claims_Lookup"]
+functions: ["XLOOKUP", "VLOOKUP"]
+excelVersion: "365"
+shotCount: 1
+prev: "2.5"
+next: "3.2"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** stop copying names across by hand. One formula looks up each employee's name from a master list, whatever order the two lists are in.
+
+## How it works
+
+A **lookup** finds a value in one list and returns a matching value from the same row. It is how you add a name, a department or a rate to a list that only has an ID.
+
+**XLOOKUP** takes what to find, where to look, what to return, and (optionally) what to show if there is no match: `=XLOOKUP(A2,$H$2:$H$6,$I$2:$I$6,"Not in master")`. It matches exactly by default and can return a value from any side, including the left. It needs Microsoft 365 or Excel 2021.
+
+**VLOOKUP** is the older version, found in every workbook you will inherit: `=VLOOKUP(A2,$H$2:$J$6,2,0)`. The 2 is the column number to return, and the final **0** means exact match. VLOOKUP can only return values to the *right* of the column it searches.
+
+When a lookup returns **#N/A** although the value looks present, check these causes:
+
+| Cause | How to check |
+|---|---|
+| The value genuinely is not in the list | `=COUNTIF($H:$H,A2)` returns 0 |
+| An extra space on one side | `=LEN(A2)` against `=LEN(TRIM(A2))` |
+| One is text and one is a number | `=ISNUMBER(A2)` against `=ISNUMBER(H2)` |
+| The table range is not locked and drifted | Press Ctrl+` and read the formula in a lower row |
+
+## Do it
+
+Attendance on the left, the employee master on the right. Notice the two lists are in a different order, which is exactly why you need a lookup.
+
+| | A | B | | H | I | J |
+|---|---|---|---|---|---|---|
+| **1** | EmpID | Days | | EmpID | Name | Dept |
+| **2** | E1003 | 24 | | E1001 | Anil Kumar | Sales |
+| **3** | E1001 | 19 | | E1002 | Meera Nair | HR |
+| **4** | E1005 | 22 | | E1003 | Rahul Shah | Sales |
+
+1. Click **C2**. Type `=XLOOKUP(`
+2. Click **A2**, type `,`
+3. Select **H2:H4**, press <Kbd>F4</Kbd>, type `,`
+4. Select **I2:I4**, press <Kbd>F4</Kbd>, type `,`
+5. Type `"Not in master")` and press <Kbd>Enter</Kbd>. You get `Rahul Shah`.
+6. Fill down. E1005 is not in the master, so row 4 shows `Not in master` instead of an error.
+
+<Shot id="5.2.3" alt="XLOOKUP returning names from the master list, with Not in master for a missing ID" />
+
+### Look to the left
+
+7. Say you have a name and need the EmpID, so you search column I and return column H.
+8. In **F2** type `=XLOOKUP("Rahul Shah",$I$2:$I$4,$H$2:$H$4,"Not found")`. You get `E1003`. VLOOKUP cannot do this.
+
+### The older VLOOKUP
+
+9. In **D2** type `=VLOOKUP(A2,$H$2:$J$4,2,0)` and fill down. The name appears, but a missing ID shows `#N/A`.
+10. Wrap it so the message is friendly: `=IFNA(VLOOKUP(A2,$H$2:$J$4,2,0),"Not in master")`.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `F4` | Locks the range to absolute | Both the lookup and return ranges, every time | Select `H2:H251`, press F4 |
+| `Ctrl` + `` ` `` | Shows formulas | Confirming a spilled multi-column return came from one formula, not three | C2 shows the formula; D2 and E2 are empty |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Omitting the 4th argument** | Wrong values on unsorted data, no error | Always type `,0)` |
+| Table range not locked | `#N/A` on lower rows only | <Kbd>F4</Kbd> on the range |
+| **Using it on Excel 2019 or earlier** | `#NAME?` | INDEX MATCH instead — works in every version |
+| Lookup and return ranges different heights | `#VALUE!` | Both must span the same number of rows |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="3.1.e1">
+
+<Scenario>
+Claims list employee IDs only. Add the employee name from the master list on the right.
+</Scenario>
+
+<Dataset name="Claims_Lookup" starter="starter/03-01-look-up-with-xlookup.xlsx">
+
+| | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| **1** | Claim | EmpID | Amount | Employee | EmpID | Name |
+| **2** | C001 | E1001 | 4500 | | E1001 | Anil Kumar |
+| **3** | C002 | E1002 | 1200 | | E1002 | Meera Nair |
+| **4** | C003 | E9999 | 7800 | | E1003 | Rahul Shah |
+| **5** | C004 | E1003 | 15000 | | E1004 | Sneha Rao |
+| **6** | C005 | E1004 | 900 | | E1005 | Kabir Menon |
+| **7** | C006 | E1005 | 2300 | | | |
+
+</Dataset>
+
+<Task>
+
+1. In **D2**, use `XLOOKUP` to return each employee's name, showing `Not in master` when there is no match. Fill down.
+2. In **G2**, do the same with `VLOOKUP` wrapped in `IFNA`. Fill down. Do the two columns agree?
+3. In **H2**, find the EmpID for `Meera Nair` by searching the name column.
+
+</Task>
+
+<Expected>
+D2:D7 = Anil Kumar, Meera Nair, Not in master, Rahul Shah, Sneha Rao, Kabir Menon · G2:G7 gives the same · H2 = E1002
+</Expected>
+
+<Solution>
+
+```
+D2: =XLOOKUP(B2,$E$2:$E$6,$F$2:$F$6,"Not in master")
+G2: =IFNA(VLOOKUP(B2,$E$2:$F$6,2,0),"Not in master")
+H2: =XLOOKUP("Meera Nair",$F$2:$F$6,$E$2:$E$6,"Not found")
+```
+
+</Solution>
+
+<Why>
+
+Claim C003 has an ID that is not in the master, and the message tells you so instead of showing an error. Task 3 searched the right-hand column and returned the left, which is the thing VLOOKUP cannot do.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "3.1.q1",
+    "type": "truefalse",
+    "question": "XLOOKUP looks for an exact match unless you tell it otherwise.",
+    "correct": true,
+    "explanation": "Exact match is the default, so there is no 0 or FALSE argument to remember."
+  },
+  {
+    "id": "3.1.q2",
+    "type": "formula",
+    "question": "IDs are in H2:H6 and names are in I2:I6. Build a formula that looks up the ID in A2 and shows \"Not found\" if there is no match.",
+    "tokens": [
+      "$H$2:$H$6,",
+      "IFNA(",
+      "XLOOKUP(",
+      "VLOOKUP(",
+      ")",
+      "$I$2:$I$6,",
+      "A2,",
+      "\"Not found\""
+    ],
+    "accept": [
+      "=XLOOKUP(A2,$H$2:$H$6,$I$2:$I$6,\"Not found\")"
+    ],
+    "explanation": "XLOOKUP takes what to find, where to look, what to return and, optionally, what to show if nothing matches."
+  },
+  {
+    "id": "3.1.q3",
+    "type": "mcq",
+    "question": "Which function can return a value from a column to the LEFT of the column you search?",
+    "options": [
+      "HLOOKUP",
+      "VLOOKUP",
+      "XLOOKUP",
+      "COUNTIF"
+    ],
+    "correct": 2,
+    "explanation": "VLOOKUP can only return values to the right of its lookup column. XLOOKUP looks in any direction. It needs Microsoft 365 or Excel 2021."
+  },
+  {
+    "id": "3.1.q4",
+    "type": "mcq",
+    "question": "What does the last argument, 0 (or FALSE), do in VLOOKUP?",
+    "options": [
+      "It returns the first column",
+      "It sorts the table first",
+      "It ignores errors",
+      "It looks for an exact match only"
+    ],
+    "correct": 3,
+    "explanation": "Exact match is what you want for IDs and codes. Leaving it out means approximate match, which can return the wrong row."
+  },
+  {
+    "id": "3.1.q5",
+    "type": "mcq",
+    "question": "VLOOKUP returns #N/A even though the ID looks the same in both lists. What is a common cause?",
+    "options": [
+      "The formula is in the wrong column",
+      "The table has too many rows",
+      "An extra space, or one ID is stored as text and the other as a number",
+      "The sheet is protected"
+    ],
+    "correct": 2,
+    "explanation": "Matching must be exact, and invisible differences count. Check with LEN, TRIM and ISNUMBER."
+  }
+];

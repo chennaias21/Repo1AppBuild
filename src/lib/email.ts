@@ -128,11 +128,11 @@ export async function sendRegistrationEmail(to: string, name: string) {
          <p style="margin:0;">${attachments ? "Attached to this email is" : "We will send you"} a two-page cheat sheet with the most-used Excel formulas and shortcuts, in SkillSopan style. It is a bonus for joining us. Keep it by your keyboard.</p>
        </div>
        <p style="margin:0 0 4px;font-weight:bold;color:#004080;">Ready for the full climb?</p>
-       <p style="margin:0;">To explore the full potential, unlock the complete course: all 56 lessons, the three capstone projects with solutions, and your certificate. As a welcome, the <b>first 15 learners</b> to use the code <b style="font-family:monospace;background:#fff1e6;padding:1px 6px;border-radius:4px;">FIRST15</b> get <b>15% off</b>. Once those places are taken, the code stops working, so if you are ready, don&rsquo;t wait too long.</p>
+       <p style="margin:0;">To explore the full potential, unlock the complete course: all 22 lessons, the capstone project with its solution, and your certificate. As a welcome, the <b>first 15 learners</b> to use the code <b style="font-family:monospace;background:#fff1e6;padding:1px 6px;border-radius:4px;">FIRST15</b> get <b>15% off</b>. Once those places are taken, the code stops working, so if you are ready, don&rsquo;t wait too long.</p>
        <p style="margin:16px 0 0;"><a href="${pricing}" style="color:#c94f00;font-weight:bold;">See the full course &rarr;</a></p>
        <p style="margin:22px 0 0;">Thank you, with love,</p>`
     ),
-    `A warm welcome, ${first}!\n\nThank you for trusting SkillSopan and for taking your first step on your learning journey. Sopan means steps, and from today we climb them together. I wish you a wonderful learning journey.\n\nStart with lesson 1.1: ${start}\n\nA small gift from me: ${attachments ? "attached is" : "we will send"} a two-page cheat sheet of the most-used Excel formulas and shortcuts. It is a bonus for joining us.\n\nTo explore the full potential, unlock the complete course (56 lessons, 3 projects, certificate): ${pricing}\nThe first 15 learners to use the code FIRST15 get 15% off. Once those places are taken, the code stops working.\n\nThank you, with love,\nSai\nSkillSopan`,
+    `A warm welcome, ${first}!\n\nThank you for trusting SkillSopan and for taking your first step on your learning journey. Sopan means steps, and from today we climb them together. I wish you a wonderful learning journey.\n\nStart with lesson 1.1: ${start}\n\nA small gift from me: ${attachments ? "attached is" : "we will send"} a two-page cheat sheet of the most-used Excel formulas and shortcuts. It is a bonus for joining us.\n\nTo explore the full potential, unlock the complete course (22 lessons, 3 projects, certificate): ${pricing}\nThe first 15 learners to use the code FIRST15 get 15% off. Once those places are taken, the code stops working.\n\nThank you, with love,\nSai\nSkillSopan`,
     attachments
   );
 }
@@ -206,7 +206,7 @@ export async function sendWelcomeEmail(to: string, name: string, receipt?: Recei
        <p style="margin:24px 0 4px;font-weight:bold;color:#004080;">Your payment</p>
        ${rows}
        <p style="margin:24px 0 8px;font-weight:bold;color:#004080;">What you have unlocked</p>
-       <p style="margin:0;">All 56 lessons with practice files, quizzes and a module assessment for every module, three capstone projects with step-by-step solutions, and your certificate when you finish.</p>
+       <p style="margin:0;">All 22 lessons with practice files, quizzes and a checkpoint for every module, a capstone project with a step-by-step solution, and your certificate when you finish.</p>
        <p style="margin:24px 0 6px;font-weight:bold;color:#004080;">Your first three steps</p>
        <table style="border-collapse:collapse;">
          ${step(1, "Sign in with your email and password.")}

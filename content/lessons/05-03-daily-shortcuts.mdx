@@ -1,0 +1,202 @@
+---
+id: "5.3"
+module: 5
+lesson: 3
+slug: "daily-shortcuts"
+title: "Shortcuts You Will Use Every Day"
+shortTitle: "Daily Shortcuts"
+stage: "Business-Ready"
+durationMin: 10
+access: "paid"
+objectives:
+  - "Paste values, formats and calculations with Paste Special"
+  - "Edit and format cells without the mouse"
+  - "Avoid the danger of grouped sheets"
+keys: ["Ctrl+Alt+V", "F2", "Ctrl+1"]
+datasets: ["Price_List"]
+functions: []
+excelVersion: "all"
+shotCount: 0
+prev: "5.2"
+next: null
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** learn the dozen shortcuts that save hours every month, and the one grouped-sheets mistake that can silently damage a workbook.
+
+## How it works
+
+You do not need hundreds of shortcuts. These cover most daily work:
+
+| Do this | Press |
+|---|---|
+| Paste Special (values, formats, multiply) | **Ctrl+Alt+V** |
+| AutoSum | **Alt+=** |
+| Edit the active cell | **F2** |
+| Format Cells | **Ctrl+1** |
+| Lock a reference | **F4** |
+| Insert today's fixed date | **Ctrl+;** |
+| Turn on filters | **Ctrl+Shift+L** |
+| Make a Table | **Ctrl+T** |
+| Save as (to choose the format) | **F12** |
+| Jump to the edge of data | **Ctrl+arrow** |
+
+**Paste Special → Values** turns formulas into fixed numbers. **Paste Special → Multiply** applies a calculation to a whole range at once, such as a 10% price rise, or multiplying by 1 to turn text-numbers into numbers.
+
+**Grouped sheets are dangerous.** With several tabs grouped, anything you type or delete happens on *all* of them. The title bar shows **[Group]**. Click one tab to ungroup.
+
+## Do it
+
+1. Type `=5*5` in a cell. Copy it, click elsewhere, press <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>V</Kbd> → **Values** → OK. You paste `25` with no formula.
+2. **Apply a price rise:** type `1.1` in a spare cell and copy it. Select a column of prices, press <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>V</Kbd> → **Multiply** → OK. Every price is 10% higher. Delete the helper cell.
+3. **Fix text-numbers:** do the same with `1` as the copied value. Text-numbers become real numbers.
+4. Click a cell and press <Kbd>F2</Kbd> to edit it. Press <Kbd>Esc</Kbd> to cancel the edit.
+5. Press <Kbd>Ctrl</Kbd>+<Kbd>1</Kbd> to open Format Cells, then <Kbd>Esc</Kbd>.
+6. **The grouped-sheet danger:** create three sheets. Click the first tab, then <Kbd>Shift</Kbd>-click the third. The title bar says `[Group]`. Format A1 in bold with a fill, then **click a single tab** and check that all three sheets changed.
+7. Group them again, delete column B, and look at all three sheets. Press <Kbd>Ctrl</Kbd>+<Kbd>Z</Kbd> to undo, then click a single tab to ungroup.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Ctrl` + `Alt` + `V` | Opens Paste Special | Values, Transpose, Column widths, Multiply — all live here | Copy, then Ctrl+Alt+V, then V for values |
+| `Alt` + `1` | Runs the first Quick Access Toolbar command | Paste Values in two keystrokes instead of five | Put Paste Values in QAT position 1 |
+| `Shift` + click a tab | Groups sheets for simultaneous editing | Formatting twelve monthly sheets in one action | Then click a single tab to ungroup **immediately** |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Forgetting sheets are grouped** | You delete a column and lose it from twelve sheets | `[Group]` in the title bar. Click a single tab immediately after. |
+| Normal paste when you meant values | The formula comes with it and its references shift | <Kbd>Alt</Kbd>+<Kbd>1</Kbd> for Paste Values |
+| Custom Views with a Table in the workbook | The option is greyed out | A genuine limitation — plan without them |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="5.3.e1">
+
+<Scenario>
+Suppliers raised prices by 10%. Update the price list and work out the GST on each new price.
+</Scenario>
+
+<Dataset name="Price_List">
+
+| | A | B | C |
+|---|---|---|---|
+| **1** | Item | Price | GST 18% |
+| **2** | Laptop bag | 1500 | |
+| **3** | Mouse | 650 | |
+| **4** | Keyboard | 1800 | |
+| **5** | Headset | 2400 | |
+
+</Dataset>
+
+<Task>
+
+1. Copy `1.1`, select **B2:B5**, and use **Paste Special → Multiply**.
+2. In **B6**, total the prices with <Kbd>Alt</Kbd>+<Kbd>=</Kbd>.
+3. In **C2**, type `=B2*0.18`, fill down to C5, then use **Paste Special → Values** to turn C2:C5 into fixed numbers.
+
+</Task>
+
+<Expected>
+New prices = 1,650 · 715 · 1,980 · 2,640 · total = 6,985 · GST = 297 · 128.7 · 356.4 · 475.2 (fixed values, no formulas)
+</Expected>
+
+<Solution>
+
+```
+1: Copy 1.1 → select B2:B5 → Ctrl+Alt+V → Multiply
+2: B6: =SUM(B2:B5)
+3: C2: =B2*0.18 → fill down → copy → Ctrl+Alt+V → Values
+```
+
+</Solution>
+
+<Why>
+
+Multiply changed four prices in one step, and Paste Values froze the GST so it will not change if the prices move again. Each shortcut replaced several slow, error-prone steps.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "5.3.q1",
+    "type": "mcq",
+    "question": "Which shortcut opens Paste Special?",
+    "options": [
+      "Ctrl+Alt+V",
+      "Alt+P",
+      "Ctrl+Space",
+      "Ctrl+Shift+V"
+    ],
+    "correct": 0,
+    "explanation": "Paste Special lets you paste only values, formats or column widths, or to combine the copied value with the cells you paste over."
+  },
+  {
+    "id": "5.3.q2",
+    "type": "mcq",
+    "question": "Which Paste Special option keeps the results and removes the formulas?",
+    "options": [
+      "Formats",
+      "Column widths",
+      "Transpose",
+      "Values"
+    ],
+    "correct": 3,
+    "explanation": "Paste Values turns formulas into fixed numbers. Use it before you send a file or when you want to freeze a result."
+  },
+  {
+    "id": "5.3.q3",
+    "type": "mcq",
+    "question": "What does Paste Special → Multiply do?",
+    "options": [
+      "Repeats the cells twice",
+      "Adds a total row",
+      "Copies the formulas only",
+      "Multiplies the selected cells by the value you copied"
+    ],
+    "correct": 3,
+    "explanation": "Copy a cell containing 1, select numbers stored as text and paste with Multiply: they become real numbers. It also applies a percentage uplift to a range."
+  },
+  {
+    "id": "5.3.q4",
+    "type": "mcq",
+    "question": "Which key edits the active cell without double-clicking it?",
+    "options": [
+      "F12",
+      "F4",
+      "F2",
+      "F9"
+    ],
+    "correct": 2,
+    "explanation": "F2 puts the cursor into the cell. Press Esc to cancel your edit."
+  },
+  {
+    "id": "5.3.q5",
+    "type": "mcq",
+    "question": "Which shortcut opens the Format Cells dialog?",
+    "options": [
+      "Ctrl+1",
+      "Ctrl+Shift+F",
+      "Alt+F1",
+      "Ctrl+F"
+    ],
+    "correct": 0,
+    "explanation": "Ctrl+1 opens formatting for the selected cell or chart element, the quickest route to number formats and borders."
+  }
+];

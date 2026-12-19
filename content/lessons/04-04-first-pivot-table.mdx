@@ -1,0 +1,205 @@
+---
+id: "4.4"
+module: 4
+lesson: 4
+slug: "first-pivot-table"
+title: "Your First PivotTable"
+shortTitle: "First PivotTable"
+stage: "Intermediate"
+durationMin: 12
+access: "paid"
+objectives:
+  - "Build a PivotTable from a Table in four drags"
+  - "Explain what the Rows, Columns, Values and Filters areas do"
+  - "Refresh a pivot after the data changes"
+keys: ["Alt+N+V", "Alt+F5"]
+datasets: ["Sales_Transactions"]
+functions: []
+excelVersion: "all"
+shotCount: 2
+prev: "4.3"
+next: "4.5"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** answer a business question such as 'how much did each region sell?' from thousands of rows in under a minute, with no formulas.
+
+## How it works
+
+A **PivotTable** summarises a long list into a small report. It has four areas: **Rows** (what runs down the side), **Columns** (what runs across), **Values** (the numbers to summarise) and **Filters** (a drop-down above the report).
+
+To get a pivot that works first time: use a **Table** (Ctrl+T) as the source, with one header row, no blank rows, no merged cells and consistent entries.
+
+Two things catch everyone. If a number field turns into **Count of…** instead of Sum, some cells are text. And a pivot **does not update by itself**: after the source changes, click inside it and press **Alt+F5** (or Data → Refresh All).
+
+Our sales file has no Revenue column, so **add one to the source Table** (`=[@Units]*[@UnitPrice]`) before you build the pivot. Do not use a pivot calculated field for this. It multiplies the *summed* units by the *summed* price and gives a number far too large.
+
+## Do it
+
+| | A | B | C | D | E |
+|---|---|---|---|---|---|
+| **1** | OrderID | Region | Quarter | Product | Revenue |
+| **2** | SO1001 | North | Q1 | Laptop | 648000 |
+| **3** | SO1002 | South | Q1 | Monitor | 375000 |
+| **4** | SO1003 | North | Q2 | Laptop | 432000 |
+| **5** | SO1004 | East | Q1 | Keyboard | 81000 |
+| **6** | SO1005 | West | Q2 | Monitor | 275000 |
+| **7** | SO1006 | North | Q2 | Keyboard | 108000 |
+
+1. Click inside the data. <Kbd>Ctrl</Kbd>+<Kbd>T</Kbd> to make it a Table named `Orders`.
+2. <Kbd>Alt</Kbd>+<Kbd>N</Kbd>+<Kbd>V</Kbd>. Source shows `Orders`. Choose **New Worksheet**. OK.
+3. Drag **Region** to **Rows**. Four rows appear.
+4. Drag **Revenue** to **Values**. Revenue by region, totalled.
+
+<Shot id="7.5.3" />
+
+5. Drag **Quarter** to **Columns**. Now a grid — region down, quarter across, with row and column totals.
+6. Drag **Product** to **Filters**. A dropdown appears above the table. Set it to `Laptop` — the whole grid recalculates.
+7. Clear the filter.
+
+### Count instead of sum
+
+8. Drag **OrderID** to Values. It arrives as **Count of OrderID** — an order count per region, because OrderIDs are text.
+9. Right-click any value → **Value Field Settings** → change Sum to Average. Revenue per order rather than total.
+
+### Prove refresh isn't automatic
+
+10. Go back to the source and add a new North order for 500,000.
+11. Look at the pivot. **Unchanged.**
+12. Click inside the pivot and press <Kbd>Alt</Kbd>+<Kbd>F5</Kbd>. Now it includes the new row.
+
+<Shot id="7.5.5" />
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Alt` + `N` + `V` | Inserts a pivot table | Starting any summary — click inside the data first | Source auto-fills if the data is a Table |
+| `Alt` + `F5` | Refreshes the active pivot | **Every time the source data changes** — nothing is automatic | After pasting a new month's export |
+| `Ctrl` + `Alt` + `F5` | Refreshes every pivot and query in the workbook | A dashboard with several pivots on one source | One keystroke instead of clicking each |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Forgetting to refresh** | The pivot shows yesterday's figures and looks fine | <Kbd>Alt</Kbd>+<Kbd>F5</Kbd> after every source change |
+| Blank rows in the source | The pivot silently covers only part of the data | Remove blank rows before building |
+| A total row inside the source | It appears as a record and double-counts | Totals go outside the data block (Lesson 1.1) |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="4.4.e1">
+
+<Scenario>
+The sales manager asks which region sold the most. The file has Units and UnitPrice but no Revenue column.
+</Scenario>
+
+<Dataset name="Sales_Transactions">
+
+Columns: `OrderID`, `Date`, `Region`, `Salesperson`, `CustID`, `Product`, `Category`, `Units`, `UnitPrice`, `Cost`, `PaymentStatus`. 2,000 orders in rows 2 to 2001.
+
+</Dataset>
+
+<Task>
+
+1. Turn the data into a Table named `Sales` and add a `Revenue` column with `=[@Units]*[@UnitPrice]`.
+2. Insert a PivotTable: Region in Rows and Revenue in Values. Read each region's total.
+3. Which region has the highest revenue, and what is the grand total?
+
+</Task>
+
+<Expected>
+North = 204,675,200 · South = 168,482,650 · East = 192,773,850 · West = 195,959,650 · Grand total = 761,891,350 · highest region = North
+</Expected>
+
+<Solution>
+
+```
+1: Ctrl+T → Table name: Sales → new column Revenue: =[@Units]*[@UnitPrice]
+2: Alt+N+V → New Worksheet → Region to Rows, Revenue to Values (Sum)
+3: Read the Grand Total row
+```
+
+</Solution>
+
+<Why>
+
+Revenue is a column in the source, so the pivot sums real row-by-row revenue. Had you used a calculated field, it would multiply the summed units by the summed price and return a far larger, wrong figure.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "4.4.q1",
+    "type": "mcq",
+    "question": "Which four areas does a PivotTable have?",
+    "options": [
+      "Header, Body, Footer and Total",
+      "Filters, Columns, Rows and Values",
+      "Data, Format, Chart and Print",
+      "Sort, Filter, Group and Total"
+    ],
+    "correct": 1,
+    "explanation": "Rows and Columns decide how the data is laid out, Values holds the numbers to summarise, and Filters narrows the whole table."
+  },
+  {
+    "id": "4.4.q2",
+    "type": "truefalse",
+    "question": "A PivotTable updates automatically when you change the source data.",
+    "correct": false,
+    "explanation": "You must refresh it (Data → Refresh All). Forgetting to refresh is the most common reason a pivot shows old numbers."
+  },
+  {
+    "id": "4.4.q3",
+    "type": "mcq",
+    "question": "A Revenue field shows \"Count of Revenue\" instead of the sum. What does that usually mean?",
+    "options": [
+      "The field is in the wrong zone",
+      "The Values area is full",
+      "Some of the revenue cells hold text or are blank",
+      "The pivot needs to be refreshed"
+    ],
+    "correct": 2,
+    "explanation": "Excel sums a field only when every cell in it is a number. Fix the text-numbers in the source, then refresh."
+  },
+  {
+    "id": "4.4.q4",
+    "type": "mcq",
+    "question": "Which PivotTable area puts the regions down the left-hand side?",
+    "options": [
+      "Columns",
+      "Rows",
+      "Values",
+      "Filters"
+    ],
+    "correct": 1,
+    "explanation": "Rows runs down the side, Columns runs across the top, Values holds the numbers, and Filters sits above the report."
+  },
+  {
+    "id": "4.4.q5",
+    "type": "mcq",
+    "question": "Which of these makes a good source for a PivotTable?",
+    "options": [
+      "Two header rows with a title above",
+      "Merged cells for repeated names",
+      "Blank rows between groups of records",
+      "One header row, one record per row, no blank rows or merged cells"
+    ],
+    "correct": 3,
+    "explanation": "Pivots read the data as a clean block. Blank rows, merged cells and stacked headers all cause surprises."
+  }
+];

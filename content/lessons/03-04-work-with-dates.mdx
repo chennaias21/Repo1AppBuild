@@ -1,0 +1,209 @@
+---
+id: "3.4"
+module: 3
+lesson: 4
+slug: "work-with-dates"
+title: "Work with Dates"
+shortTitle: "Work with Dates"
+stage: "Intermediate"
+durationMin: 10
+access: "paid"
+objectives:
+  - "Calculate complete years of service with DATEDIF"
+  - "Find the end of a month with EOMONTH"
+  - "Count working days between two dates"
+keys: ["Ctrl+;"]
+datasets: ["Service_Dates"]
+functions: ["TODAY", "DATEDIF", "EOMONTH", "NETWORKDAYS"]
+excelVersion: "all"
+shotCount: 2
+prev: "3.3"
+next: "4.1"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** work out tenure, probation end dates and working days straight from a joining date, with formulas that stay correct as time passes.
+
+## How it works
+
+Excel stores a date as a number, so you can subtract two dates to get days and add 90 to get a date 90 days later. Make sure the cell is a real date (right-aligned), not text.
+
+**TODAY()** returns today's date and updates every time the file opens. **DATEDIF(start,end,"y")** returns complete years (use `"m"` for months and `"ym"` for the leftover months). Do not divide days by 365, because that gives slightly wrong answers.
+
+**EOMONTH(date,0)** returns the last day of that month, and **NETWORKDAYS(start,end)** counts working days, skipping weekends.
+
+Use `=TODAY()` for "how old is this *now*", and the shortcut **Ctrl+;** for "this happened on", because it types a fixed date that never changes.
+
+## Do it
+
+An HR master with joining dates.
+
+| | A | B | C |
+|---|---|---|---|
+| **1** | Employee | DOJ | DOB |
+| **2** | Anil Kumar | 12-Mar-2021 | 04-Aug-1994 |
+| **3** | Meera Nair | 05-Jul-2022 | 19-Feb-1990 |
+| **4** | Rahul Shah | 19-Jan-2020 | 27-Nov-1986 |
+
+1. **D2**, tenure in years: `=DATEDIF(B2,TODAY(),"y")`
+2. **E2**, tenure formatted: `=DATEDIF(B2,TODAY(),"y")&"y "&DATEDIF(B2,TODAY(),"ym")&"m"`
+3. **F2**, age: `=DATEDIF(C2,TODAY(),"y")`
+4. **G2**, probation end after 90 days: `=B2+90`. Format it as a date.
+5. **H2**, the end of that month: `=EOMONTH(B2+90,0)`
+
+<Shot id="4.7.4" alt="Tenure, age and probation dates calculated from a joining date" />
+
+### The live-versus-static trap
+
+6. In **L2** press <Kbd>Ctrl</Kbd>+<Kbd>;</Kbd>, which types today's date as a fixed value.
+7. In **M2** type `=TODAY()`. Both look identical today.
+8. **They are very different.** `=TODAY()` changes every time the file opens. If you used it to record *when something happened*, the original date would be lost.
+
+<Shot id="4.7.5" alt="A fixed date versus the changing TODAY function" />
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Ctrl` + `;` | Inserts today's date as a **static** value | Recording when something actually happened — a date of receipt, an approval | Stamping a claim as approved today |
+| `Ctrl` + `Shift` + `~` | General format — strips date formatting | Seeing why a date subtraction shows `04-Sep-1914` instead of `2006` | Diagnosing any date result |
+| `Ctrl` + `Shift` + `3` | Date format | Turning a serial number back into a readable date | After `DATEVALUE` or a date calculation |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Date subtraction auto-formatted as a date** | `04-Sep-1914` instead of `2006` | `Ctrl+Shift+~` to set General format |
+| Using `=TODAY()` to stamp a historic event | Every past record shows today's date, permanently | `Ctrl+;` for static stamps |
+| Adding 30 for "next month" | Wrong in every month that isn't 30 days | `EOMONTH` or `EDATE` |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="3.4.e1">
+
+<Scenario>
+HR needs service years and month-end dates as at 30 September 2026.
+</Scenario>
+
+<Dataset name="Service_Dates" starter="starter/03-04-work-with-dates.xlsx">
+
+| | A | B | C | D | E | F | G |
+|---|---|---|---|---|---|---|---|
+| **1** | Employee | DOJ | Years | Month end | | As at | 30-Sep-2026 |
+| **2** | Anil Kumar | 12-Mar-2021 | | | | Month start | 01-Sep-2026 |
+| **3** | Meera Nair | 05-Jul-2022 | | | | | |
+| **4** | Rahul Shah | 19-Jan-2020 | | | | | |
+| **5** | Sneha Rao | 28-Sep-2023 | | | | | |
+| **6** | Kabir Menon | 03-Feb-2024 | | | | | |
+
+</Dataset>
+
+<Task>
+
+1. In **C2**, calculate complete years of service as at the date in **G1**. Fill down.
+2. In **D2**, find the last day of each joining month, and format it as a date. Fill down.
+3. In **G3**, count the working days from **G2** to **G1**.
+
+</Task>
+
+<Expected>
+Years = 5, 4, 6, 3, 2 · Month end = 31-Mar-2021, 31-Jul-2022, 31-Jan-2020, 30-Sep-2023, 29-Feb-2024 · Working days in September 2026 = 22
+</Expected>
+
+<Solution>
+
+```
+C2: =DATEDIF(B2,$G$1,"y")
+D2: =EOMONTH(B2,0)
+G3: =NETWORKDAYS(G2,G1)
+```
+
+</Solution>
+
+<Why>
+
+The as-at date sits in one cell, so you can change it and every answer follows. Using the fixed date here, instead of TODAY(), also keeps the answers the same for everyone who does this exercise.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "3.4.q1",
+    "type": "mcq",
+    "question": "Which function returns today's date and updates every day?",
+    "options": [
+      "NOW",
+      "DAY",
+      "TODAY",
+      "DATE"
+    ],
+    "correct": 2,
+    "explanation": "TODAY changes each day the file is opened. NOW also includes the time."
+  },
+  {
+    "id": "3.4.q2",
+    "type": "formula",
+    "question": "The date of joining is in B2. Build a formula for the complete years of service up to today.",
+    "tokens": [
+      "),",
+      ")",
+      "B2,",
+      "\"y\"",
+      "DATEDIF(",
+      "YEARFRAC(",
+      "TODAY(",
+      "\"m\""
+    ],
+    "accept": [
+      "=DATEDIF(B2,TODAY(),\"y\")"
+    ],
+    "explanation": "DATEDIF counts complete years, months or days between two dates. Dividing by 365 gives slightly wrong results."
+  },
+  {
+    "id": "3.4.q3",
+    "type": "mcq",
+    "question": "Which function counts the working days between two dates, skipping weekends and holidays?",
+    "options": [
+      "EOMONTH",
+      "DATEDIF",
+      "NETWORKDAYS",
+      "WORKDAY"
+    ],
+    "correct": 2,
+    "explanation": "NETWORKDAYS counts the working days between two dates. WORKDAY goes the other way: it gives the date after a number of working days."
+  },
+  {
+    "id": "3.4.q4",
+    "type": "truefalse",
+    "question": "Excel stores dates as numbers, so you can subtract one date from another.",
+    "correct": true,
+    "explanation": "Each date is a serial number, so End date − Start date gives the number of days between them."
+  },
+  {
+    "id": "3.4.q5",
+    "type": "mcq",
+    "question": "Which function returns the last day of a month?",
+    "options": [
+      "EDATE",
+      "DAY",
+      "WORKDAY",
+      "EOMONTH"
+    ],
+    "correct": 3,
+    "explanation": "EOMONTH(date,0) returns the last day of the same month as the date. A second argument of 1 moves to the end of next month."
+  }
+];

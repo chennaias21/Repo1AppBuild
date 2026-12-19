@@ -1,0 +1,203 @@
+---
+id: "1.2"
+module: 1
+lesson: 2
+slug: "move-and-select-fast"
+title: "Move and Select Fast"
+shortTitle: "Move and Select"
+stage: "Beginner"
+durationMin: 9
+access: "free"
+objectives:
+  - "Jump to the edge of your data with one keystroke"
+  - "Select thousands of rows without dragging"
+  - "Keep the heading row visible with Freeze Panes"
+keys: ["Ctrl+↓", "Ctrl+Shift+↓", "Ctrl+End"]
+datasets: ["Expense_Claims"]
+functions: []
+excelVersion: "all"
+shotCount: 2
+prev: "1.1"
+next: "1.3"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** go to the last row of a 600-row list in half a second and select a whole column without touching the scroll bar. Fast movement is the first habit that makes Excel feel easy.
+
+## How it works
+
+Holding **Ctrl** with an arrow key jumps to the **edge of a block of data**: the last filled cell before a gap. Adding **Shift** selects everything you pass. Together they replace almost all scrolling and dragging.
+
+Two more shortcuts are worth learning on day one. **Ctrl+End** goes to the last cell Excel considers used, and **Ctrl+Home** returns to A1. If Ctrl+End lands far below your data, old formatting or entries are making the file bigger than it needs to be.
+
+**Freeze Panes** keeps the heading row (and columns) on screen while you scroll, so you always know which column you are looking at.
+
+## Do it
+
+Download the Expense_Claims practice file (in the Practice box below). It has headings in row 1 and 600 claims in rows 2 to 601.
+
+1. Click **A1**. Press <Kbd>Ctrl</Kbd>+<Kbd>↓</Kbd>. You land on **A601**, the last claim.
+2. Press <Kbd>Ctrl</Kbd>+<Kbd>↑</Kbd> to come back to A1.
+3. Press <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>↓</Kbd>. **A1:A601 is selected** in one keystroke. Look at the Status Bar: Count is 601.
+4. Press <Kbd>Ctrl</Kbd>+<Kbd>Home</Kbd> to clear the selection.
+
+### See what a gap does
+
+5. Delete the contents of **A250**. (You will undo this at the end.)
+6. Click A1 and press <Kbd>Ctrl</Kbd>+<Kbd>↓</Kbd>. You stop at **A249**, the edge of the block.
+7. Press <Kbd>Ctrl</Kbd>+<Kbd>↓</Kbd> again. It jumps the gap and lands on **A251**.
+8. From A1, press <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>↓</Kbd>. Only **A1:A249** is selected, so a gap makes a selection stop early.
+
+<Shot id="1.5.3" alt="Ctrl+Down stops at the edge of the filled block when there is a gap" />
+
+9. Press <Kbd>Ctrl</Kbd>+<Kbd>Z</Kbd> to restore A250. Then press <Kbd>Ctrl</Kbd>+<Kbd>End</Kbd> to jump to the last used cell, **H601**.
+
+### Freeze panes
+
+10. Open a dataset with headers in row 1 and an ID in column A.
+11. Click **B2**. **View → Freeze Panes → Freeze Panes** (or <Kbd>Alt</Kbd>+<Kbd>W</Kbd>+<Kbd>F</Kbd>+<Kbd>F</Kbd>).
+12. Scroll down and right. Row 1 and column A stay put. Thin freeze lines mark the boundary.
+13. Undo it: **View → Freeze Panes → Unfreeze Panes**.
+14. Now deliberately click **row 1** and freeze. Nothing useful happens — proving the rule.
+
+<Shot id="1.6.4" />
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Ctrl` + `↓` / `↑` | Jumps to the edge of the data block | Reaching the bottom or top of a long list | Click A1, press Ctrl+↓ |
+| `Ctrl` + `Shift` + `↓` | Selects from here to the edge of the block | Selecting a whole column of data | Click E2, press Ctrl+Shift+↓ |
+| `Ctrl` + `End` / `Ctrl` + `Home` | Goes to the last used cell or to A1 | Checking the real size of a sheet | After pasting a big export |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Assuming `Ctrl+Shift+↓` reached the bottom** | A total covering half the data, with no error | `Ctrl+Shift+End`, or check with `Ctrl+End` first |
+| Drag-selecting long ranges | Slow, and easy to overshoot or miss the last row | `Ctrl+Shift+↓` |
+| `Ctrl` + arrow scrolls the screen instead of moving the cursor | The cursor stays put | Scroll Lock is on — press the Scroll Lock key |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="1.2.e1">
+
+<Scenario>
+You have been given the month's expense claims and need to find your way around quickly.
+</Scenario>
+
+<Dataset name="Expense_Claims">
+
+Columns: `ClaimID`, `EmpID`, `Date`, `Category`, `Amount`, `Trips`, `Status`, `ApprovedBy`. 600 claims in rows 2 to 601.
+
+</Dataset>
+
+<Task>
+
+1. From A1, use one keystroke to reach the last claim. What are its row number and ClaimID?
+2. Select every Amount (from E2 down to the last one) with a single shortcut and read the Sum and Count in the Status Bar.
+3. Freeze row 1 so the headings stay visible, then scroll to row 300 to prove it works.
+
+</Task>
+
+<Expected>
+Last row is 601 and the last ClaimID is C1600 · Count = 600 and Sum = 3,672,530 · row 1 stays visible at row 300
+</Expected>
+
+<Solution>
+
+```
+1: A1, Ctrl+↓  (row 601)
+2: E2, Ctrl+Shift+↓  (Status Bar: Count 600, Sum shown)
+3: Click A2, View → Freeze Panes → Freeze Top Row
+```
+
+</Solution>
+
+<Why>
+
+Nothing here needed the scroll bar. Ctrl with an arrow finds the end of the data, and Shift turns a jump into a selection. The Status Bar then gives a free sanity check on the whole column.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "1.2.q1",
+    "type": "mcq",
+    "question": "Your column has data with no blank cells. Which shortcut jumps to the last filled cell?",
+    "options": [
+      "Ctrl+Home",
+      "Alt+↓",
+      "Ctrl+↓",
+      "Page Down"
+    ],
+    "correct": 2,
+    "explanation": "Ctrl with an arrow key jumps to the edge of the data block. It is the fastest way to move through long lists."
+  },
+  {
+    "id": "1.2.q2",
+    "type": "mcq",
+    "question": "Which shortcut selects from the active cell down to the last filled cell in the column?",
+    "options": [
+      "Ctrl+A",
+      "Shift+End",
+      "Ctrl+↓",
+      "Ctrl+Shift+↓"
+    ],
+    "correct": 3,
+    "explanation": "Adding Shift to Ctrl+↓ selects everything you pass over, so you can select thousands of rows in one step."
+  },
+  {
+    "id": "1.2.q3",
+    "type": "mcq",
+    "question": "A column has a blank cell in the middle. What does Ctrl+↓ do from the first cell?",
+    "options": [
+      "It stops at the last cell before the blank",
+      "It jumps to the very last row of the sheet",
+      "It skips the blank and carries on",
+      "It selects the whole column"
+    ],
+    "correct": 0,
+    "explanation": "Ctrl+↓ moves to the edge of a block of data and stops at a gap. If it stops early, there is a blank cell in your data."
+  },
+  {
+    "id": "1.2.q4",
+    "type": "mcq",
+    "question": "You want row 1 and column A to stay visible while you scroll. Which cell do you select before Freeze Panes?",
+    "options": [
+      "A2",
+      "B1",
+      "A1",
+      "B2"
+    ],
+    "correct": 3,
+    "explanation": "Freeze Panes keeps everything above and to the left of the selected cell in view. B2 freezes row 1 and column A."
+  },
+  {
+    "id": "1.2.q5",
+    "type": "mcq",
+    "question": "You are at cell A1 of a long sheet. Which shortcut jumps to the last cell that contains data?",
+    "options": [
+      "Ctrl+Shift+Home",
+      "Page Down",
+      "Ctrl+Home",
+      "Ctrl+End"
+    ],
+    "correct": 3,
+    "explanation": "Ctrl+End goes to the bottom-right cell of the used area. Ctrl+Home brings you back to A1."
+  }
+];

@@ -9,9 +9,8 @@ import FounderNote from "@/components/FounderNote";
 
 const STAGE_COPY: Record<string, string> = {
   Beginner: "Get comfortable. Enter, format and tidy data without fear.",
-  Intermediate: "Let Excel do the sums. Formulas, lookups and logic.",
-  Advanced: "See the story in the data. Pivot tables and dashboards.",
-  "Business-Ready": "Apply it. Real projects the way work actually looks.",
+  Intermediate: "Let Excel do the work. Lookups, clean-up, tables and pivot tables.",
+  "Business-Ready": "Show the answer. Charts and a dashboard the way work actually looks.",
 };
 
 const PROBLEMS = [
@@ -47,7 +46,7 @@ export default function Home() {
                 See the curriculum
               </Link>
             </div>
-            <p className="mt-4 text-sm text-muted">No sign-up needed to read the first 12 lessons.</p>
+            <p className="mt-4 text-sm text-muted">No sign-up needed to read the first 10 lessons.</p>
           </div>
           <div className="mx-auto w-full max-w-sm rounded-3xl border border-line bg-surface p-8 shadow-card" aria-hidden="true">
             <Staircase filled={4} className="h-48 w-full text-ink" />
@@ -61,7 +60,7 @@ export default function Home() {
         <dl className="container-page grid grid-cols-2 gap-6 py-8 text-center md:grid-cols-4">
           {[
             [COURSE.totalLessons, "lessons"],
-            [COURSE.totalProjects, "capstone projects"],
+            [COURSE.totalProjects, "capstone project"],
             [`${COURSE.estimatedHours}`, "hours of practice"],
             [COURSE.freeLessons, "free lessons"],
           ].map(([n, label]) => (
@@ -121,7 +120,7 @@ export default function Home() {
       <section className="bg-tint py-16">
         <div className="container-page">
           <h2 className="text-center text-3xl font-bold text-heading">What you will build</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-muted">Three capstone projects at the end, each one shaped like real workplace data.</p>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-muted">A capstone project at the end, built on realistic business data.</p>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {projects.map((p) => (
               <Link key={p.id} href={projectHref(p.slug)} className="rounded-2xl border border-line bg-surface p-6 shadow-card hover:border-primary">
@@ -193,7 +192,7 @@ export default function Home() {
         <p className="mt-6 text-center">
           <Link href="/pricing" className="rounded-xl bg-cta px-7 py-3 font-semibold text-cta-ink hover:brightness-110">Get the full course</Link>
         </p>
-        <p className="mt-4 text-center text-sm text-muted">Try 12 lessons free first. <Link href="/refund-policy" className="font-semibold text-link underline">Refund policy</Link></p>
+        <p className="mt-4 text-center text-sm text-muted">Try 10 lessons free first. <Link href="/refund-policy" className="font-semibold text-link underline">Refund policy</Link></p>
       </section>
 
       {/* FAQ */}

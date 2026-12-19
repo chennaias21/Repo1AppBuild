@@ -1,0 +1,206 @@
+---
+id: "4.1"
+module: 4
+lesson: 1
+slug: "tables-sort-filter"
+title: "Tables, Sorting and Filtering"
+shortTitle: "Tables, Sort, Filter"
+stage: "Intermediate"
+durationMin: 12
+access: "paid"
+objectives:
+  - "Turn a range into an Excel Table that grows by itself"
+  - "Sort on more than one column without scrambling rows"
+  - "Filter safely and total only what is visible"
+keys: ["Ctrl+T", "Ctrl+Shift+L"]
+datasets: ["Expense_Claims"]
+functions: ["SUBTOTAL"]
+excelVersion: "all"
+shotCount: 1
+prev: "3.4"
+next: "4.2"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** turn a plain list into a Table that filters, sorts, totals and expands by itself. It is the best first step for any dataset you will analyse.
+
+## How it works
+
+Press **Ctrl+T** on any list and Excel turns it into a **Table**: filter buttons, banded rows, formulas that fill themselves, and a range that **grows when you add rows**. Charts, pivots and lookups built on a Table grow with it. Give the Table a clear name, such as `Claims`.
+
+Inside a Table, formulas use column names: `=[@Units]*[@UnitPrice]` means "this row's Units times this row's UnitPrice".
+
+**Sorting:** click *one* cell in the table and use Data → Sort. Never select one column and sort it alone, or only that column moves and every value ends up on the wrong row. Use **Add Level** to sort by a second column.
+
+**Filtering** hides rows but does not delete them. A normal `SUM` still adds the hidden rows, so use **SUBTOTAL(109, …)** for a total that follows the filter. A Table's **Total Row** uses it for you.
+
+## Do it
+
+| | A | B | C | D | E |
+|---|---|---|---|---|---|
+| **1** | OrderID | Region | Product | Units | UnitPrice |
+| **2** | SO1001 | North | Laptop | 12 | 54000 |
+| **3** | SO1002 | South | Monitor | 30 | 12500 |
+| **4** | SO1003 | North | Laptop | 8 | 54000 |
+| **5** | SO1004 | East | Keyboard | 45 | 1800 |
+
+1. Click any cell in the data. Press <Kbd>Ctrl</Kbd>+<Kbd>T</Kbd>. Confirm "My table has headers". OK.
+2. **Table Design → Table Name** → type `Sales`.
+3. In **F1** type `Revenue` and press Enter. The Table extends to include it.
+4. In **F2** type `=[@Units]*[@UnitPrice]` and press Enter. **The whole column fills.** You never dragged anything.
+
+5. **Table Design → Total Row.** In the Revenue total cell, choose **Sum** from the dropdown.
+6. Filter Region to `North`. The total changes to North only — because it's `SUBTOTAL`, not `SUM`.
+7. Clear the filter.
+
+### Auto-expansion
+
+8. Click the cell directly below the last row — inside the Total Row, press <Kbd>Tab</Kbd> from the last cell, or just type in the row beneath the Table.
+9. Enter a new order. **Revenue calculates itself and the total updates.** No formula copied, no range edited.
+
+<Shot id="6.1.4" />
+
+### Sort without scrambling
+
+10. Click **one cell** inside the Table. **Data → Sort**. Level 1: `Region`, A to Z. **Add Level**. Level 2: `Revenue`, Largest to Smallest. OK. Regions group together with the biggest order first in each.
+
+### See why SUBTOTAL matters
+
+11. In **H1** type `=SUM(Sales[Revenue])` and in **H2** type `=SUBTOTAL(109,Sales[Revenue])`. Both show the same total.
+12. Filter Region to `North`. **H1 does not change. H2 does.** H1 now contradicts what is on screen.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Ctrl` + `T` | Converts the range to a Table | **The first thing you do with any dataset**, before formulas, pivots or charts | Click inside the data, press Ctrl+T, Enter |
+| `Ctrl` + `Shift` + `T` | Toggles the Total Row | You need a filter-aware total without writing SUBTOTAL | Adds the row with a dropdown per column |
+| `Ctrl` + `Shift` + `L` | Toggles filter buttons on and off | Any dataset you're about to interrogate — and to clear every filter at once, toggle off then on | Adding filters to a plain range |
+| `Alt` + `↓` | Opens the filter dropdown of the active column | Filtering without reaching for the mouse — then type in the search box | Click a header cell, press Alt+↓ |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| Leaving the Table named `Table1` | Formulas nobody can read six months later | Rename it immediately in Table Design |
+| Merged cells in the range | <Kbd>Ctrl</Kbd>+<Kbd>T</Kbd> refuses or misbehaves | Unmerge first (Lesson 1.5) |
+| **Selecting one column and sorting** | Data permanently scrambled, no error | Click one cell; let Excel take the whole block |
+| Dismissing the Sort Warning with "current selection" | Same scrambling | Always choose **Expand the selection** |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="4.1.e1">
+
+<Scenario>
+Finance wants to look at the largest claims and the pending travel claims.
+</Scenario>
+
+<Dataset name="Expense_Claims">
+
+Columns: `ClaimID`, `EmpID`, `Date`, `Category`, `Amount`, `Trips`, `Status`, `ApprovedBy`. 600 claims in rows 2 to 601.
+
+</Dataset>
+
+<Task>
+
+1. Turn the data into a Table named `Claims`.
+2. Sort by `Amount`, largest first. Which claim is at the top?
+3. Filter `Category` to Travel and `Status` to Pending. Turn on the Total Row and read the count and the amount.
+
+</Task>
+
+<Expected>
+Top claim = C1088 (Training) for 25,000 · 22 Pending Travel claims · their total = 150,190
+</Expected>
+
+<Solution>
+
+```
+1: Ctrl+T → Table Design → Table Name: Claims
+2: Click a cell in Amount → Data → Sort → Amount, Largest to Smallest
+3: Filter Category = Travel, Status = Pending → Table Design → Total Row (Count of ClaimID, Sum of Amount)
+```
+
+</Solution>
+
+<Why>
+
+The Total Row uses SUBTOTAL, which is why it changes with the filter and a plain SUM would not. Whenever a sheet will be filtered, totals should follow what is visible.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "4.1.q1",
+    "type": "mcq",
+    "question": "Which shortcut turns a range of data into an Excel Table?",
+    "options": [
+      "Ctrl+Shift+T",
+      "Ctrl+T",
+      "Alt+T",
+      "Ctrl+L"
+    ],
+    "correct": 1,
+    "explanation": "A Table adds filters, banded rows and formulas that fill themselves. Make it your first step with any new data."
+  },
+  {
+    "id": "4.1.q2",
+    "type": "mcq",
+    "question": "You type new data in the row directly below a Table. What happens?",
+    "options": [
+      "The new row is ignored",
+      "The Table is deleted",
+      "The Table grows to include it, and formulas, pivots and charts follow",
+      "Nothing, you must resize it by hand"
+    ],
+    "correct": 2,
+    "explanation": "Tables expand automatically. That is why charts, pivots and lookups built on a Table keep working as data is added."
+  },
+  {
+    "id": "4.1.q3",
+    "type": "mcq",
+    "question": "Why should you never select a single column and sort it?",
+    "options": [
+      "Excel will refuse to sort",
+      "The file becomes read-only",
+      "The column loses its format",
+      "Only that column moves, so values end up next to the wrong rows"
+    ],
+    "correct": 3,
+    "explanation": "Every salary would be attached to the wrong person, with no warning. Click one cell in the list, or choose Expand the selection."
+  },
+  {
+    "id": "4.1.q4",
+    "type": "truefalse",
+    "question": "=SUM(E2:E9) still includes the rows that a filter has hidden.",
+    "correct": true,
+    "explanation": "Normal formulas do not notice filters. SUM adds hidden rows too, so a filtered list can show a total you did not expect."
+  },
+  {
+    "id": "4.1.q5",
+    "type": "mcq",
+    "question": "Which formula totals only the rows visible after filtering?",
+    "options": [
+      "=MAX(E2:E9)",
+      "=COUNT(E2:E9)",
+      "=SUBTOTAL(109,E2:E9)",
+      "=SUM(E2:E9)"
+    ],
+    "correct": 2,
+    "explanation": "SUBTOTAL with 109 adds only the visible cells. A Table's Total Row uses it for you."
+  }
+];

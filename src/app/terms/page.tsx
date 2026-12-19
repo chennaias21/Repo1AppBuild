@@ -21,7 +21,7 @@ export default function TermsPage() {
         {
           heading: "2. What you are buying",
           paragraphs: [
-            `The ${BUSINESS.name} course is a self-paced online Excel training programme delivered through this website. Purchase gives you lifetime access to all lessons, quizzes, module assessments, practice files and capstone projects, and a certificate on completing the course.`,
+            `The ${BUSINESS.name} course is a self-paced online Excel training programme delivered through this website. Purchase gives you lifetime access to all lessons, quizzes, module assessments, practice files and capstone project, and a certificate on completing the course.`,
             "Access is granted to the individual who registered and paid. It is personal and non-transferable.",
             "Lifetime access means access for as long as SkillSopan operates the course. If we ever decide to discontinue the course, we will give you at least 30 days' notice by email.",
             "The certificate is a certificate of completion issued by SkillSopan. It is not a degree, diploma or accredited qualification, and it is not issued, endorsed or recognised by Microsoft or any university or government body.",

@@ -22,7 +22,7 @@ export default function CertificateView({
       <p className="mt-3 text-4xl font-bold text-[#004080] sm:text-5xl">{name}</p>
       <div className="mx-auto mt-4 h-1 w-24 rounded bg-[#f06808]" />
       <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed">
-        has successfully completed the SkillSopan Excel course, from data entry to data analysis, including all lessons, the final assessment and the capstone projects.
+        has successfully completed the SkillSopan Excel course, from data entry to data analysis, including all lessons, the final checkpoint and the capstone project.
       </p>
 
       <div className="mx-auto mt-10 grid max-w-xl grid-cols-2 items-end gap-8 text-sm">

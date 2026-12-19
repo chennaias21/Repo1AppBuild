@@ -1,12 +1,12 @@
 {
   "id": "assessment.05",
   "module": 5,
-  "title": "Module 5 assessment",
-  "subtitle": "Lookup & Reference Functions",
-  "description": "Fifteen questions across the whole of Module 5. Every question explains its answer, right or wrong.",
-  "questionCount": 15,
+  "title": "Module 5 checkpoint",
+  "subtitle": "Charts, Dashboards & Capstone",
+  "description": "6 questions across Module 5. Every question explains its answer, right or wrong. You can retake it as often as you like and carry on whatever your score.",
+  "questionCount": 6,
   "passMark": 70,
-  "passRequires": 11,
+  "passRequires": 5,
   "retakes": "unlimited",
   "shuffleQuestions": true,
   "shuffleOptions": false,
@@ -15,202 +15,86 @@
     {
       "id": "5.a1",
       "type": "mcq",
-      "lesson": "5.1",
-      "question": "`=VLOOKUP(A2,Data!B:F,3,FALSE)` returns a value from which column?",
+      "question": "Which chart is best for showing how revenue changes month by month?",
       "options": [
-        "Column C",
-        "Column D",
-        "Column E",
-        "Column F"
+        "A bar chart sorted by size",
+        "A pie chart",
+        "A line chart",
+        "A histogram"
       ],
-      "correct": 1,
-      "explanation": "The column index counts from the first column of the lookup range, not from column A of the sheet. B is 1, C is 2, D is 3. Counting from the sheet instead of the range is the classic VLOOKUP error."
+      "correct": 2,
+      "explanation": "A line connects the months in order, so the direction of the trend is obvious.",
+      "lesson": "5.1"
     },
     {
       "id": "5.a2",
-      "type": "truefalse",
-      "lesson": "5.1",
-      "question": "Leaving VLOOKUP's fourth argument out gives an exact match.",
-      "correct": false,
-      "explanation": "Omitting it gives TRUE - approximate match - which on unsorted data returns confidently wrong answers rather than an error. Always write FALSE, or 0, unless you specifically want banding behaviour."
+      "type": "mcq",
+      "question": "What is the risk of a secondary axis?",
+      "options": [
+        "It cannot be formatted",
+        "It only works with pie charts",
+        "It can mislead if the two scales are chosen carelessly",
+        "It deletes data"
+      ],
+      "correct": 2,
+      "explanation": "Changing the scale can make two lines look related or exaggerate a change. Label both axes clearly.",
+      "lesson": "5.1"
     },
     {
       "id": "5.a3",
-      "type": "formula",
-      "lesson": "5.2",
-      "question": "EmpID is in A2. Return the name from the Emp table, with \"Not found\" when there is no match. Use XLOOKUP.",
-      "tokens": [
-        "XLOOKUP(",
-        "Emp[EmpID],",
-        "VLOOKUP(",
-        "$A$2,",
-        "A2,",
-        "Emp[Name],",
-        ")",
-        "\"Not found\""
+      "type": "mcq",
+      "question": "What should you decide before you build a dashboard?",
+      "options": [
+        "Which colours to use",
+        "Which fonts look best",
+        "How many charts fit",
+        "The decision it supports and who will read it"
       ],
-      "accept": [
-        "=XLOOKUP(A2,Emp[EmpID],Emp[Name],\"Not found\")"
-      ],
-      "explanation": "XLOOKUP takes the not-found message as its fourth argument, so no IFERROR wrapper is needed. It also defaults to exact match and can look leftward - the three things that make VLOOKUP awkward."
+      "correct": 3,
+      "explanation": "A dashboard exists to help someone decide something. Start from that decision, not from the data you have.",
+      "lesson": "5.2"
     },
     {
       "id": "5.a4",
       "type": "mcq",
-      "lesson": "5.3",
-      "question": "Why does INDEX + MATCH survive a column being inserted when VLOOKUP does not?",
+      "question": "Next month you paste new data into the source table. What do you do to update the dashboard?",
       "options": [
-        "It is newer",
-        "It is faster",
-        "MATCH finds the column by its header each time, instead of a fixed number",
-        "It does not use ranges"
+        "Rebuild each pivot",
+        "Copy the charts again",
+        "Retype the totals",
+        "Data → Refresh All"
       ],
-      "correct": 2,
-      "explanation": "VLOOKUP's column index is a hard-coded number, so inserting a column shifts the data without changing the 3. INDEX + MATCH asks where the column is, every time - the lookup repairs itself."
+      "correct": 3,
+      "explanation": "Refreshing updates every pivot, and therefore every chart and tile, in one step. A well-built dashboard needs nothing else.",
+      "lesson": "5.2"
     },
     {
       "id": "5.a5",
-      "type": "decision",
-      "lesson": "5.2",
-      "question": "Your company is on Excel 2016, which has no XLOOKUP. You need a leftward lookup. What do you use?",
+      "type": "mcq",
+      "question": "Which Paste Special option keeps the results and removes the formulas?",
       "options": [
-        "HLOOKUP",
-        "VLOOKUP with a negative column number",
-        "Rearrange the source data so the key is on the left",
-        "INDEX + MATCH"
+        "Formats",
+        "Column widths",
+        "Transpose",
+        "Values"
       ],
       "correct": 3,
-      "explanation": "INDEX + MATCH has no direction restriction and works in every version. Rearranging someone else's source data is the option that breaks whatever else depends on it - avoid it when a formula will do."
+      "explanation": "Paste Values turns formulas into fixed numbers. Use it before you send a file or when you want to freeze a result.",
+      "lesson": "5.3"
     },
     {
       "id": "5.a6",
-      "type": "truefalse",
-      "lesson": "5.5",
-      "question": "Approximate match requires the lookup column to be sorted ascending.",
-      "correct": true,
-      "explanation": "On unsorted data it returns whatever it happens to land on, with no error. That is precisely why approximate match is the right tool for banded tables - tax slabs, grades, discount tiers - where the bands are naturally in order."
-    },
-    {
-      "id": "5.a7",
       "type": "mcq",
-      "lesson": "5.5",
-      "question": "In a banded table starting 0, 7, 21, 90, an approximate-match lookup of 11.4 returns the band for which value?",
+      "question": "Which shortcut opens the Format Cells dialog?",
       "options": [
-        "7",
-        "0",
-        "21",
-        "It returns #N/A"
+        "Ctrl+1",
+        "Ctrl+Shift+F",
+        "Alt+F1",
+        "Ctrl+F"
       ],
       "correct": 0,
-      "explanation": "Approximate match finds the largest value not exceeding the lookup, so 11.4 falls in the 7 band. Each row's number is the floor of its band, which is why the first band must start at the lowest possible value."
-    },
-    {
-      "id": "5.a8",
-      "type": "scenario",
-      "lesson": "5.1",
-      "question": "A VLOOKUP works on 400 rows and returns #N/A on 30. The IDs look identical. What is the most likely cause?",
-      "options": [
-        "The table range is not locked with $",
-        "The 30 are text where the others are numbers, or carry trailing spaces",
-        "VLOOKUP has a row limit",
-        "The file needs recalculating"
-      ],
-      "correct": 1,
-      "explanation": "A lookup compares types as well as characters, so the text \"1001\" never matches the number 1001. Check with ISNUMBER on both sides, and remember TRIM for the space case."
-    },
-    {
-      "id": "5.a9",
-      "type": "mcq",
-      "lesson": "5.4",
-      "question": "Which function looks up a value when the data runs across the top row?",
-      "options": [
-        "TRIM",
-        "HLOOKUP",
-        "COUNTIF",
-        "VLOOKUP"
-      ],
-      "correct": 1,
-      "explanation": "HLOOKUP is VLOOKUP turned sideways. It searches the first row and returns a value from a row below."
-    },
-    {
-      "id": "5.a10",
-      "type": "formula",
-      "lesson": "5.3",
-      "question": "Build an INDEX + MATCH that finds the value in C2:C100 for the ID in F2, where IDs are in A2:A100.",
-      "tokens": [
-        "0",
-        ")",
-        "A2:A100,",
-        "1",
-        "C2:C100,",
-        "F2,",
-        "INDEX(",
-        "MATCH(",
-        ")",
-        "$F$2,"
-      ],
-      "accept": [
-        "=INDEX(C2:C100,MATCH(F2,A2:A100,0))"
-      ],
-      "explanation": "MATCH returns the position; INDEX returns what sits at that position. The 0 forces exact match, and it is as easy to forget here as in VLOOKUP - without it MATCH assumes sorted data."
-    },
-    {
-      "id": "5.a11",
-      "type": "mcq",
-      "lesson": "5.4",
-      "question": "What does `=CHOOSE(2,\"North\",\"South\",\"East\")` return?",
-      "options": [
-        "North",
-        "#VALUE!",
-        "East",
-        "South"
-      ],
-      "correct": 3,
-      "explanation": "CHOOSE picks the nth item from a list written into the formula. It suits a short fixed list - quarters, a status map - but a list that changes belongs in cells, not inside a formula."
-    },
-    {
-      "id": "5.a12",
-      "type": "truefalse",
-      "lesson": "5.2",
-      "question": "XLOOKUP can return several adjacent columns at once.",
-      "correct": true,
-      "explanation": "Give it a multi-column return array and it spills the whole row - name, department and location from one formula. That replaces three separate lookups and keeps them in step."
-    },
-    {
-      "id": "5.a13",
-      "type": "mcq",
-      "lesson": "5.3",
-      "question": "Which function returns the position of a value in a list?",
-      "options": [
-        "INDEX",
-        "OFFSET",
-        "CHOOSE",
-        "MATCH"
-      ],
-      "correct": 3,
-      "explanation": "MATCH gives a number such as 3, and INDEX can then use that position to return a value."
-    },
-    {
-      "id": "5.a14",
-      "type": "mcq",
-      "lesson": "5.5",
-      "question": "A two-way lookup needs a value at the intersection of a row and a column. Which combination does it?",
-      "options": [
-        "VLOOKUP inside VLOOKUP",
-        "INDEX with MATCH for the row and MATCH for the column",
-        "Two SUMIFs",
-        "CHOOSE with MATCH"
-      ],
-      "correct": 1,
-      "explanation": "INDEX takes a row number and a column number, so one MATCH supplies each. It is the cleanest two-way lookup and does not care whether either axis is sorted."
-    },
-    {
-      "id": "5.a15",
-      "type": "truefalse",
-      "lesson": "5.1",
-      "question": "When you fill a VLOOKUP down a column, Excel keeps the table range fixed for you.",
-      "correct": false,
-      "explanation": "It does not - you must lock it with $ yourself. Without locking, the range drifts down with each row and the last formulas search a range that no longer covers the data - returning #N/A at the bottom while the top looks fine. A Table reference avoids the issue entirely."
+      "explanation": "Ctrl+1 opens formatting for the selected cell or chart element, the quickest route to number formats and borders.",
+      "lesson": "5.3"
     }
   ]
 }

@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const lessonId = body?.lessonId;
   const lesson = typeof lessonId === "string" ? findLessonById(lessonId) : undefined;
-  // Capstone projects are tracked the same way, under ids like "8.P1".
+  // Capstone projects are tracked the same way, under ids like "5.P1".
   const project = typeof lessonId === "string" && !lesson ? findProjectById(lessonId) : undefined;
   if (!lesson && !project) return NextResponse.json({ error: "Unknown lesson" }, { status: 400 });
 

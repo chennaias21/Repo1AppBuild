@@ -10,7 +10,7 @@ export default function FreePage() {
     <div className="container-page max-w-4xl py-14">
       <h1 className="text-4xl font-bold text-heading">Start free, no sign-up</h1>
       <p className="mt-4 text-lg text-muted">
-        Modules 1 and 2 are open to everyone: 12 lessons that take you from your first workbook to confident, tidy spreadsheets. Sign in free only if you want your progress saved.
+        Modules 1 and 2 are open to everyone: 10 lessons that take you from your first workbook to confident, tidy spreadsheets. Sign in free only if you want your progress saved.
       </p>
       <div className="mt-10 space-y-8">
         {free.map((m) => (

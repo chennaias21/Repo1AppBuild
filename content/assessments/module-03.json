@@ -1,12 +1,12 @@
 {
   "id": "assessment.03",
   "module": 3,
-  "title": "Module 3 assessment",
-  "subtitle": "Formulas & Essential Functions",
-  "description": "Fifteen questions across the whole of Module 3. Every question explains its answer, right or wrong.",
-  "questionCount": 15,
+  "title": "Module 3 checkpoint",
+  "subtitle": "Lookups, Clean-up & Dates",
+  "description": "8 questions across Module 3. Every question explains its answer, right or wrong. You can retake it as often as you like and carry on whatever your score.",
+  "questionCount": 8,
   "passMark": 70,
-  "passRequires": 11,
+  "passRequires": 6,
   "retakes": "unlimited",
   "shuffleQuestions": true,
   "shuffleOptions": false,
@@ -14,203 +14,143 @@
   "questions": [
     {
       "id": "3.a1",
-      "type": "mcq",
-      "lesson": "3.1",
-      "question": "What does `=2+3*4` return?",
-      "options": [
-        "20",
-        "9",
-        "24",
-        "14"
+      "type": "formula",
+      "question": "IDs are in H2:H6 and names are in I2:I6. Build a formula that looks up the ID in A2 and shows \"Not found\" if there is no match.",
+      "tokens": [
+        "$H$2:$H$6,",
+        "IFNA(",
+        "XLOOKUP(",
+        "VLOOKUP(",
+        ")",
+        "$I$2:$I$6,",
+        "A2,",
+        "\"Not found\""
       ],
-      "correct": 3,
-      "explanation": "Multiplication runs before addition: 3x4 is 12, plus 2 is 14. Excel never warns you about precedence because the result is a valid number - which is exactly why brackets are worth writing even when optional."
+      "accept": [
+        "=XLOOKUP(A2,$H$2:$H$6,$I$2:$I$6,\"Not found\")"
+      ],
+      "explanation": "XLOOKUP takes what to find, where to look, what to return and, optionally, what to show if nothing matches.",
+      "lesson": "3.1"
     },
     {
       "id": "3.a2",
-      "type": "formula",
-      "lesson": "3.3",
-      "question": "Build a formula that counts the values above 50 in B2:B100.",
-      "tokens": [
-        ")",
-        "B2:B100,",
-        "COUNTIF(",
-        "\">50\"",
-        "SUMIF(",
-        "<50"
+      "type": "mcq",
+      "question": "VLOOKUP returns #N/A even though the ID looks the same in both lists. What is a common cause?",
+      "options": [
+        "The formula is in the wrong column",
+        "The table has too many rows",
+        "An extra space, or one ID is stored as text and the other as a number",
+        "The sheet is protected"
       ],
-      "accept": [
-        "=COUNTIF(B2:B100,\">50\")"
-      ],
-      "explanation": "COUNTIF takes the range and the condition. A condition with an operator goes in quotes."
+      "correct": 2,
+      "explanation": "Matching must be exact, and invisible differences count. Check with LEN, TRIM and ISNUMBER.",
+      "lesson": "3.1"
     },
     {
       "id": "3.a3",
-      "type": "truefalse",
-      "lesson": "3.2",
-      "question": "COUNT counts the cells that contain numbers, while COUNTA counts every cell that is not empty.",
-      "correct": true,
-      "explanation": "Use COUNT for numeric data and COUNTA to count names or any other entries."
+      "type": "mcq",
+      "question": "Numbers from an export are left-aligned and SUM returns 0. What is a quick way to fix them?",
+      "options": [
+        "Select the cells, use Text to Columns, and click Finish",
+        "Change the font",
+        "Sort the column",
+        "Add a filter"
+      ],
+      "correct": 0,
+      "explanation": "Running Text to Columns without changing anything converts text-numbers into real numbers in one step.",
+      "lesson": "3.2"
     },
     {
       "id": "3.a4",
-      "type": "mcq",
-      "lesson": "3.4",
-      "question": "`=ROUND(2.5,0)` and `=INT(2.5)` return what, in that order?",
-      "options": [
-        "3 and 2",
-        "2 and 2",
-        "3 and 3",
-        "2 and 3"
+      "type": "formula",
+      "question": "Cell A2 contains extra spaces. Build a formula that removes them.",
+      "tokens": [
+        "TRIM(",
+        "UPPER(",
+        "A2",
+        ")",
+        "LEN("
       ],
-      "correct": 0,
-      "explanation": "ROUND goes to the nearest, with .5 going away from zero, so 3. INT simply discards the decimal part, so 2. On negatives they diverge further: INT(-2.5) is -3, because INT rounds down, not toward zero."
+      "accept": [
+        "=TRIM(A2)"
+      ],
+      "explanation": "TRIM removes spaces at the start and end of the text, and reduces double spaces to single ones.",
+      "lesson": "3.2"
     },
     {
       "id": "3.a5",
-      "type": "mcq",
-      "lesson": "3.5",
-      "question": "Which formula totals sales for the North region only, with regions in A2:A100 and amounts in B2:B100?",
-      "options": [
-        "=SUMIF(B2:B100,\"North\",A2:A100)",
-        "=SUMIF(A2:A100,\"North\",B2:B100)",
-        "=SUMIFS(A2:A100,\"North\",B2:B100)",
-        "=COUNTIF(A2:A100,\"North\")"
+      "type": "formula",
+      "question": "Cell A2 contains MUM-E1001. Build a formula that returns the last 5 characters.",
+      "tokens": [
+        ")",
+        "MID(",
+        "5",
+        "RIGHT(",
+        "LEFT(",
+        "A2,"
       ],
-      "correct": 1,
-      "explanation": "SUMIF takes the range to test first, then the criterion, then the range to add. SUMIFS reverses it - the sum range comes first. That inconsistency between the two functions is the most common cause of a wrong total in this family."
+      "accept": [
+        "=RIGHT(A2,5)"
+      ],
+      "explanation": "RIGHT takes characters from the end of the text, which is handy for codes of a fixed length.",
+      "lesson": "3.3"
     },
     {
       "id": "3.a6",
-      "type": "mcq",
-      "lesson": "3.5",
-      "question": "Which function totals amounts that match several conditions at once?",
-      "options": [
-        "SUMIF",
-        "COUNTIF",
-        "SUM",
-        "SUMIFS"
+      "type": "formula",
+      "question": "First name is in A2 and last name in B2. Build a formula for the full name, properly capitalised.",
+      "tokens": [
+        "UPPER(",
+        "B2",
+        "&",
+        "PROPER(",
+        "LOWER(",
+        ")",
+        "&",
+        "A2",
+        ")",
+        "\" \"",
+        "PROPER("
       ],
-      "correct": 3,
-      "explanation": "SUMIFS takes pairs of range and condition, one pair for each condition. SUMIF handles only one."
+      "accept": [
+        "=PROPER(A2)&\" \"&PROPER(B2)"
+      ],
+      "explanation": "The & joins text, and the quoted space goes between the two names. PROPER fixes the capital letters.",
+      "lesson": "3.3"
     },
     {
       "id": "3.a7",
-      "type": "mcq",
-      "lesson": "3.6",
-      "question": "A commission rate is typed into forty formulas, and the rate changes. What is the better way to build them?",
-      "options": [
-        "Copy the formula to a new sheet",
-        "Format the rate as a percentage",
-        "Put the rate in one cell and refer to that cell",
-        "Type the rate again each time"
+      "type": "formula",
+      "question": "The date of joining is in B2. Build a formula for the complete years of service up to today.",
+      "tokens": [
+        "),",
+        ")",
+        "B2,",
+        "\"y\"",
+        "DATEDIF(",
+        "YEARFRAC(",
+        "TODAY(",
+        "\"m\""
       ],
-      "correct": 2,
-      "explanation": "With one rate cell, you edit one number and every formula updates. Typing a value into a formula is called hard-coding."
+      "accept": [
+        "=DATEDIF(B2,TODAY(),\"y\")"
+      ],
+      "explanation": "DATEDIF counts complete years, months or days between two dates. Dividing by 365 gives slightly wrong results.",
+      "lesson": "3.4"
     },
     {
       "id": "3.a8",
-      "type": "truefalse",
-      "lesson": "3.6",
-      "question": "A defined name is absolute by default, so it does not shift when you copy the formula.",
-      "correct": true,
-      "explanation": "Names behave like absolute references, which is most of their value - `=Price*TaxRate` reads like the business rule it encodes and survives copying. It also means a name is the wrong tool when you need the reference to move."
-    },
-    {
-      "id": "3.a9",
       "type": "mcq",
-      "lesson": "3.7",
-      "question": "Formula auditing - what does Trace Precedents show?",
+      "question": "Which function returns the last day of a month?",
       "options": [
-        "Which cells this one depends on",
-        "Which cells depend on this one",
-        "The formula's history",
-        "Cells with errors"
+        "EDATE",
+        "DAY",
+        "WORKDAY",
+        "EOMONTH"
       ],
-      "correct": 0,
-      "explanation": "Precedents feed in, dependents flow out. Trace Dependents is the one to run before deleting anything - it shows what will break, and it is how you avoid the #REF! that appears three sheets away."
-    },
-    {
-      "id": "3.a10",
-      "type": "mcq",
-      "lesson": "3.7",
-      "question": "You select part of a formula in the Formula Bar and press F9. What happens?",
-      "options": [
-        "The formula recalculates",
-        "The selected piece is replaced by its result, so you can see it",
-        "Excel shows an error",
-        "The formula is deleted"
-      ],
-      "correct": 1,
-      "explanation": "F9 evaluates just the highlighted fragment, which is how you find which part of a long formula is misbehaving. Press Esc, not Enter, afterwards - Enter commits the substitution and destroys the formula."
-    },
-    {
-      "id": "3.a11",
-      "type": "formula",
-      "lesson": "3.2",
-      "question": "Build a formula that returns the largest value in B2:B50.",
-      "tokens": [
-        "AVERAGE(",
-        "MIN(",
-        ")",
-        "COUNT(",
-        "B2:B50",
-        "MAX("
-      ],
-      "accept": [
-        "=MAX(B2:B50)"
-      ],
-      "explanation": "MAX ignores text and blanks, so it is safe on a messy column. Pair it with MIN and AVERAGE for a three-formula sanity check on any new dataset - an impossible maximum usually means a stray entry or a units mistake."
-    },
-    {
-      "id": "3.a12",
-      "type": "truefalse",
-      "lesson": "3.3",
-      "question": "Pressing F4 while editing a cell reference adds or removes its $ signs.",
-      "correct": true,
-      "explanation": "Each press cycles through $A$1, A$1, $A1 and A1, so you can lock rows, columns or both."
-    },
-    {
-      "id": "3.a13",
-      "type": "mcq",
-      "lesson": "3.5",
-      "question": "`=COUNTIF(A2:A100,\"*ltd*\")` counts what?",
-      "options": [
-        "Cells exactly equal to 'ltd'",
-        "Cells starting with 'ltd'",
-        "Cells containing 'ltd' anywhere in the text",
-        "Nothing - COUNTIF does not take wildcards"
-      ],
-      "correct": 2,
-      "explanation": "An asterisk stands for any run of characters, so this matches 'Acme Ltd' and 'Ltd Partners' alike. A question mark stands for exactly one character. Both work in COUNTIF, SUMIF and their IFS variants."
-    },
-    {
-      "id": "3.a14",
-      "type": "mcq",
-      "lesson": "3.1",
-      "question": "Which shortcut shows every formula on the sheet instead of the results?",
-      "options": [
-        "Ctrl+Shift+F",
-        "Ctrl+F",
-        "Ctrl+` (the key above Tab)",
-        "F9"
-      ],
-      "correct": 2,
-      "explanation": "It makes numbers that were typed over a formula easy to spot. Press it again to switch back."
-    },
-    {
-      "id": "3.a15",
-      "type": "mcq",
-      "lesson": "3.4",
-      "question": "Why use ROUND on money when the format already shows two decimals?",
-      "options": [
-        "ROUND makes the file smaller",
-        "Formatting rounds the stored value",
-        "Formatting only changes the display, so totals can differ slightly from the figures shown",
-        "ROUND is required for currency"
-      ],
-      "correct": 2,
-      "explanation": "A cell can show 5.13 while holding 5.134. ROUND changes the stored value, so what you see is what is added."
+      "correct": 3,
+      "explanation": "EOMONTH(date,0) returns the last day of the same month as the date. A second argument of 1 moves to the end of next month.",
+      "lesson": "3.4"
     }
   ]
 }

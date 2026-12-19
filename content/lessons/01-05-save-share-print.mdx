@@ -1,0 +1,201 @@
+---
+id: "1.5"
+module: 1
+lesson: 5
+slug: "save-share-print"
+title: "Save, Share and Print"
+shortTitle: "Save, Share, Print"
+stage: "Beginner"
+durationMin: 9
+access: "free"
+objectives:
+  - "Choose the right file format and avoid the CSV trap"
+  - "Print a long list on neat pages with headings on every page"
+  - "Send a clean one-page-wide PDF"
+keys: ["Ctrl+S", "F12", "Ctrl+P"]
+datasets: ["Expense_Claims"]
+functions: []
+excelVersion: "all"
+shotCount: 2
+prev: "1.4"
+next: "2.1"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** save your work in the right format, and send a tidy PDF whose headings repeat on every page.
+
+## How it works
+
+Save as **.xlsx** to keep formulas, formatting, charts and several sheets. A **.csv** file is plain text: it keeps one sheet of values and nothing else, so formulas and extra sheets are lost the moment you save. Use CSV only to move data between systems, and re-save as .xlsx before you build anything.
+
+Printing has four settings that matter: **Orientation** (landscape for wide data), **Scaling** (fit all columns on one page wide), **Print Area** (print only a chosen block) and **Print Titles** (repeat the heading row on every page).
+
+## Do it
+
+1. Press <Kbd>Ctrl</Kbd>+<Kbd>N</Kbd> for a new workbook. Type a few numbers.
+2. Press <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd>. Name it properly — `HR_Headcount_Sep2026`, not `Book1`. Check the type reads **Excel Workbook (\*.xlsx)**. Save.
+3. From now on <Kbd>Ctrl</Kbd>+<Kbd>S</Kbd> saves silently. Press it constantly.
+
+### Watch a CSV destroy your work
+
+4. Add a second sheet (<Kbd>Shift</Kbd>+<Kbd>F11</Kbd>) named `Summary`. On it, put `=SUM(Sheet1!A1:A5)`.
+5. Press <Kbd>F12</Kbd>. Change the type to **CSV (Comma delimited)**. Save. Read the warning, then accept it.
+6. Close the file and reopen it. **The Summary sheet is gone. The formula is gone.** Only one sheet of values remains.
+
+<Shot id="1.4.2" />
+
+7. That's what happens on every save inside a CSV. Undo isn't available — the sheet was discarded at save time.
+
+### Print it properly
+
+8. Open the Expense_Claims practice file. Press <Kbd>Ctrl</Kbd>+<Kbd>P</Kbd> and note the page count and what is wrong, such as split columns or no headings after page 1.
+9. **Page Layout → Orientation → Landscape.**
+10. **Page Layout → Scale to Fit** → Width: **1 page**, Height: **Automatic**.
+11. **Page Layout → Print Titles** → *Rows to repeat at top*: click row 1, so the box reads `$1:$1`.
+
+<Shot id="2.6.2" alt="Page Setup with print titles and fit to one page wide" />
+
+12. Press <Kbd>Ctrl</Kbd>+<Kbd>P</Kbd> again and check that the headings now appear at the top of page 2.
+13. **File → Export → Create PDF/XPS** → Publish. Open the PDF and check it before you send it.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `F12` | Save As | **Converting a CSV to .xlsx** — the most valuable two seconds in this lesson | Also for saving a copy before risky changes |
+| `Ctrl` + `S` | Save | Every couple of minutes, reflexively | Especially on a local file with no AutoSave |
+| `Ctrl` + `P` | Print preview and settings | **Before every print or PDF, without exception** | Check the page count and that headers repeat |
+| `Alt` + `P` + `I` | Print Titles dialog | Setting repeating headers — the setting that matters most | Rows to repeat: `$1:$1` |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Building formulas inside a .csv** | Every formula becomes a fixed value, on every save | <Kbd>F12</Kbd> → .xlsx *before* starting work |
+| Saving a macro file as .xlsx | Macros silently removed | .xlsm for anything with macros |
+| **No repeating headers** | Pages 2 onward are unlabelled columns of numbers | Print Titles → `$1:$1` |
+| Using "Fit Sheet on One Page" | 2pt text nobody can read | Width: 1 page, Height: Automatic |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="1.5.e1">
+
+<Scenario>
+Your manager wants this month's claims as a PDF she can read on her phone.
+</Scenario>
+
+<Dataset name="Expense_Claims">
+
+Columns: `ClaimID`, `EmpID`, `Date`, `Category`, `Amount`, `Trips`, `Status`, `ApprovedBy`. 600 claims in rows 2 to 601.
+
+</Dataset>
+
+<Task>
+
+1. Save a copy as an **.xlsx** workbook called `Expense_Claims_Sep`. Check the file type in the Save dialog.
+2. Set the sheet to **landscape**, **1 page wide**, with **row 1 repeating** at the top of every page.
+3. Export it to PDF and open it. Do the headings appear on page 2?
+
+</Task>
+
+<Expected>
+The saved file ends in .xlsx · no column is split across pages · page 2 of the PDF starts with the heading row (ClaimID, EmpID, Date, Category…)
+</Expected>
+
+<Solution>
+
+```
+1: F12 → Save as type: Excel Workbook (*.xlsx)
+2: Page Layout → Orientation: Landscape; Scale to Fit → Width: 1 page; Print Titles → Rows to repeat at top: $1:$1
+3: File → Export → Create PDF/XPS
+```
+
+</Solution>
+
+<Why>
+
+Landscape and one-page-wide keep every column together. Print Titles is the single setting that makes a printed list readable from page 2 onwards.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "1.5.q1",
+    "type": "mcq",
+    "question": "Which file format keeps your formulas, formatting and charts?",
+    "options": [
+      ".txt",
+      ".csv",
+      ".xlsx",
+      ".pdf"
+    ],
+    "correct": 2,
+    "explanation": "A .xlsx file is a normal Excel workbook. Formats such as .csv and .txt store only plain values."
+  },
+  {
+    "id": "1.5.q2",
+    "type": "mcq",
+    "question": "What is a .csv file?",
+    "options": [
+      "A PDF copy of a sheet",
+      "A password-protected workbook",
+      "A workbook that can contain macros",
+      "A plain text file with values separated by commas"
+    ],
+    "correct": 3,
+    "explanation": "CSV files hold only the data. They keep no formulas, formatting or charts, which makes them easy to share between systems."
+  },
+  {
+    "id": "1.5.q3",
+    "type": "scenario",
+    "question": "A colleague sends data as a .csv file. You want to add formulas and charts to it. What do you do first?",
+    "options": [
+      "Keep working in the .csv and save often",
+      "Save it as an .xlsx workbook",
+      "Add the formulas first and convert it later",
+      "Copy the data into a Word document"
+    ],
+    "correct": 1,
+    "explanation": "A .csv file cannot keep formulas or charts, so they would be lost when you save. Save as .xlsx before you start building."
+  },
+  {
+    "id": "1.5.q4",
+    "type": "mcq",
+    "question": "Your report prints on 6 pages but only page 1 shows the column headings. Which setting fixes this?",
+    "options": [
+      "Print Area",
+      "Margins",
+      "Print Titles (Rows to repeat at top)",
+      "Gridlines"
+    ],
+    "correct": 2,
+    "explanation": "Print Titles repeats the heading row at the top of every printed page."
+  },
+  {
+    "id": "1.5.q5",
+    "type": "mcq",
+    "question": "Your sheet is too wide for one page. Which setting shrinks it to one page wide?",
+    "options": [
+      "Fit All Columns on One Page",
+      "Show Gridlines",
+      "Print Area",
+      "Page Break Preview"
+    ],
+    "correct": 0,
+    "explanation": "Scaling to one page wide keeps all columns together, while the number of pages tall can still grow."
+  }
+];

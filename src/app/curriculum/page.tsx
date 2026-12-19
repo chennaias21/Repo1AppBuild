@@ -26,7 +26,7 @@ export default function CurriculumPage() {
     <div className="container-page max-w-4xl py-14">
       <h1 className="text-4xl font-bold text-heading">The full curriculum</h1>
       <p className="mt-4 text-lg text-muted">
-        {COURSE.totalModules} modules, {COURSE.totalLessons} lessons and {COURSE.totalProjects} capstone projects, about {COURSE.estimatedHours} hours in all.
+        {COURSE.totalModules} modules, {COURSE.totalLessons} lessons and {COURSE.totalProjects} capstone project, about {COURSE.estimatedHours} hours in all.
         Modules 1 and 2 are <Link href="/free" className="font-semibold text-link underline">free</Link>.
       </p>
       <div className="mt-8">

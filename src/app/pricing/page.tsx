@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Pricing" };
 const INCLUDED = [
   `All ${COURSE.totalLessons} lessons with practice files`,
   "Quizzes in every lesson and a 15-question assessment for each module",
-  `${COURSE.totalProjects} capstone projects with step-by-step solutions`,
+  "A capstone project with a step-by-step solution",
   "A certificate when you complete the course",
   "Email support",
   "Lifetime access, including updates",
@@ -25,7 +25,7 @@ export default async function PricingPage() {
       <header className="mx-auto max-w-2xl text-center">
         <h1 className="text-4xl font-bold text-heading">One course. One price.</h1>
         <p className="mt-4 text-lg text-muted">
-          Pay once, learn for life. Not sure yet? <Link href="/free" className="font-semibold text-link underline">Start with the 12 free lessons</Link>.
+          Pay once, learn for life. Not sure yet? <Link href="/free" className="font-semibold text-link underline">Start with the 10 free lessons</Link>.
         </p>
       </header>
 

@@ -1,12 +1,12 @@
 {
   "id": "assessment.01",
   "module": 1,
-  "title": "Module 1 assessment",
+  "title": "Module 1 checkpoint",
   "subtitle": "Excel Foundations",
-  "description": "Fifteen questions across the whole of Module 1. Every question explains its answer, right or wrong.",
-  "questionCount": 15,
+  "description": "10 questions across Module 1. Every question explains its answer, right or wrong. You can retake it as often as you like and carry on whatever your score.",
+  "questionCount": 10,
   "passMark": 70,
-  "passRequires": 11,
+  "passRequires": 7,
   "retakes": "unlimited",
   "shuffleQuestions": true,
   "shuffleOptions": false,
@@ -15,188 +15,139 @@
     {
       "id": "1.a1",
       "type": "mcq",
-      "lesson": "1.2",
-      "question": "You click a cell and the Name Box shows `D12`, while the Formula Bar shows `=B12*C12`. What is actually stored in D12?",
+      "question": "Which part of the Excel window shows what a cell really contains, such as a formula?",
       "options": [
-        "The number you can see in the cell",
-        "The formula `=B12*C12`",
-        "A link to B12 and C12",
-        "The cell's address"
+        "The Ribbon",
+        "The Formula Bar",
+        "The Status Bar",
+        "The Name Box"
       ],
       "correct": 1,
-      "explanation": "The cell stores the formula; the grid shows its result. This is the single most useful habit in Excel - when a number looks wrong, click it and read the Formula Bar, because the grid never tells you where a number came from."
+      "explanation": "A cell shows its result, but the Formula Bar shows what is actually stored in it. Check it whenever a number looks wrong.",
+      "lesson": "1.1"
     },
     {
       "id": "1.a2",
-      "type": "truefalse",
-      "lesson": "1.3",
-      "question": "In the address `B3`, the letter is the column and the number is the row.",
-      "correct": true,
-      "explanation": "Column first, then row - always. B3 is column B, row 3. Getting this backwards is why people write =A1 when they meant =1A, and it matters more later when you read a range like B3:F20 at a glance."
+      "type": "formula",
+      "question": "Build a formula that adds the numbers in B2 to B5.",
+      "tokens": [
+        "B2:B5",
+        "COUNT(",
+        ")",
+        "AVERAGE(",
+        "SUM("
+      ],
+      "accept": [
+        "=SUM(B2:B5)"
+      ],
+      "explanation": "SUM adds a range of cells. The colon means 'from B2 to B5'.",
+      "lesson": "1.1"
     },
     {
       "id": "1.a3",
       "type": "mcq",
-      "lesson": "1.4",
-      "question": "You have built a file containing a recorded macro. Which format must you save it as for the macro to survive?",
+      "question": "Which shortcut selects from the active cell down to the last filled cell in the column?",
       "options": [
-        ".xlsx",
-        ".csv",
-        ".xlsm",
-        ".xls"
+        "Ctrl+A",
+        "Shift+End",
+        "Ctrl+↓",
+        "Ctrl+Shift+↓"
       ],
-      "correct": 2,
-      "explanation": ".xlsm is the macro-enabled workbook. Saving a macro file as .xlsx silently strips the code - Excel warns you, but the warning is easy to click past, and the macro is simply gone next time you open it."
+      "correct": 3,
+      "explanation": "Adding Shift to Ctrl+↓ selects everything you pass over, so you can select thousands of rows in one step.",
+      "lesson": "1.2"
     },
     {
       "id": "1.a4",
-      "type": "truefalse",
-      "lesson": "1.4",
-      "question": "Saving a three-sheet workbook as .csv keeps all three sheets.",
-      "correct": false,
-      "explanation": "A .csv file holds one sheet of plain text - no formulas, no formatting, no second sheet. Excel saves only the active sheet and discards the rest. For sharing data with another system .csv is right; for keeping your work it is a trap."
+      "type": "mcq",
+      "question": "You are at cell A1 of a long sheet. Which shortcut jumps to the last cell that contains data?",
+      "options": [
+        "Ctrl+Shift+Home",
+        "Page Down",
+        "Ctrl+Home",
+        "Ctrl+End"
+      ],
+      "correct": 3,
+      "explanation": "Ctrl+End goes to the bottom-right cell of the used area. Ctrl+Home brings you back to A1.",
+      "lesson": "1.2"
     },
     {
       "id": "1.a5",
       "type": "mcq",
-      "lesson": "1.3",
-      "question": "Someone asks you to check the cell at column D, row 12. How does Excel show that cell address in the Name Box?",
+      "question": "Which is a good rule for laying out a data table?",
       "options": [
-        "12D",
-        "D-12",
-        "D12",
-        "R12C4"
+        "Use two header rows to add more detail",
+        "One header row, one record per row, and no blank rows",
+        "Put the totals inside the data block",
+        "Leave a blank row between records"
       ],
-      "correct": 2,
-      "explanation": "Column letter then row number, no space. The Name Box also works in reverse: type D12 into it and press Enter to jump straight there, which is faster than scrolling on a large sheet."
+      "correct": 1,
+      "explanation": "Filters, pivot tables and lookups all expect a clean, unbroken block of data. Keep totals outside it.",
+      "lesson": "1.3"
     },
     {
       "id": "1.a6",
-      "type": "mcq",
-      "lesson": "1.5",
-      "question": "What does pressing Ctrl+End do?",
-      "options": [
-        "Takes you to the last row of the sheet",
-        "Takes you to the end of the current row",
-        "Closes the workbook",
-        "Takes you to the last cell that Excel considers used"
-      ],
-      "correct": 3,
-      "explanation": "Ctrl+End goes to the bottom-right corner of the used area. If it lands far below your data, stray formatting or old entries are making the file larger."
+      "type": "truefalse",
+      "question": "Flash Fill updates automatically when the source data changes.",
+      "correct": false,
+      "explanation": "Flash Fill is a one-time operation, not a formula. If the data changes, run it again.",
+      "lesson": "1.3"
     },
     {
       "id": "1.a7",
       "type": "mcq",
-      "lesson": "1.5",
-      "question": "What is the difference between Ctrl+Down Arrow and Ctrl+Shift+Down Arrow?",
+      "question": "What is the difference between formatting a cell to 2 decimals and using ROUND(C2,2)?",
       "options": [
-        "Ctrl+Shift also selects everything it travels over",
-        "No difference",
-        "Ctrl+Shift moves twice as far",
-        "Ctrl+Shift moves to the very last row"
+        "Formatting changes the stored value; ROUND only changes how it looks",
+        "ROUND only works on whole numbers",
+        "Formatting changes only how it looks; ROUND changes the stored value",
+        "They are exactly the same"
       ],
-      "correct": 0,
-      "explanation": "Adding Shift to any navigation shortcut turns the move into a selection. That one rule gives you a dozen shortcuts for free, and it is how you select a 4,000-row column without touching the mouse."
+      "correct": 2,
+      "explanation": "A formatted cell can show 5.13 while still holding 5.134. Totals use the stored value, so a column can look as if it does not add up.",
+      "lesson": "1.4"
     },
     {
       "id": "1.a8",
-      "type": "scenario",
-      "lesson": "1.2",
-      "question": "You select a column of 300 numbers to sanity-check them. Without typing a formula, where can you read their sum and average immediately?",
+      "type": "mcq",
+      "question": "Why is Merge & Center a poor choice inside a data table?",
       "options": [
-        "The Name Box",
-        "The Status Bar at the bottom of the window",
-        "The Formula Bar",
-        "The Ribbon's Home tab"
+        "It deletes the formulas",
+        "It makes the font smaller",
+        "Merged cells break sorting and filtering",
+        "It changes the file format"
       ],
-      "correct": 1,
-      "explanation": "The Status Bar shows Count, Sum and Average of whatever is selected, and you can right-click it to add Minimum and Maximum. It is the fastest check in Excel and most people never notice it."
+      "correct": 2,
+      "explanation": "Merged cells confuse sorting, filtering and pivot tables. Use Center Across Selection for titles instead.",
+      "lesson": "1.4"
     },
     {
       "id": "1.a9",
-      "type": "truefalse",
-      "lesson": "1.1",
-      "question": "A modern Excel worksheet has just over a million rows.",
-      "correct": true,
-      "explanation": "A worksheet has 1,048,576 rows. Older versions stopped at about 65,000."
+      "type": "mcq",
+      "question": "What is a .csv file?",
+      "options": [
+        "A PDF copy of a sheet",
+        "A password-protected workbook",
+        "A workbook that can contain macros",
+        "A plain text file with values separated by commas"
+      ],
+      "correct": 3,
+      "explanation": "CSV files hold only the data. They keep no formulas, formatting or charts, which makes them easy to share between systems.",
+      "lesson": "1.5"
     },
     {
       "id": "1.a10",
-      "type": "decision",
-      "lesson": "1.1",
-      "question": "Your team tracks 400,000 transaction records that six people need to update at the same time. Excel or a database?",
-      "options": [
-        "Excel, split across several workbooks",
-        "Excel - 400,000 rows fits inside the row limit",
-        "A database - Excel cannot handle concurrent editing or that volume well",
-        "Excel with the file on a shared drive"
-      ],
-      "correct": 2,
-      "explanation": "Fitting is not the same as working. The volume alone would make Excel slow, but concurrent editing is the real blocker - Excel locks the file for one editor at a time. Knowing where Excel stops is part of using it well."
-    },
-    {
-      "id": "1.a11",
       "type": "mcq",
-      "lesson": "1.4",
-      "question": "What does Protected View mean when a downloaded workbook opens in it?",
+      "question": "Your sheet is too wide for one page. Which setting shrinks it to one page wide?",
       "options": [
-        "The file is read-only forever",
-        "The file is password protected",
-        "The file is corrupted",
-        "Excel has opened it in a sandbox because it came from outside your machine"
-      ],
-      "correct": 3,
-      "explanation": "Protected View is a safety sandbox for files from email, the internet or another machine - formulas do not calculate and macros do not run until you choose Enable Editing. It is also why automation scripts fail on freshly downloaded files."
-    },
-    {
-      "id": "1.a12",
-      "type": "scenario",
-      "lesson": "1.6",
-      "question": "You use Paste Values twenty times a day and it takes four clicks each time. What is the right fix?",
-      "options": [
-        "Add Paste Values to the Quick Access Toolbar",
-        "Learn to live with it",
-        "Record a macro",
-        "Use a different program"
+        "Fit All Columns on One Page",
+        "Show Gridlines",
+        "Print Area",
+        "Page Break Preview"
       ],
       "correct": 0,
-      "explanation": "The Quick Access Toolbar gives any command a permanent one-click home, and its first ten items get Alt+1 to Alt+0 as shortcuts automatically. Twenty times a day times three saved clicks is real time."
-    },
-    {
-      "id": "1.a13",
-      "type": "mcq",
-      "lesson": "1.3",
-      "question": "What does the range reference `B3:F20` describe?",
-      "options": [
-        "Cells B3 and F20 only",
-        "Every cell in the rectangle from B3 to F20",
-        "Column B rows 3 to 20",
-        "Twenty cells starting at B3"
-      ],
-      "correct": 1,
-      "explanation": "A colon means 'through', and the result is the whole rectangular block - here 5 columns by 18 rows, 90 cells. Reading ranges fluently is what lets you check a SUM's range at a glance instead of trusting it."
-    },
-    {
-      "id": "1.a14",
-      "type": "truefalse",
-      "lesson": "1.2",
-      "question": "The Formula Bar can be expanded to show a long formula over several lines.",
-      "correct": true,
-      "explanation": "Click the small chevron at its right edge, or press Ctrl+Shift+U. Long nested formulas become readable instead of scrolling sideways, and you can press Alt+Enter inside a formula to break it onto lines deliberately."
-    },
-    {
-      "id": "1.a15",
-      "type": "mcq",
-      "lesson": "1.5",
-      "question": "What does pressing Ctrl+Home do?",
-      "options": [
-        "Opens the Home tab",
-        "Goes to the start of the current row",
-        "Goes to cell A1",
-        "Opens the start screen"
-      ],
-      "correct": 2,
-      "explanation": "Ctrl+Home returns to A1 from anywhere, which is the companion to Ctrl+End. Leaving a file saved at A1 on every sheet is a small courtesy to whoever opens it next."
+      "explanation": "Scaling to one page wide keeps all columns together, while the number of pages tall can still grow.",
+      "lesson": "1.5"
     }
   ]
 }

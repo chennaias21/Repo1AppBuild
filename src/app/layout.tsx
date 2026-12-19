@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: `${SITE.name}: Master Excel, one step at a time`,
     description:
-      "A hands-on Excel course with 56 lessons, 3 real projects and a certificate. Start with 12 free lessons.",
+      "A hands-on Excel course with 22 lessons, a capstone project and a certificate. Start with 10 free lessons.",
     url: "/",
   },
   twitter: { card: "summary_large_image" },

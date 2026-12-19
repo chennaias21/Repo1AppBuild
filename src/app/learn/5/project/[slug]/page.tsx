@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <nav aria-label="Breadcrumb" className="text-sm text-muted">
           <Link href="/curriculum" className="hover:underline">Curriculum</Link>
           <span aria-hidden="true"> / </span>
-          <span>Module 8 projects</span>
+          <span>Module 5 capstone</span>
         </nav>
         <header className="mt-4">
           <div className="flex flex-wrap items-center gap-3 text-sm">

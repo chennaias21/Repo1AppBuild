@@ -1,0 +1,219 @@
+---
+id: "5.1"
+module: 5
+lesson: 1
+slug: "pick-the-right-chart"
+title: "Pick and Build the Right Chart"
+shortTitle: "Pick the Right Chart"
+stage: "Business-Ready"
+durationMin: 11
+access: "paid"
+objectives:
+  - "Choose the chart that matches the question"
+  - "Build a clean, readable chart in a few clicks"
+  - "Know when a second axis helps and when it misleads"
+keys: ["Alt+F1"]
+datasets: ["Chart_Data"]
+functions: []
+excelVersion: "all"
+shotCount: 1
+prev: "4.5"
+next: "5.2"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** turn a table into a chart that a manager understands in two seconds, and avoid the defaults that make charts look amateur.
+
+## How it works
+
+Pick the chart from the **question**, not from what looks nice:
+
+| You want to… | Use |
+|---|---|
+| Compare categories (regions, products) | **Bar or column**, sorted largest first |
+| Show change over time | **Line** |
+| Show shares of a whole, with only a few parts | **Pie** (five slices at most) |
+| Show two measures on very different scales | **Combo** chart with a **secondary axis** |
+
+Four defaults to change every time: **delete the legend** if there is one series, **delete the gridlines**, use **data labels** instead of the axis, and write a **title that says the finding**, such as "North and West lead".
+
+A **secondary axis** lets revenue (millions) and margin (a small percentage) share a chart, but it can mislead. Label both axes clearly. A **sparkline** is a tiny chart inside one cell that shows a trend beside the numbers.
+
+## Do it
+
+| | A | B |
+|---|---|---|
+| **1** | Region | Revenue |
+| **2** | North | 1188000 |
+| **3** | South | 1185000 |
+| **4** | East | 81000 |
+| **5** | West | 599000 |
+
+1. Sort by Revenue descending first — one cell selected, **Data → Sort**.
+2. Select **A1:B5**. Press <Kbd>Alt</Kbd>+<Kbd>F1</Kbd>. A clustered column chart appears.
+3. Click the title. Type `North and South lead; East is under 3% of total`.
+4. Click the legend. Press <Kbd>Delete</Kbd> — there's only one series.
+5. Click a gridline. Press <Kbd>Delete</Kbd>.
+
+<Shot id="8.1.3" />
+
+6. Click the **+** button → tick **Data Labels**. Now the figures sit on the bars.
+7. Click the vertical axis. Press <Kbd>Delete</Kbd> — the labels replace it.
+8. Click a bar → <Kbd>Ctrl</Kbd>+<Kbd>1</Kbd> → Fill → pick one colour for all bars. Multiple colours on a single series is noise.
+9. Click the highest bar **twice** (once selects the series, twice selects that point) → give it your accent colour. Now the chart has a focal point.
+
+### Compare with a line chart
+
+10. Select the same data → **Insert → Line**. The regions are now joined by a line implying a trend from North to West.
+11. That trend is meaningless — regions have no order. Delete it.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Alt` + `F1` | Inserts a chart from the selected data | Building a quick chart in one keystroke | Select A1:B5, press Alt+F1 |
+| `Ctrl` + `1` | Opens formatting for the selected chart element | Changing colours, number formats and labels | Click a bar, press Ctrl+1 |
+| `Delete` | Removes the selected chart element | Deleting the legend and gridlines | Click a gridline, press Delete |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Line chart for categories** | A trend that doesn't exist | Line only for time or an ordered scale |
+| **Pie with more than four slices** | An unreadable legend puzzle | Sorted bar chart |
+| 3-D charts or rotated pies | Front values look bigger than equal ones behind | Never use them |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="5.1.e1">
+
+<Scenario>
+The sales manager wants one chart by region and one chart by month, each with a clear message.
+</Scenario>
+
+<Dataset name="Chart_Data">
+
+| | A | B | C | D | E |
+|---|---|---|---|---|---|
+| **1** | Region | Revenue | | Month | Revenue |
+| **2** | North | 204675200 | | Jan | 66185850 |
+| **3** | South | 168482650 | | Feb | 80031850 |
+| **4** | East | 192773850 | | Mar | 103753400 |
+| **5** | West | 195959650 | | Apr | 76024300 |
+| **6** | | | | May | 70895250 |
+| **7** | | | | Jun | 89812450 |
+| **8** | | | | Jul | 109591500 |
+| **9** | | | | Aug | 89512750 |
+| **10** | | | | Sep | 76084000 |
+
+</Dataset>
+
+<Task>
+
+1. Sort the region table by Revenue, largest first, then build a **column chart** from it. Remove the legend and gridlines and add data labels.
+2. Build a **line chart** from the month table. Which month is the peak?
+3. Give each chart a title that states the finding.
+
+</Task>
+
+<Expected>
+The region chart has North first and South last · the line chart peaks in Jul (109,591,500) · titles such as 'North leads, South trails' and 'Sales peaked in Jul'
+</Expected>
+
+<Solution>
+
+```
+1: Select A1:B5 → Data → Sort (Revenue, Largest to Smallest) → Alt+F1; delete legend and gridlines; Chart Elements (+) → Data Labels
+2: Select D1:E10 → Insert → Line
+3: Click each title and type the finding
+```
+
+</Solution>
+
+<Why>
+
+A column chart compares regions, and a line chart shows the movement over months. Using a line to join regions would suggest a trend that does not exist.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "5.1.q1",
+    "type": "mcq",
+    "question": "You want to compare revenue across 11 sales territories. Which chart is best?",
+    "options": [
+      "A pie chart",
+      "A bar chart, sorted from largest to smallest",
+      "A 3-D column chart",
+      "A line chart"
+    ],
+    "correct": 1,
+    "explanation": "Bars are easy to compare, and sorting them tells the reader the ranking at a glance. Eleven pie slices would be unreadable."
+  },
+  {
+    "id": "5.1.q2",
+    "type": "mcq",
+    "question": "Which chart is best for showing how revenue changes month by month?",
+    "options": [
+      "A bar chart sorted by size",
+      "A pie chart",
+      "A line chart",
+      "A histogram"
+    ],
+    "correct": 2,
+    "explanation": "A line connects the months in order, so the direction of the trend is obvious."
+  },
+  {
+    "id": "5.1.q3",
+    "type": "mcq",
+    "question": "A pie chart works best when you have:",
+    "options": [
+      "A few slices, about five or fewer",
+      "Values that change over time",
+      "Many categories",
+      "Negative numbers"
+    ],
+    "correct": 0,
+    "explanation": "The eye cannot compare many slices. If there are many categories, use a sorted bar chart."
+  },
+  {
+    "id": "5.1.q4",
+    "type": "mcq",
+    "question": "What is a sparkline?",
+    "options": [
+      "A type of pivot table",
+      "A chart on its own sheet",
+      "A tiny chart that sits inside a single cell",
+      "A conditional format"
+    ],
+    "correct": 2,
+    "explanation": "Sparklines show a trend beside the numbers in a table row, so you can see the direction at a glance."
+  },
+  {
+    "id": "5.1.q5",
+    "type": "mcq",
+    "question": "What is the risk of a secondary axis?",
+    "options": [
+      "It cannot be formatted",
+      "It only works with pie charts",
+      "It can mislead if the two scales are chosen carelessly",
+      "It deletes data"
+    ],
+    "correct": 2,
+    "explanation": "Changing the scale can make two lines look related or exaggerate a change. Label both axes clearly."
+  }
+];

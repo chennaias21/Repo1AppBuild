@@ -1,0 +1,215 @@
+---
+id: "1.3"
+module: 1
+lesson: 3
+slug: "enter-data-fast"
+title: "Enter Data Fast: AutoFill and Flash Fill"
+shortTitle: "Enter Data Fast"
+stage: "Beginner"
+durationMin: 10
+access: "free"
+objectives:
+  - "Fill series, formulas and repeated values in seconds"
+  - "Enter the same value in many cells at once"
+  - "Split text into columns with Flash Fill"
+keys: ["Ctrl+Enter", "Ctrl+E"]
+datasets: ["Name_List"]
+functions: []
+excelVersion: "all"
+shotCount: 3
+prev: "1.2"
+next: "1.4"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** fill a formula down 5,000 rows, split a list of names into first names, and stamp one value into fifty cells, each in a couple of seconds. These are the shortcuts that make Excel feel like a power tool.
+
+## How it works
+
+The **fill handle** is the small square at the bottom-right corner of a selected cell. Drag it to continue a pattern (1, 2, 3, or Jan, Feb, Mar), or **double-click** it to copy a formula down as far as the data next to it goes.
+
+**Ctrl+Enter** types the same entry into every cell you have selected. **Flash Fill** (<Kbd>Ctrl</Kbd>+<Kbd>E</Kbd>) learns from one example you type, such as a first name, and fills the rest of the column to match. It is a one-time fill, so it does not update if the source changes.
+
+Good data entry also means a tidy layout: **one header row, one record per row, and no blank rows**. Filters, pivots and lookups all rely on it.
+
+## Do it
+
+### Fill handle
+
+1. In A1 type `1`, A2 type `2`. Select both, drag the handle to A10 → 1 through 10.
+2. In B1 type `Jan`. Drag to B12 → Jan through Dec.
+3. In C1 type `E1001`. Drag to C10 → E1001 through E1010.
+
+<Shot id="2.3.2" />
+
+4. With names in A2:A5000, put a formula in B2 and **double-click** the fill handle. It fills to B5000 instantly.
+
+<Shot id="2.3.3" />
+
+### Ctrl+Enter
+
+5. Select **D2:D51**. Type `Present`. Press <Kbd>Ctrl</Kbd>+<Kbd>Enter</Kbd>. All fifty fill at once.
+6. Now <Kbd>Ctrl</Kbd>-click three non-adjacent cells, type `Absent`, press <Kbd>Ctrl</Kbd>+<Kbd>Enter</Kbd>. Same behaviour.
+
+<Shot id="2.3.4" />
+
+| | A | B | C |
+|---|---|---|---|
+| **1** | Code | Full Name | |
+| **2** | MUM-E1001 | Anil Kumar | |
+| **3** | PUN-E1002 | Meera Nair | |
+| **4** | BLR-E1003 | Rahul Shah | |
+
+### Flash Fill
+
+7. In **C2** type `Anil`. Press <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd>. First names fill down.
+8. In **D2** type `A. Kumar`. <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd>. Initial-and-surname format.
+9. In **E2** type `anil.kumar@company.com`. <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd>. Email addresses, lowercased.
+10. In **F2** type `E1001`. <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd>. Codes without the location prefix.
+
+11. Now change B2 to `Anil Sharma`. **C2 still says Anil and D2 still says A. Kumar.** Static values, not formulas.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Ctrl` + `Enter` | Fills every selected cell with your entry | Setting many cells to one value — works on filtered ranges too | Select 50 cells, type `Present`, press it |
+| `Alt` + `↓` | Dropdown of existing entries in the column | Keeping text values consistent without any setup | Pick `Sales` rather than retyping it |
+| `Ctrl` + `E` | Flash Fill — infers the pattern from your examples | Reshaping text where writing the formula would take longer than showing one example | Type `A. Kumar`, press Ctrl+E |
+| `Alt` + `A` + `M` | Opens Remove Duplicates | **After** you've flagged and reviewed the duplicates, never before | Tick the columns that define a duplicate |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Total row inside the data block** | It gets filtered, sorted and counted as a record | Totals above the header, or a Table's Total Row |
+| Two header rows | Pivot tables can't identify the header | One row only |
+| Blank row inside data | Ranges stop short; pivots read part of the data | Delete blank rows; use formatting for visual separation |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="1.3.e1">
+
+<Scenario>
+HR sent a list of full names. You need first names, a status column and a weekday header row.
+</Scenario>
+
+<Dataset name="Name_List" starter="starter/01-03-enter-data-fast.xlsx">
+
+| | A | B | C |
+|---|---|---|---|
+| **1** | Full Name | First Name | Status |
+| **2** | Anil Kumar | | |
+| **3** | Meera Nair | | |
+| **4** | Rahul Shah | | |
+| **5** | Sneha Rao | | |
+| **6** | Kabir Menon | | |
+| **7** | Divya Iyer | | |
+| **8** | Arjun Das | | |
+| **9** | Nisha Roy | | |
+
+</Dataset>
+
+<Task>
+
+1. In **B2** type `Anil`, then press <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd> to fill every first name.
+2. Select **C2:C9**, type `Pending`, and press <Kbd>Ctrl</Kbd>+<Kbd>Enter</Kbd>.
+3. In **E1** type `Mon`, then drag the fill handle right to **I1**.
+
+</Task>
+
+<Expected>
+B2:B9 = Anil, Meera, Rahul, Sneha, Kabir, Divya, Arjun, Nisha · C2:C9 all say Pending · E1:I1 = Mon, Tue, Wed, Thu, Fri
+</Expected>
+
+<Solution>
+
+```
+B2: Anil  then Ctrl+E
+C2:C9: select, type Pending, Ctrl+Enter
+E1: Mon, drag the fill handle to I1
+```
+
+</Solution>
+
+<Why>
+
+Three different jobs, no formulas, no retyping. Remember that Flash Fill gives fixed values: if a name changes later, the first name will not follow.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "1.3.q1",
+    "type": "mcq",
+    "question": "What is the fastest way to copy a formula down a long column of data?",
+    "options": [
+      "Retype the formula in each cell",
+      "Drag it down row by row",
+      "Double-click the fill handle",
+      "Copy and paste into each cell"
+    ],
+    "correct": 2,
+    "explanation": "Double-clicking the small square at the corner of the cell fills the formula down to the last row of neighbouring data."
+  },
+  {
+    "id": "1.3.q2",
+    "type": "mcq",
+    "question": "Which is a good rule for laying out a data table?",
+    "options": [
+      "Use two header rows to add more detail",
+      "One header row, one record per row, and no blank rows",
+      "Put the totals inside the data block",
+      "Leave a blank row between records"
+    ],
+    "correct": 1,
+    "explanation": "Filters, pivot tables and lookups all expect a clean, unbroken block of data. Keep totals outside it."
+  },
+  {
+    "id": "1.3.q3",
+    "type": "mcq",
+    "question": "Why can department names typed freely cause problems in reports?",
+    "options": [
+      "Excel cannot store text",
+      "Spelling and spacing differences count as different values",
+      "The column becomes read-only",
+      "Reports only accept numbers"
+    ],
+    "correct": 1,
+    "explanation": "HR and H R are different values to Excel. A drop-down list keeps entries consistent so totals and pivot tables are correct."
+  },
+  {
+    "id": "1.3.q4",
+    "type": "mcq",
+    "question": "Which shortcut runs Flash Fill?",
+    "options": [
+      "Ctrl+F",
+      "Alt+F",
+      "Ctrl+E",
+      "Ctrl+Shift+F"
+    ],
+    "correct": 2,
+    "explanation": "Type one or two examples of the result you want, then press Ctrl+E and Excel fills the pattern."
+  },
+  {
+    "id": "1.3.q5",
+    "type": "truefalse",
+    "question": "Flash Fill updates automatically when the source data changes.",
+    "correct": false,
+    "explanation": "Flash Fill is a one-time operation, not a formula. If the data changes, run it again."
+  }
+];

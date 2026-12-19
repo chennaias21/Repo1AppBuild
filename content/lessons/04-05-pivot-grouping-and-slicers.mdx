@@ -1,0 +1,201 @@
+---
+id: "4.5"
+module: 4
+lesson: 5
+slug: "pivot-grouping-and-slicers"
+title: "Group, Compare and Slice a Pivot"
+shortTitle: "Pivot Grouping and Slicers"
+stage: "Intermediate"
+durationMin: 13
+access: "paid"
+objectives:
+  - "Group dates into months and years"
+  - "Show each row as a percentage of the total"
+  - "Filter several pivots at once with a slicer"
+keys: ["Alt+F5"]
+datasets: ["Sales_Transactions"]
+functions: []
+excelVersion: "all"
+shotCount: 1
+prev: "4.4"
+next: "5.1"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** turn daily sales into a monthly trend, show each region's share of the total, and filter everything with one click.
+
+## How it works
+
+Right-click a date in a pivot and choose **Group** to turn daily dates into **Months**, **Quarters** and **Years**. This only works if the column holds *real dates*. If **Group** is greyed out, some dates are text or blank.
+
+**Value Field Settings → Show Values As** changes what the numbers mean: **% of Grand Total** shows each region's share, and **Running Total In** gives a year-to-date column. Add the same field twice to see the amount and the percentage side by side.
+
+A **slicer** is a set of filter buttons. Use **Report Connections** to attach one slicer to *several* pivots built from the same source, so one click updates them all.
+
+## Do it
+
+Use the Sales table from the last lesson, with its Revenue column and a real Date column.
+
+Use a sales dataset with a real `Date` column and `Revenue`.
+
+1. Build a pivot: **Date** → Rows, **Revenue** → Values. You get one row per date — unusable.
+2. Right-click any date → **Group** → tick **Months** and **Years**. OK.
+3. Now you have year groups containing months. Collapse a year with <Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>←</Kbd>.
+
+4. Drag **Region** to Rows above Date. Region → Year → Month, a three-level hierarchy.
+
+### Show values as
+
+5. Drag **Revenue** into Values a **second** time.
+6. Right-click the second one → **Value Field Settings** → **Show Values As** → **% of Grand Total**. OK.
+7. Rename the headers to `Revenue` and `Share %`.
+8. Add Revenue a third time → **Running Total In** → Base field: Month. That's a YTD column.
+
+<Shot id="7.6.4" />
+
+9. Add it once more → **Rank Largest to Smallest** → Base field: Region.
+
+### Slicers across two pivots
+
+10. Build a **second** pivot from the same Table on the same sheet — say Date grouped by Month → Rows, Revenue → Values.
+11. Click the first pivot → **Insert Slicer** → tick **Region**.
+12. Click `North`. Only the first pivot responds.
+13. Right-click the slicer → **Report Connections** → tick **both** pivots. Now one click filters both.
+
+14. **Insert → Timeline** → tick Date. Drag to select Feb–Mar and switch the granularity to Months.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Alt` + `Shift` + `→` | Expands the selected group | Drilling into a year to see its months | Click a year label, press it |
+| `Alt` + `Shift` + `←` | Collapses the selected group | Getting back to a summary view for a screenshot | Collapse all years to annual totals |
+| `Alt` + `N` + `S` + `F` | Inserts a slicer | Making an active filter visible, and driving several pivots at once | Tick Region, then set Report Connections |
+| `Alt` + `F5` | Refreshes the active pivot | After source changes — calculated fields and slicer selections survive | Adding a new month of orders |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Group greyed out on dates** | You conclude grouping is unavailable | The column holds text dates or blanks — fix the source and refresh |
+| Sorting from the Rows dropdown | Sorts alphabetically, not by value | Right-click a **value** → Sort |
+| **Calculated field multiplying two columns** | An absurdly large number, no error | Add the column to the source instead |
+| Calculated field for an average of averages | A figure that doesn't match a manual check | Use `Show Values As`, or compute in the source |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="4.5.e1">
+
+<Scenario>
+The sales manager wants a monthly view, each region's share, and a way to look at one product category at a time.
+</Scenario>
+
+<Dataset name="Sales_Transactions">
+
+Columns: `OrderID`, `Date`, `Region`, `Salesperson`, `CustID`, `Product`, `Category`, `Units`, `UnitPrice`, `Cost`, `PaymentStatus`. Use your `Sales` Table with its `Revenue` column.
+
+</Dataset>
+
+<Task>
+
+1. Build a pivot with `Date` grouped by **Months** in Rows and `Revenue` in Values. What is January's revenue?
+2. In a pivot with `Region` in Rows, add `Revenue` twice and show the second as **% of Grand Total**. What share does North have?
+3. Insert a **Slicer** for `Category` connected to both pivots and select **Accessories**. What is the new grand total?
+
+</Task>
+
+<Expected>
+January = 66,185,850 · North share = 26.86% · Accessories grand total = 115,887,850
+</Expected>
+
+<Solution>
+
+```
+1: Right-click a date → Group → Months
+2: Revenue (second copy) → Value Field Settings → Show Values As → % of Grand Total
+3: PivotTable Analyze → Insert Slicer → Category → right-click slicer → Report Connections → tick both pivots
+```
+
+</Solution>
+
+<Why>
+
+One slicer drives both pivots, so a single click changes the monthly view and the regional shares together. That is the building block for the dashboard in the next module.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "4.5.q1",
+    "type": "mcq",
+    "question": "Which PivotTable feature turns daily dates into months, quarters or years?",
+    "options": [
+      "Sort",
+      "Slicer",
+      "Group",
+      "Filter"
+    ],
+    "correct": 2,
+    "explanation": "Right-click a date in the pivot and choose Group. You can group by several levels at once."
+  },
+  {
+    "id": "4.5.q2",
+    "type": "mcq",
+    "question": "How do you show each region's share of total revenue in a PivotTable?",
+    "options": [
+      "Sort Largest to Smallest",
+      "Summarize Values By → Count",
+      "Group the Region field",
+      "Show Values As → % of Grand Total"
+    ],
+    "correct": 3,
+    "explanation": "Value Field Settings can show each value as a percentage of the total, so no extra formula is needed."
+  },
+  {
+    "id": "4.5.q3",
+    "type": "mcq",
+    "question": "Group is greyed out when you right-click a date field. What is the usual reason?",
+    "options": [
+      "The field is in the Rows zone",
+      "The file is protected",
+      "The pivot has too many rows",
+      "The dates are stored as text, or the column has blanks"
+    ],
+    "correct": 3,
+    "explanation": "Grouping needs real dates in every cell. Convert the text-dates and fill the blanks, then refresh."
+  },
+  {
+    "id": "4.5.q4",
+    "type": "mcq",
+    "question": "How do you make one slicer control several PivotTables?",
+    "options": [
+      "Use Report Connections to tick each pivot",
+      "Copy the slicer for each pivot",
+      "Link the pivots with a formula",
+      "Group the pivots together"
+    ],
+    "correct": 0,
+    "explanation": "Report Connections connects the slicer to every pivot that uses the same source data. This is the basis of an interactive dashboard."
+  },
+  {
+    "id": "4.5.q5",
+    "type": "truefalse",
+    "question": "A calculated field works out its formula for each source row first, and then adds up the results.",
+    "correct": false,
+    "explanation": "A calculated field adds up each field first and then does the calculation on the totals. For products of two columns, add the helper column to the source instead."
+  }
+];

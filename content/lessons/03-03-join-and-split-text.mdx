@@ -1,0 +1,243 @@
+---
+id: "3.3"
+module: 3
+lesson: 3
+slug: "join-and-split-text"
+title: "Join and Split Text"
+shortTitle: "Join and Split Text"
+stage: "Intermediate"
+durationMin: 12
+access: "paid"
+objectives:
+  - "Pull part of a text value with LEFT, RIGHT and MID"
+  - "Join text and fix capital letters with PROPER and the & sign"
+  - "Show a date inside a sentence with TEXT"
+keys: []
+datasets: ["Code_List"]
+functions: ["LEFT", "RIGHT", "MID", "LEN", "TRIM", "PROPER", "TEXTJOIN", "TEXT"]
+excelVersion: "all"
+shotCount: 5
+prev: "3.2"
+next: "3.4"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** split an employee code into location and ID, tidy names to proper case, and build a ready-to-send sentence from several cells.
+
+## How it works
+
+**LEFT**, **RIGHT** and **MID** take characters from the start, the end or the middle of text: `=LEFT(A2,3)` returns the first three characters. **LEN** counts characters, which is how you prove a hidden space exists.
+
+**PROPER**, **UPPER** and **LOWER** fix capital letters. The **&** sign joins text, so `=PROPER(A2)&" "&PROPER(B2)` makes a full name. **TEXTJOIN** joins a whole range with a separator and, with `TRUE`, skips empty cells: `=TEXTJOIN(", ",TRUE,A2:D2)`.
+
+When you join a **date**, Excel shows its serial number (44267) unless you wrap it in **TEXT**: `=TEXT(D2,"dd-mmm-yyyy")`. Finish by copying the results and using **Paste Values**, so the cleaned text no longer depends on the helper columns.
+
+## Do it
+
+An HR export with location-prefixed IDs and untrimmed names.
+
+| | A | B |
+|---|---|---|
+| **1** | Employee Code | Name |
+| **2** | MUM-E1001 | ` Anil Kumar ` |
+| **3** | PUN-E1002 | `Meera  Nair` |
+| **4** | BLR-E1003 | `Rahul Shah ` |
+
+1. **C2** — the location: `=LEFT(A2,3)` → `MUM`
+2. **D2** — the ID: `=RIGHT(A2,5)` → `E1001`
+3. **E2** — the ID via MID: `=MID(A2,5,5)` → `E1001`. Same answer, different route.
+4. Fill all three down.
+
+<Shot id="4.5.2" />
+
+5. **F2** — `=LEN(B2)` and **G2** — `=LEN(TRIM(B2))`. Different numbers prove hidden spaces. Row 2 shows 12 vs 10; row 3 shows 11 vs 10 (the double internal space collapses).
+
+<Shot id="4.5.3" />
+
+6. **H2** — `=TRIM(CLEAN(B2))`. Now the names are usable.
+7. Copy H2:H4 → **Paste Values** over B2:B4 to make the fix permanent. Delete the helper columns.
+
+<Shot id="4.5.4" />
+
+An HR export with inconsistent case and separate name fields.
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| **1** | First | Last | Dept | DOJ |
+| **2** | anil | KUMAR | sales | 12-Mar-2021 |
+| **3** | MEERA | nair | HR | 05-Jul-2022 |
+| **4** | Rahul | Shah | Sales | 19-Jan-2020 |
+
+8. **E2** — `=PROPER(A2)&" "&PROPER(B2)` → `Anil Kumar`
+9. **F2** — `=UPPER(C2)` → `SALES`. Now all three department values match.
+10. **G2** — the email: `=LOWER(A2)&"."&LOWER(B2)&"@company.com"` → `anil.kumar@company.com`
+
+<Shot id="4.6.3" />
+
+11. **H2** — a joined summary with `TEXTJOIN`: `=TEXTJOIN(" — ",TRUE,PROPER(A2)&" "&PROPER(B2),PROPER(C2))` → `Anil Kumar — Sales`
+12. **I2** — add the date and watch it break: `=H2&", joined "&D2` → `Anil Kumar — Sales, joined 44267`
+13. **J2** — fix it: `=H2&", joined "&TEXT(D2,"dd-mmm-yyyy")` → `Anil Kumar — Sales, joined 12-Mar-2021`
+
+<Shot id="4.6.4" />
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `F9` on a nested part | Evaluates just that piece | Checking what `FIND` returned before the `MID` uses it | Select `FIND("-",A2)` → `4` |
+| `Ctrl` + `` ` `` | Shows formulas instead of results | Confirming every row uses the same extraction, not a hand-typed value | Auditing a cleaned column |
+| `Ctrl` + `Alt` + `V` then `V` | Paste Values | Converting a cleaned/standardised column into real data before deleting the helper | The final step of every text clean-up |
+| `F9` on a nested part | Evaluates that piece | Checking what `PROPER` or `TEXT` returned inside a long join | Select `TEXT(D2,"dd-mmm-yyyy")` |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Trailing spaces left in place** | VLOOKUP returns `#N/A`, pivots show duplicate categories — nothing looks wrong | `TRIM` everything from an external system, always |
+| `TRIM` "doesn't work" | Spaces remain despite the formula | Non-breaking spaces. `SUBSTITUTE(A2,CHAR(160)," ")` first |
+| **Joining a date with `&`** | `44267` instead of `12-Mar-2021` | Wrap it in `TEXT(D2,"dd-mmm-yyyy")` |
+| Trusting `PROPER` on names and brands | `Mcdonald`, `Ibm`, `Jp Morgan` | Check the output; fix exceptions by hand |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="3.3.e1">
+
+<Scenario>
+HR sent codes and names in inconsistent capitals. Split the code and tidy the names.
+</Scenario>
+
+<Dataset name="Code_List" starter="starter/03-03-join-and-split-text.xlsx">
+
+| | A | B |
+|---|---|---|
+| **1** | Code | Name |
+| **2** | MUM-E1001 | ANIL KUMAR |
+| **3** | PUN-E1002 | meera nair |
+| **4** | BLR-E1003 | Rahul SHAH |
+| **5** | DEL-E1004 | sneha rao |
+
+</Dataset>
+
+<Task>
+
+1. In **C2**, get the three-letter location with `LEFT`, and in **D2** the last five characters (the ID) with `RIGHT`.
+2. In **E2**, show the name in proper case.
+3. In **F2**, build a label like `Anil Kumar (MUM)` from E2 and C2. Fill all four columns down.
+
+</Task>
+
+<Expected>
+C = MUM, PUN, BLR, DEL · D = E1001, E1002, E1003, E1004 · E = Anil Kumar, Meera Nair, Rahul Shah, Sneha Rao · F = Anil Kumar (MUM), Meera Nair (PUN), Rahul Shah (BLR), Sneha Rao (DEL)
+</Expected>
+
+<Solution>
+
+```
+C2: =LEFT(A2,3)
+D2: =RIGHT(A2,5)
+E2: =PROPER(B2)
+F2: =E2&" ("&C2&")"
+```
+
+</Solution>
+
+<Why>
+
+Each formula does one small job, and the next one builds on it. That is the habit to copy: split, tidy, then join.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "3.3.q1",
+    "type": "mcq",
+    "question": "Cell A2 contains MUM-E1001. What does =LEFT(A2,3) return?",
+    "options": [
+      "E1001",
+      "1001",
+      "MUM",
+      "MUM-"
+    ],
+    "correct": 2,
+    "explanation": "LEFT takes the number of characters you ask for from the start of the text."
+  },
+  {
+    "id": "3.3.q2",
+    "type": "formula",
+    "question": "Cell A2 contains MUM-E1001. Build a formula that returns the last 5 characters.",
+    "tokens": [
+      ")",
+      "MID(",
+      "5",
+      "RIGHT(",
+      "LEFT(",
+      "A2,"
+    ],
+    "accept": [
+      "=RIGHT(A2,5)"
+    ],
+    "explanation": "RIGHT takes characters from the end of the text, which is handy for codes of a fixed length."
+  },
+  {
+    "id": "3.3.q3",
+    "type": "mcq",
+    "question": "What does =PROPER(\"anil kumar\") return?",
+    "options": [
+      "ANIL KUMAR",
+      "Anil kumar",
+      "Anil Kumar",
+      "anil kumar"
+    ],
+    "correct": 2,
+    "explanation": "PROPER capitalises the first letter of every word. UPPER makes everything capitals and LOWER makes everything small."
+  },
+  {
+    "id": "3.3.q4",
+    "type": "mcq",
+    "question": "In =TEXTJOIN(\", \",TRUE,A2:D2), what does TRUE do?",
+    "options": [
+      "It joins the cells without a separator",
+      "It skips empty cells",
+      "It repeats the text twice",
+      "It converts the result to a number"
+    ],
+    "correct": 1,
+    "explanation": "With TRUE, empty cells are ignored, so you do not get stray commas in the joined text."
+  },
+  {
+    "id": "3.3.q5",
+    "type": "formula",
+    "question": "First name is in A2 and last name in B2. Build a formula for the full name, properly capitalised.",
+    "tokens": [
+      "UPPER(",
+      "B2",
+      "&",
+      "PROPER(",
+      "LOWER(",
+      ")",
+      "&",
+      "A2",
+      ")",
+      "\" \"",
+      "PROPER("
+    ],
+    "accept": [
+      "=PROPER(A2)&\" \"&PROPER(B2)"
+    ],
+    "explanation": "The & joins text, and the quoted space goes between the two names. PROPER fixes the capital letters."
+  }
+];

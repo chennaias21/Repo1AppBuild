@@ -30,7 +30,7 @@ export const TIERS: Tier[] = [
     name: "Full course",
     pricePaise: 199_00,
     regularPricePaise: 1499_00,
-    blurb: "All 56 lessons, quizzes, module assessments and practice files, the three capstone projects with solutions, a certificate and email support. Yours for life.",
+    blurb: "All 22 lessons, quizzes, module checkpoints and practice files, the capstone project with its solution, a certificate and email support. Yours for life.",
     featured: true,
     accessMonths: null,
     certificate: true,

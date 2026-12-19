@@ -1,0 +1,202 @@
+---
+id: "4.3"
+module: 4
+lesson: 3
+slug: "drop-down-lists"
+title: "Drop-Down Lists and Data Validation"
+shortTitle: "Drop-Down Lists"
+stage: "Intermediate"
+durationMin: 10
+access: "paid"
+objectives:
+  - "Add a drop-down so people pick instead of type"
+  - "Reject wrong entries with a clear message"
+  - "Find entries that slipped past the rules"
+keys: ["Alt+↓"]
+datasets: ["Status_Check"]
+functions: ["INDIRECT"]
+excelVersion: "all"
+shotCount: 1
+prev: "4.2"
+next: "4.4"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** stop spelling mistakes before they happen. A drop-down means every department, status or category is spelled the same way, so your totals and pivots are right.
+
+## How it works
+
+**Data Validation** (Data tab) controls what can be typed into a cell. A **List** gives a drop-down. You can also restrict numbers, dates and text length.
+
+The **Error Alert** decides how strict it is. **Stop** rejects a wrong entry completely. **Warning** and **Information** let people carry on, so they do not enforce your list. Write a message that tells people what to do.
+
+**Validation has gaps.** Pasting values over a cell bypasses it completely. Use **Circle Invalid Data** to find entries that break the rules.
+
+A **dependent drop-down**, where the second list depends on the first, uses `=INDIRECT(B2)` as its source, with named ranges that match the first list's items.
+
+## Do it
+
+Put the departments `Sales`, `HR`, `Ops` and `Finance` in **K2:K5** and give each row of the main table a Department cell in column B.
+
+### A basic dropdown
+
+1. Select **B2:B50**. <Kbd>Alt</Kbd>+<Kbd>A</Kbd>+<Kbd>V</Kbd>+<Kbd>V</Kbd>. Allow: **List**, source `$K$2:$K$5`.
+2. **Error Alert** tab → Style **Stop** → Message *"Pick from the list. To add a department, contact HR Ops."*
+3. Click B2 and press <Kbd>Alt</Kbd>+<Kbd>↓</Kbd> to open the list with the keyboard.
+4. Try typing `sales ` with a trailing space. Rejected, with your message.
+
+5. **C2:C50** — Allow **Decimal**, between `0` and `24`, with an Input Message. Try `30`; rejected.
+
+### A dependent dropdown
+
+6. Build designation lists in three columns headed `Sales`, `HR`, `Ops`, and name each range after its header.
+7. **D2:D50** — Allow List, source `=INDIRECT(B2)`. Pick `Sales` in B2, then open D2.
+
+<Shot id="6.7.5" />
+
+8. Now **paste** an invalid department into a B cell — paste bypasses validation entirely. Find it with **Data Validation → Circle Invalid Data**.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Alt` + `A` + `V` + `V` | Opens the Data Validation dialog | Setting up or editing any rule | Straight to the Settings tab |
+| `Alt` + `↓` | Opens the dropdown in the active cell | Fast keyboard data entry — no mouse, and guarantees a valid value | Then arrow keys and Enter to pick |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Paste bypasses validation entirely** | Invalid values appear in a validated range | Circle Invalid Data to find them; protect the sheet to prevent it |
+| Error Alert set to Warning | People click "Yes" and enter bad data anyway | Use **Stop** for anything feeding a pivot or lookup |
+| Generic error message | Users don't know what's allowed or who to ask | Write what to do, and who to contact |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="4.3.e1">
+
+<Scenario>
+This claims list has been typed by hand. Allow only Approved, Pending or Rejected, then find what is wrong.
+</Scenario>
+
+<Dataset name="Status_Check" starter="starter/04-03-drop-down-lists.xlsx">
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| **1** | Claim | Status | | Allowed |
+| **2** | C001 | Approved | | Approved |
+| **3** | C002 | Pending | | Pending |
+| **4** | C003 | Aproved | | Rejected |
+| **5** | C004 | Rejected | | |
+| **6** | C005 | Pending | | |
+| **7** | C006 | Approved | | |
+| **8** | C007 | Maybe | | |
+| **9** | C008 | Rejected | | |
+| **10** | C009 | Pendng | | |
+| **11** | C010 | Approved | | |
+
+</Dataset>
+
+<Task>
+
+1. Select **B2:B11** and add a drop-down list whose source is **D2:D4**, with a Stop alert.
+2. Use **Circle Invalid Data**. How many cells are circled?
+3. Click **B12** (add validation there too) and try typing `Maybe`. What happens?
+
+</Task>
+
+<Expected>
+3 cells are circled (Aproved, Maybe, Pendng) · typing Maybe in a validated cell is rejected with your message
+</Expected>
+
+<Solution>
+
+```
+1: Data → Data Validation → Allow: List → Source: =$D$2:$D$4 → Error Alert: Stop
+2: Data Validation → Circle Invalid Data
+3: Typing Maybe shows the Stop message
+```
+
+</Solution>
+
+<Why>
+
+Validation protects *future* typing. The three bad entries were already there, so you needed Circle Invalid Data to find them. And remember that pasting bypasses validation, so check again after a paste.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "4.3.q1",
+    "type": "mcq",
+    "question": "What does a Data Validation list do?",
+    "options": [
+      "Locks the cell so no one can edit it",
+      "Sorts the entries alphabetically",
+      "Lets people pick from a drop-down instead of typing",
+      "Removes duplicate entries"
+    ],
+    "correct": 2,
+    "explanation": "A drop-down keeps entries consistent, so your counts, filters and pivots do not split one department into several spellings."
+  },
+  {
+    "id": "4.3.q2",
+    "type": "truefalse",
+    "question": "Data Validation stops people from pasting invalid values into a cell.",
+    "correct": false,
+    "explanation": "Pasting bypasses validation completely. Use Circle Invalid Data to find entries that slipped through."
+  },
+  {
+    "id": "4.3.q3",
+    "type": "mcq",
+    "question": "Which Error Alert style rejects an invalid entry completely?",
+    "options": [
+      "Warning",
+      "Stop",
+      "None",
+      "Information"
+    ],
+    "correct": 1,
+    "explanation": "Stop will not let the entry through. Warning and Information let people carry on, so they do not enforce the list."
+  },
+  {
+    "id": "4.3.q4",
+    "type": "mcq",
+    "question": "Which command shows entries that already break your validation rules?",
+    "options": [
+      "Text to Columns",
+      "Show Formulas",
+      "Remove Duplicates",
+      "Circle Invalid Data"
+    ],
+    "correct": 3,
+    "explanation": "Data Validation → Circle Invalid Data draws a red circle around every cell that breaks the rule. It is the check to run after anyone has pasted data in."
+  },
+  {
+    "id": "4.3.q5",
+    "type": "mcq",
+    "question": "Which function makes a second drop-down depend on the choice in the first?",
+    "options": [
+      "TRIM",
+      "XLOOKUP",
+      "COUNTIF",
+      "INDIRECT"
+    ],
+    "correct": 3,
+    "explanation": "INDIRECT turns the text chosen in the first cell into a named range, so the second list shows only the matching items."
+  }
+];

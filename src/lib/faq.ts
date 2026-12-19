@@ -16,11 +16,11 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What do I get when I buy?",
-    a: "Lifetime access to all 56 lessons, the quizzes and module assessments, the practice files, the three capstone projects with step-by-step solutions, a certificate when you complete the course, and email support.",
+    a: "Lifetime access to all 22 lessons, the quizzes and module checkpoints, the practice files, the capstone project with a step-by-step solution, a certificate when you complete the course, and email support.",
   },
   {
     q: "How long does the course take?",
-    a: "The lessons add up to about 11 hours, and the three capstone projects about 10 more. Most people take a few weeks working an hour or so a day.",
+    a: "The lessons add up to about 4 hours, and the capstone project about 2 more. Most people take a few weeks working an hour or so a day.",
   },
   {
     q: "What is your refund policy?",

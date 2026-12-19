@@ -1,0 +1,221 @@
+---
+id: "2.2"
+module: 2
+lesson: 2
+slug: "copy-formulas-safely"
+title: "Copy Formulas Without Breaking Them"
+shortTitle: "Copy Formulas Safely"
+stage: "Beginner"
+durationMin: 10
+access: "free"
+objectives:
+  - "Predict how a reference changes when a formula is copied"
+  - "Lock a cell with $ so it never moves"
+  - "Fill a whole grid with one formula"
+keys: ["F4"]
+datasets: ["GST_Calc"]
+functions: []
+excelVersion: "all"
+shotCount: 2
+prev: "2.1"
+next: "2.3"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** write one formula and fill it across a whole table, with a rate you can change in one place. This is the skill that separates a tidy workbook from a fragile one.
+
+## How it works
+
+When you copy a formula, Excel moves its references with it. A formula in row 2 that points at B2 will point at B3 when copied to row 3. That is called a **relative reference**, and it is usually what you want.
+
+But a rate, a limit or a threshold must **not** move. Put a **$** in front of the column letter and the row number to lock it: **$C$1** always points at C1. Press **F4** while the cursor is in a reference to add the dollars.
+
+You can also lock only one part: **$A3** locks the column but lets the row move, and **B$1** locks the row but lets the column move. Together they let one formula fill a whole grid.
+
+## Do it
+
+### A single locked rate
+
+| | A | B | C |
+|---|---|---|---|
+| **1** | | **Rate** | **5%** |
+| **2** | Salesperson | Sales | Commission |
+| **3** | Anil | 450000 | ? |
+| **4** | Meera | 620000 | ? |
+| **5** | Rahul | 380000 | ? |
+
+1. Click **C3**. Type `=B3*`, click **C1**, press <Kbd>F4</Kbd> → `=B3*$C$1`. Enter → 22,500.
+2. Double-click the fill handle. Click C4 — it reads `=B4*$C$1`. The B moved; the C1 didn't.
+3. Change C1 to `7%`. All three update.
+
+<Shot id="3.3.2" />
+
+4. Now remove the dollars — `=B3*C1` — and refill. Rows 4 and 5 point at blank cells and the word "Salesperson". **That's what a missing `$` does.**
+
+### The two-way grid
+
+| | A | B | C | D | E |
+|---|---|---|---|---|---|
+| **1** | Salary \ Hike | 5% | 8% | 10% | 12% |
+| **2** | 400000 | | | | |
+| **3** | 550000 | | | | |
+| **4** | 700000 | | | | |
+
+5. Click **B2**. Type `=`, click **A2**, press <Kbd>F4</Kbd> **three times** → `$A2`.
+6. Type `*(1+`, click **B1**, press <Kbd>F4</Kbd> **twice** → `B$1`. Type `)`. Enter → 420,000.
+7. Copy B2, select **B2:E4**, paste.
+8. Check C3 — `=$A3*(1+C$1)` → 550000 × 1.08 = **594,000**. Check E4 — 700000 × 1.12 = **784,000**.
+
+<Shot id="3.3.3" />
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `F4` in formula edit | Cycles relative → absolute → mixed | **Every time you need a `$`.** Cursor anywhere in the reference. | `A1` → `$A$1` → `A$1` → `$A1` |
+| `Ctrl` + `` ` `` | Shows every formula | Diagnosing a bad fill — the drift is visible across the grid | Compare row 2's formula with row 200's |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **No `$` on a fixed rate** | Row 2 works, rows 3+ reference blanks or text | `F4` on the rate reference |
+| `$` on everything | Every cell in the fill shows the same value | Lock only what must not move |
+| Locking the wrong part in a grid | Rows work but columns don't, or vice versa | Apply the two-question test to each reference |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="2.2.e1">
+
+<Scenario>
+Add GST to a list of expense claims, with the GST rate kept in one cell.
+</Scenario>
+
+<Dataset name="GST_Calc" starter="starter/02-02-copy-formulas-safely.xlsx">
+
+| | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| **1** | Item | Amount | GST | Total | GST rate | 0.18 |
+| **2** | Hotel | 4500 | | | | |
+| **3** | Taxi | 1250 | | | | |
+| **4** | Meals | 780 | | | | |
+| **5** | Training | 12000 | | | | |
+| **6** | Flight | 6400 | | | | |
+| **7** | Parking | 200 | | | | |
+
+</Dataset>
+
+<Task>
+
+1. In **C2**, calculate the GST using the rate in **F1** and fill it down. The rate must stay locked.
+2. In **D2**, add GST to the amount and fill it down.
+3. Change **F1** to `0.12` and watch every row update.
+
+</Task>
+
+<Expected>
+At 18%: GST column = 810, 225, 140.4, 2160, 1152, 36 and the Total column adds up to 29,653.40 · at 12%: the Total column adds up to 28,145.60
+</Expected>
+
+<Solution>
+
+```
+C2: =B2*$F$1
+D2: =B2+C2
+```
+
+</Solution>
+
+<Why>
+
+Task 1 only works because of the `$`. Without it, row 3 would multiply by F2 (empty), row 4 by F3, and so on, and nothing would warn you. One rate cell, locked, means a rate change is a single edit.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "2.2.q1",
+    "type": "mcq",
+    "question": "You type =A1*2 in B1 and copy it down to B3. What does B3 contain?",
+    "options": [
+      "=A2*2",
+      "=A1*2",
+      "=A3*2",
+      "=B3*2"
+    ],
+    "correct": 2,
+    "explanation": "By default a reference is relative, so it moves with the formula. Copying two rows down moves A1 to A3."
+  },
+  {
+    "id": "2.2.q2",
+    "type": "mcq",
+    "question": "What does the $ sign in $C$1 do?",
+    "options": [
+      "Makes the cell read-only",
+      "Adds the cell to a total",
+      "Turns the number into currency",
+      "Locks the reference so it does not change when you copy the formula"
+    ],
+    "correct": 3,
+    "explanation": "$C$1 always points to C1 wherever you copy it. Press F4 while editing a reference to add or remove the $ signs."
+  },
+  {
+    "id": "2.2.q3",
+    "type": "scenario",
+    "question": "You write =B2*H1 to apply a tax rate in H1, then copy it down. Row 3 shows =B3*H2 and the results are wrong. What is the fix?",
+    "options": [
+      "Delete the formula and type each result",
+      "Change H1 to $H$1 so the rate cell is locked",
+      "Copy the formula across instead of down",
+      "Change B2 to $B$2"
+    ],
+    "correct": 1,
+    "explanation": "Copying down moved the rate reference from H1 to H2. Locking it with $H$1 keeps every row pointing at the same rate."
+  },
+  {
+    "id": "2.2.q4",
+    "type": "formula",
+    "question": "Sales are in B2 and the commission rate is in H1. Build the formula for the commission.",
+    "tokens": [
+      "H1",
+      "$B$2",
+      "B2",
+      "*",
+      "+"
+    ],
+    "accept": [
+      "=B2*H1",
+      "=B2*$H$1",
+      "=H1*B2",
+      "=$H$1*B2"
+    ],
+    "explanation": "Point to the rate cell instead of typing 0.05 inside the formula. When the rate changes, you edit one cell and every formula updates."
+  },
+  {
+    "id": "2.2.q5",
+    "type": "mcq",
+    "question": "The formula =B2*$H$1 is copied from row 2 down to row 5. What does it become?",
+    "options": [
+      "=B2*$H$1",
+      "=B5*$H$4",
+      "=B5*$H$1",
+      "=B5*H5"
+    ],
+    "correct": 2,
+    "explanation": "The row of B moves with the copy, but $H$1 is locked, so it never moves."
+  }
+];

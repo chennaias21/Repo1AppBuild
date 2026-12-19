@@ -1,0 +1,219 @@
+---
+id: "1.1"
+module: 1
+lesson: 1
+slug: "first-working-sheet"
+title: "Your First Working Sheet"
+shortTitle: "First Working Sheet"
+stage: "Beginner"
+durationMin: 8
+access: "free"
+objectives:
+  - "Read cell addresses and ranges such as B2 and B2:B5"
+  - "Total a column with a formula that updates itself"
+  - "Tell a typed number from a calculated one with the Formula Bar"
+keys: ["Alt+=", "Ctrl+Z"]
+datasets: ["Team_Travel"]
+functions: ["SUM"]
+excelVersion: "all"
+shotCount: 3
+prev: null
+next: "1.2"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** in five minutes you will build a total that updates itself the moment a number changes. That one behaviour is why Excel runs most offices, and the rest of this course builds on it.
+
+## How it works
+
+Excel is a grid of **cells**. Each cell has an address: its column letter followed by its row number, so the cell in column B, row 3 is **B3**. A group of cells is a **range**, and **B2:B5** means every cell from B2 down to B5.
+
+A cell shows a *result*, but it stores what was typed into it. Click a cell and look at the **Formula Bar** above the grid to see what is really inside. A formula always starts with `=` and points at other cells instead of repeating their numbers, so when a number changes, every formula that uses it changes too.
+
+Excel is made for analysis and reports. It is a poor choice for a customer list that dozens of people edit every day, because that belongs in a shared database. A worksheet also stops at 1,048,576 rows.
+
+<Callout type="tip">
+Select any group of numbers and look at the bottom-right of the window. The Status Bar shows their Sum, Average and Count with no formula at all.
+</Callout>
+
+## Do it
+
+1. Open Excel. Choose **Blank workbook**.
+2. Click cell **A1**, type `Department`, press <Kbd>Tab</Kbd>. In **B1** type `Headcount`, press <Kbd>Enter</Kbd>.
+3. Fill in this small table:
+
+| | A | B |
+|---|---|---|
+| **1** | Department | Headcount |
+| **2** | Sales | 42 |
+| **3** | Operations | 68 |
+| **4** | Finance | 15 |
+| **5** | HR | 9 |
+
+4. Click **B6**. Press <Kbd>Alt</Kbd>+<Kbd>=</Kbd> — Excel proposes `=SUM(B2:B5)`. Press <Kbd>Enter</Kbd>. You get **134**.
+
+<Shot id="1.1.2" />
+
+5. Now change **B3** from 68 to 70. Watch **B6**. It becomes **136** on its own.
+
+That step is the entire point of Excel. Everything else in this course is a more powerful version of what you just did.
+
+<Shot id="1.1.3" />
+
+6. Select **B2:B5** and read the Sum, Average and Count in the status bar. No formula needed for a quick check.
+7. In **B7**, type `136` — the same answer, typed rather than calculated. Now change B3 again, to `72`. B6 becomes **138**; B7 still says 136.
+
+<Shot id="1.1.4" />
+
+That's the difference between a spreadsheet that stays right and one that quietly goes stale.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Alt` + `=` | AutoSum — guesses the range above and totals it | Any column of numbers needing a total. Two keys instead of typing `=SUM(B2:B5)`. | Click B6, press Alt+=, press Enter |
+| `Ctrl` + `S` | Save | Every couple of minutes, reflexively | Forty rows in, before you lose them |
+| `Ctrl` + `Z` | Undo | The moment you realise you've broken something | Deleted the wrong row |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **Typing the answer instead of a formula** | A number that looks right and never updates | If it can be calculated, calculate it |
+| Forgetting the `=` | The cell shows text, not a total | Every formula starts with `=` |
+| Using Excel as a Word document | Paragraphs merged across twelve cells; impossible to sort or filter | If it isn't data, it probably doesn't belong in the grid |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="1.1.e1">
+
+<Scenario>
+Your manager wants a quick summary of this month's team travel costs.
+</Scenario>
+
+<Dataset name="Team_Travel" starter="starter/01-01-first-working-sheet.xlsx">
+
+| | A | B |
+|---|---|---|
+| **1** | Expense | Amount |
+| **2** | Cab | 620 |
+| **3** | Meals | 840 |
+| **4** | Parking | 150 |
+| **5** | Fuel | 1900 |
+| **6** | Toll | 380 |
+| **7** | Taxi | 1100 |
+
+</Dataset>
+
+<Task>
+
+1. In **B8**, total the amounts with a formula. Try <Kbd>Alt</Kbd>+<Kbd>=</Kbd>.
+2. In **B9**, find the average with `=AVERAGE(B2:B7)`.
+3. Change Fuel from 1900 to 2300. Check that B8 and B9 both change on their own.
+4. Select B2:B7 and read the Sum in the Status Bar. Does it match B8?
+
+</Task>
+
+<Expected>
+B8 = 4,990 and B9 = 831.67 · after step 3: B8 = 5,390 and B9 = 898.33 · the Status Bar Sum also shows 5,390
+</Expected>
+
+<Solution>
+
+```
+B8: =SUM(B2:B7)
+B9: =AVERAGE(B2:B7)
+```
+
+</Solution>
+
+<Why>
+
+**Step 3 is the point.** You typed nothing into B8 or B9, yet both answers changed. A total that had been typed as 4990 would have stayed at 4990 and quietly been wrong.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "1.1.q1",
+    "type": "mcq",
+    "question": "How many cells are in the range A1:C3?",
+    "options": [
+      "3",
+      "6",
+      "9",
+      "12"
+    ],
+    "correct": 2,
+    "explanation": "The range has 3 columns (A to C) and 3 rows (1 to 3), so 3 × 3 = 9 cells."
+  },
+  {
+    "id": "1.1.q2",
+    "type": "mcq",
+    "question": "Which part of the Excel window shows what a cell really contains, such as a formula?",
+    "options": [
+      "The Ribbon",
+      "The Formula Bar",
+      "The Status Bar",
+      "The Name Box"
+    ],
+    "correct": 1,
+    "explanation": "A cell shows its result, but the Formula Bar shows what is actually stored in it. Check it whenever a number looks wrong."
+  },
+  {
+    "id": "1.1.q3",
+    "type": "scenario",
+    "question": "Your monthly sales report gets new figures every month. How should the totals be produced?",
+    "options": [
+      "Typed in, then checked once a year",
+      "It makes no difference",
+      "With formulas, so they update when the data changes",
+      "Typed in by hand, because it is faster"
+    ],
+    "correct": 2,
+    "explanation": "A typed total stays the same even when the data changes. A formula always shows the current result."
+  },
+  {
+    "id": "1.1.q4",
+    "type": "mcq",
+    "question": "Which shortcut inserts an AutoSum for the numbers above the selected cell?",
+    "options": [
+      "Ctrl+S",
+      "Ctrl+Shift+T",
+      "Alt+=",
+      "F4"
+    ],
+    "correct": 2,
+    "explanation": "Alt+= writes =SUM() with its best guess of the range. Press Enter to accept it."
+  },
+  {
+    "id": "1.1.q5",
+    "type": "formula",
+    "question": "Build a formula that adds the numbers in B2 to B5.",
+    "tokens": [
+      "B2:B5",
+      "COUNT(",
+      ")",
+      "AVERAGE(",
+      "SUM("
+    ],
+    "accept": [
+      "=SUM(B2:B5)"
+    ],
+    "explanation": "SUM adds a range of cells. The colon means 'from B2 to B5'."
+  }
+];

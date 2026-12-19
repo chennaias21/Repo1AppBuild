@@ -1,0 +1,222 @@
+{
+  "id": "assessment.04",
+  "module": 4,
+  "title": "Module 4 assessment",
+  "subtitle": "Logical, Text and Date Functions",
+  "description": "Fifteen questions across the whole of Module 4. Every question explains its answer, right or wrong.",
+  "questionCount": 15,
+  "passMark": 70,
+  "passRequires": 11,
+  "retakes": "unlimited",
+  "shuffleQuestions": true,
+  "shuffleOptions": false,
+  "showExplanations": "after-submit",
+  "questions": [
+    {
+      "id": "4.a1",
+      "type": "formula",
+      "lesson": "4.1",
+      "question": "B2 holds a score. Build a formula returning \"Pass\" when it is 40 or more and \"Fail\" otherwise.",
+      "tokens": [
+        "\"Fail\"",
+        ">",
+        "\"Pass\",",
+        "IFS(",
+        "$B$2",
+        "B2",
+        ")",
+        "IF(",
+        "40,",
+        ">="
+      ],
+      "accept": [
+        "=IF(B2>=40,\"Pass\",\"Fail\")"
+      ],
+      "explanation": "Condition, then value if true, then value if false. The commonest error is omitting the last argument - IF(B2>=40,\"Pass\") returns FALSE rather than \"Fail\", which looks like a bug but is Excel doing exactly what you asked."
+    },
+    {
+      "id": "4.a2",
+      "type": "mcq",
+      "lesson": "4.2",
+      "question": "What is a good alternative to a long nested IF for assigning grade bands?",
+      "options": [
+        "A lookup table with approximate match",
+        "A longer nested IF",
+        "Typing the grades by hand",
+        "A macro"
+      ],
+      "correct": 0,
+      "explanation": "A band table keeps the rules in one place. You edit the table instead of rewriting formulas."
+    },
+    {
+      "id": "4.a3",
+      "type": "truefalse",
+      "lesson": "4.3",
+      "question": "`=AND(A1>10,B1<5)` returns TRUE when either condition is met.",
+      "correct": false,
+      "explanation": "AND needs every condition true; OR needs at least one. The mix-up is easy to make and produces plausible-looking results, which is why it is worth testing a logical formula against a row you know should fail."
+    },
+    {
+      "id": "4.a4",
+      "type": "mcq",
+      "lesson": "4.4",
+      "question": "What is the practical difference between IFERROR and IFNA?",
+      "options": [
+        "None",
+        "IFERROR catches every error; IFNA catches only #N/A",
+        "IFNA is newer and faster",
+        "IFERROR works only with lookups"
+      ],
+      "correct": 1,
+      "explanation": "That difference matters on a lookup. IFERROR hides a genuine #REF! or #VALUE! alongside the expected 'not found', so a broken formula returns your tidy message instead of alerting you. On lookups, prefer IFNA."
+    },
+    {
+      "id": "4.a5",
+      "type": "scenario",
+      "lesson": "4.5",
+      "question": "An imported name column will not match your master list, though the names look identical. What do you check first?",
+      "options": [
+        "Spelling",
+        "Capitalisation",
+        "Trailing spaces, with TRIM and LEN",
+        "The column width"
+      ],
+      "correct": 2,
+      "explanation": "LEN on both versions shows the difference immediately - 'Anil Kumar ' is eleven characters against ten. TRIM strips leading, trailing and repeated internal spaces. It is the most common cause of a lookup that should work and does not."
+    },
+    {
+      "id": "4.a6",
+      "type": "mcq",
+      "lesson": "4.5",
+      "question": "`=LEN(\"  Anil  Kumar  \")` returns 15. What does `=LEN(TRIM(\"  Anil  Kumar  \"))` return?",
+      "options": [
+        "15",
+        "12",
+        "11",
+        "10"
+      ],
+      "correct": 3,
+      "explanation": "TRIM removes the leading and trailing spaces and collapses the double space between the words to one, leaving 'Anil Kumar' at ten characters. It does not remove every space - only the ones that are not single separators."
+    },
+    {
+      "id": "4.a7",
+      "type": "truefalse",
+      "lesson": "4.6",
+      "question": "=PROPER(\"anil KUMAR\") returns Anil Kumar.",
+      "correct": true,
+      "explanation": "PROPER capitalises the first letter of each word and makes the rest lower case."
+    },
+    {
+      "id": "4.a8",
+      "type": "mcq",
+      "lesson": "4.6",
+      "question": "Which function joins a list of names with commas and skips the blank cells?",
+      "options": [
+        "TEXTJOIN with its second argument TRUE",
+        "CONCAT",
+        "CONCATENATE",
+        "The & operator"
+      ],
+      "correct": 0,
+      "explanation": "TEXTJOIN(\", \",TRUE,A2:A20) handles the delimiter and the gaps in one go. CONCAT joins everything including blanks, leaving ', ,' where the gaps were - cleaning that up afterwards is the slow path."
+    },
+    {
+      "id": "4.a9",
+      "type": "formula",
+      "lesson": "4.7",
+      "question": "DOB is in B2. Build a formula giving completed age in whole years as at today.",
+      "tokens": [
+        "B2,",
+        "),",
+        "$B$2,",
+        "YEARFRAC(",
+        "TODAY(",
+        "\"Y\"",
+        ")",
+        "DATEDIF("
+      ],
+      "accept": [
+        "=DATEDIF(B2,TODAY(),\"Y\")"
+      ],
+      "explanation": "DATEDIF is undocumented - it does not appear in Excel's function list - but it is the correct tool for completed years and handles leap years properly. Subtracting dates and dividing by 365 drifts by a day every four years."
+    },
+    {
+      "id": "4.a10",
+      "type": "mcq",
+      "lesson": "4.7",
+      "question": "`=NETWORKDAYS(\"01-Oct-2024\",\"07-Oct-2024\")` returns what, with no holidays given?",
+      "options": [
+        "7",
+        "5",
+        "6",
+        "4"
+      ],
+      "correct": 1,
+      "explanation": "It counts both endpoints and excludes Saturdays and Sundays. 1 to 7 October 2024 spans a weekend, leaving five working days. Pass a holiday range as the third argument to exclude public holidays too."
+    },
+    {
+      "id": "4.a11",
+      "type": "mcq",
+      "lesson": "4.2",
+      "question": "Which function returns TRUE if at least one of its conditions is true?",
+      "options": [
+        "OR",
+        "NOT",
+        "AND",
+        "IFERROR"
+      ],
+      "correct": 0,
+      "explanation": "OR needs only one true condition. AND needs all of them to be true."
+    },
+    {
+      "id": "4.a12",
+      "type": "truefalse",
+      "lesson": "4.1",
+      "question": "Excel treats a blank cell as 0 in a comparison, so =IF(B2<20,\"Review\",\"OK\") flags blank cells as Review.",
+      "correct": true,
+      "explanation": "A blank is not skipped. Test for it first, for example with =IF(B2=\"\",\"\",...)."
+    },
+    {
+      "id": "4.a13",
+      "type": "mcq",
+      "lesson": "4.4",
+      "question": "A report shows #N/A in many rows. What should you do first?",
+      "options": [
+        "Format the errors in white",
+        "Wrap every lookup in IFERROR",
+        "Find out why those lookups do not match",
+        "Delete the rows"
+      ],
+      "correct": 2,
+      "explanation": "A lot of #N/A usually means spaces, text-numbers or missing items. Fix the cause first, then handle genuine misses with IFNA."
+    },
+    {
+      "id": "4.a14",
+      "type": "mcq",
+      "lesson": "4.3",
+      "question": "`=NOT(A1=\"Active\")` is equivalent to which of these?",
+      "options": [
+        "=A1<>\"Active\"",
+        "=A1=\"Active\"",
+        "=AND(A1,\"Active\")",
+        "=OR(A1,\"Active\")"
+      ],
+      "correct": 0,
+      "explanation": "NOT inverts a logical result, and <> is the not-equal operator, so both return TRUE when the status is anything but Active. The operator form is usually easier to read inside a longer condition."
+    },
+    {
+      "id": "4.a15",
+      "type": "mcq",
+      "lesson": "4.6",
+      "question": "Why wrap a date in TEXT() when joining it into a sentence?",
+      "options": [
+        "To make it bold",
+        "Because joining a date with & gives the serial number, not the date",
+        "To change the date",
+        "TEXT is not needed"
+      ],
+      "correct": 1,
+      "explanation": "`=\"Due \"&B2` returns 'Due 45200'. `=\"Due \"&TEXT(B2,\"dd-mmm-yyyy\")` returns 'Due 07-Oct-2024'. The & operator converts to raw text, and a date's raw text is its serial number."
+    }
+  ]
+}

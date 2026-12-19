@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
     "/api/payment/verify": ["./assets/fonts/**/*", "./public/brand/logo-skillsopan.png"],
     "/api/auth/record-registration": ["./assets/**/*"],
     "/learn/\\[module\\]/\\[lesson\\]": lessonFiles,
-    "/learn/8/project/\\[slug\\]": ["./content/projects/**/*", "./data/**/*", "./public/screenshots/**/*", "./public/files/**/*"],
+    "/learn/5/project/\\[slug\\]": ["./content/projects/**/*", "./data/**/*", "./public/screenshots/**/*", "./public/files/**/*"],
     "/learn/\\[module\\]/assessment": assessmentFiles,
     "/api/assessment/\\[module\\]": assessmentFiles,
     "/dashboard": assessmentFiles,

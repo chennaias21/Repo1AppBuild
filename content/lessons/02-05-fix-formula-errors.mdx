@@ -1,0 +1,219 @@
+---
+id: "2.5"
+module: 2
+lesson: 5
+slug: "fix-formula-errors"
+title: "Fix Formula Errors"
+shortTitle: "Fix Formula Errors"
+stage: "Beginner"
+durationMin: 10
+access: "free"
+objectives:
+  - "Read what each Excel error is telling you"
+  - "Find every error on a sheet at once"
+  - "Handle expected errors with IFERROR, and know when not to"
+keys: ["Ctrl+`", "F5"]
+datasets: ["Broken_Formulas"]
+functions: ["IFERROR", "IFNA"]
+excelVersion: "all"
+shotCount: 1
+prev: "2.4"
+next: "3.1"
+videoUrl: null
+---
+
+## Why this matters
+
+**Your win:** meet every common error on purpose, find them all in one step, and fix them calmly. Errors stop being scary once you can read them.
+
+## How it works
+
+An error is Excel telling you what went wrong:
+
+| Error | Usually means |
+|---|---|
+| `#DIV/0!` | Dividing by zero or by an empty cell |
+| `#N/A` | A lookup or `NA()` found nothing |
+| `#NAME?` | A function or name is mistyped, such as SUMM |
+| `#REF!` | A cell, row or column the formula used was deleted |
+| `#VALUE!` | The formula tried to calculate with text |
+
+**One error poisons a total** that uses it, so fix the source first. Use **IFERROR** to give an *expected* error a friendly result, such as `=IFERROR(C2/D2,0)`. But do not wrap everything blindly, because it hides real mistakes as well. **IFNA** hides only `#N/A`, which is safer for lookups.
+
+Press **Ctrl+`** (the key above Tab) to show every formula on the sheet instead of the results. It is the quickest way to spot a number someone typed over a formula.
+
+## Do it
+
+Expense claims with a count of trips and a per-claim average.
+
+| | A | B | C | D | E |
+|---|---|---|---|---|---|
+| **1** | ClaimID | EmpID | Amount | Trips | Per trip |
+| **2** | C001 | E1001 | 4500 | 3 | ? |
+| **3** | C002 | E1002 | 1200 | 0 | ? |
+| **4** | C003 | E1003 | 7800 | 2 | ? |
+
+1. In **E2** type `=C2/D2` and fill down. Row 3 returns `#DIV/0!`, because the trip count is 0.
+2. In **F2** type `=SUM(E2:E4)`. It returns `#DIV/0!` too. **One bad cell poisons the total.**
+3. Fix E2 with `=IFERROR(C2/D2,0)` and fill down. Row 3 shows 0 and the total works.
+
+<Shot id="4.4.2" alt="IFERROR returning 0 for a divide-by-zero row so the total works" />
+
+### Make every error on purpose
+
+4. On a blank sheet, type in A1 `=NA()`, in A2 `="text"*2`, in A3 `=1/0` and in A4 `=SUMM(1,2)`. You get `#N/A`, `#VALUE!`, `#DIV/0!` and `#NAME?`.
+5. Press <Kbd>F5</Kbd> → **Special** → **Formulas** → tick **Errors** only → OK. All four error cells are selected, and the Status Bar counts them.
+6. Click A2, then **Formulas → Evaluate Formula** and click **Evaluate** to watch `"text"*2` fail step by step.
+7. Press <Kbd>Ctrl</Kbd>+<Kbd>`</Kbd> to show every formula, and again to switch back.
+
+## Shortcuts
+
+<ShortcutTable>
+
+| Shortcut | What it does | When to use it | Example |
+|---|---|---|---|
+| `Ctrl` + `` ` `` | Shows every formula instead of results | Checking for numbers typed over a formula | Auditing a sheet before you send it |
+| `F5` → Special → Formulas → Errors | Selects every error cell at once | Finding all the errors on a big sheet | Before wrapping anything in IFERROR |
+| `F2` | Edits the active cell | Fixing a formula without double-clicking | Press F2 on the broken cell |
+
+</ShortcutTable>
+
+## Watch out
+
+<MistakeTable>
+
+| Mistake | What you see | Fix |
+|---|---|---|
+| **`IFERROR` on a lookup with a wrong column index** | Every row blank — looks like no matches exist | Use `IFNA` so structural errors stay visible |
+| Wrapping in `IFERROR` before diagnosing | The problem is hidden, not solved | `F5` → Special → Errors first |
+| `IFERROR(...,0)` in an average | The zeros drag the average down — 0 is data, blank isn't | `IFERROR(...,"")` if the value should be excluded |
+
+</MistakeTable>
+
+## Practice
+
+<Exercise id="2.5.e1">
+
+<Scenario>
+You inherited a small expense sheet with three broken formulas. Find and fix them.
+</Scenario>
+
+<Dataset name="Broken_Formulas" starter="starter/02-05-fix-formula-errors.xlsx">
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| **1** | Item | Amount | Trips | Per trip |
+| **2** | Taxi | 1200 | 3 | =B2/C2 |
+| **3** | Flight | 5400 | 0 | =B3/C3 |
+| **4** | Hotel | 8000 | 2 | =B4/C4 |
+| **5** | Parking | n/a | 4 | =B5/C5 |
+| **6** | | | | |
+| **7** | Total | =SUMM(B2:B5) | | |
+
+</Dataset>
+
+<Task>
+
+1. Select every error cell at once with **F5 → Special → Formulas → Errors**. How many are there?
+2. Fix the typo in **B7** so it totals the amounts. Then replace the text `n/a` in **B5** with `350`.
+3. Make **D3** show `0` instead of the error using `IFERROR`.
+
+</Task>
+
+<Expected>
+3 error cells (D3 `#DIV/0!`, D5 `#VALUE!`, B7 `#NAME?`) · after fixes: B7 = 14,950 and D5 = 87.5 · D3 = 0
+</Expected>
+
+<Solution>
+
+```
+B7: =SUM(B2:B5)
+B5: 350
+D3: =IFERROR(B3/C3,0)
+```
+
+</Solution>
+
+<Why>
+
+Each error had a different cause: a typo, text where a number should be, and a genuine zero. Only the third deserved IFERROR. Wrapping the other two would have hidden mistakes you wanted to find.
+
+</Why>
+
+</Exercise>
+
+## Quiz
+
+export const quiz = [
+  {
+    "id": "2.5.q1",
+    "type": "mcq",
+    "question": "What does #REF! usually mean?",
+    "options": [
+      "The file needs saving",
+      "A number is too large",
+      "A cell the formula referred to was deleted",
+      "The text is too long"
+    ],
+    "correct": 2,
+    "explanation": "Deleting a row, column or sheet that a formula uses breaks the reference. Press Ctrl+Z, or rebuild the formula."
+  },
+  {
+    "id": "2.5.q2",
+    "type": "mcq",
+    "question": "What does #NAME? usually mean?",
+    "options": [
+      "The cell is empty",
+      "A number is too small",
+      "Excel does not recognise a function or name, often a typing mistake",
+      "The sheet name is too long"
+    ],
+    "correct": 2,
+    "explanation": "Check the spelling of the function, such as SUMM instead of SUM, and any named ranges."
+  },
+  {
+    "id": "2.5.q3",
+    "type": "formula",
+    "question": "Build a formula that divides C2 by D2 and shows 0 if there is an error.",
+    "tokens": [
+      "0",
+      "/",
+      ")",
+      "/",
+      "D2,",
+      "C2",
+      "IFERROR(",
+      "IFNA("
+    ],
+    "accept": [
+      "=IFERROR(C2/D2,0)"
+    ],
+    "explanation": "IFERROR returns the value you choose when the formula inside it gives an error, such as #DIV/0!."
+  },
+  {
+    "id": "2.5.q4",
+    "type": "mcq",
+    "question": "Why can =IFERROR(VLOOKUP(...),\"\") be risky?",
+    "options": [
+      "It only works on numbers",
+      "It deletes the lookup table",
+      "It hides every kind of error, including real mistakes",
+      "It makes the file slower"
+    ],
+    "correct": 2,
+    "explanation": "A blank hides a missing match, but it also hides a wrong range or a typo. Use IFNA when you only expect #N/A."
+  },
+  {
+    "id": "2.5.q5",
+    "type": "mcq",
+    "question": "Which shortcut shows all the formulas on a sheet instead of their results?",
+    "options": [
+      "F9",
+      "Ctrl+Shift+F",
+      "Ctrl+` (the key above Tab)",
+      "Ctrl+F"
+    ],
+    "correct": 2,
+    "explanation": "Press it once to see every formula and again to switch back. It quickly shows typed-over values that should be formulas."
+  }
+];

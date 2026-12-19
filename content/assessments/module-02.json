@@ -1,12 +1,12 @@
 {
   "id": "assessment.02",
   "module": 2,
-  "title": "Module 2 assessment",
-  "subtitle": "Workbooks, Data Entry & Formatting",
-  "description": "Fifteen questions across the whole of Module 2. Every question explains its answer, right or wrong.",
-  "questionCount": 15,
+  "title": "Module 2 checkpoint",
+  "subtitle": "Formulas That Work",
+  "description": "10 questions across Module 2. Every question explains its answer, right or wrong. You can retake it as often as you like and carry on whatever your score.",
+  "questionCount": 10,
   "passMark": 70,
-  "passRequires": 11,
+  "passRequires": 7,
   "retakes": "unlimited",
   "shuffleQuestions": true,
   "shuffleOptions": false,
@@ -14,189 +14,146 @@
   "questions": [
     {
       "id": "2.a1",
-      "type": "mcq",
-      "lesson": "2.2",
-      "question": "You type `07-10` into a cell and Excel shows `07-Oct`. What happened?",
-      "options": [
-        "Excel corrupted the entry",
-        "Excel stored the text '07-10'",
-        "Excel read it as a date and stored a serial number",
-        "Excel rounded it"
-      ],
-      "correct": 2,
-      "explanation": "Excel recognises anything that looks like a date and converts it to a serial number counting days from 1 Jan 1900. The cell now holds a number, not your text - which is why 07-10 can come back as 7 October when you meant product code 07-10. Format the column as Text first."
+      "type": "truefalse",
+      "question": "=B2+C2/2 and =(B2+C2)/2 give the same result.",
+      "correct": false,
+      "explanation": "In the first formula only C2 is divided by 2. The brackets in the second formula make Excel add first, so it gives the average of the two cells.",
+      "lesson": "2.1"
     },
     {
       "id": "2.a2",
-      "type": "truefalse",
-      "lesson": "2.4",
-      "question": "Changing a cell's number format changes the value stored underneath.",
-      "correct": false,
-      "explanation": "Formatting changes only what you see. A cell showing 4 may hold 3.6 - and SUM adds the 3.6, not the 4, which is why a formatted column can appear not to add up. ROUND changes the value; formatting never does."
+      "type": "mcq",
+      "question": "Blank cells in C2:C100 mean the employee had no training. Which formula averages the hours across ALL employees, counting blanks as zero?",
+      "options": [
+        "=AVERAGE(C2:C100)",
+        "=COUNT(C2:C100)/ROWS(C2:C100)",
+        "=SUM(C2:C100)/COUNT(C2:C100)",
+        "=SUM(C2:C100)/ROWS(C2:C100)"
+      ],
+      "correct": 3,
+      "explanation": "AVERAGE ignores blank cells, so it averages only the people who attended. Dividing the total by ROWS divides by everyone.",
+      "lesson": "2.1"
     },
     {
       "id": "2.a3",
       "type": "mcq",
-      "lesson": "2.5",
-      "question": "Why do experienced users avoid Merge & Center?",
+      "question": "What does the $ sign in $C$1 do?",
       "options": [
-        "It looks dated",
-        "It increases file size",
-        "It cannot be undone",
-        "It breaks sorting, filtering and many formulas"
+        "Makes the cell read-only",
+        "Adds the cell to a total",
+        "Turns the number into currency",
+        "Locks the reference so it does not change when you copy the formula"
       ],
       "correct": 3,
-      "explanation": "A merged cell is one cell pretending to be several, so Excel refuses to sort or filter across it and references behave oddly. Center Across Selection, under Format Cells > Alignment, looks identical and breaks nothing."
+      "explanation": "$C$1 always points to C1 wherever you copy it. Press F4 while editing a reference to add or remove the $ signs.",
+      "lesson": "2.2"
     },
     {
       "id": "2.a4",
       "type": "mcq",
-      "lesson": "2.3",
-      "question": "A1 contains `Jan`. You drag its fill handle down four cells. What appears in A3?",
+      "question": "The formula =B2*$H$1 is copied from row 2 down to row 5. What does it become?",
       "options": [
-        "Jan",
-        "Feb",
-        "Jan3",
-        "Mar"
+        "=B2*$H$1",
+        "=B5*$H$4",
+        "=B5*$H$1",
+        "=B5*H5"
       ],
-      "correct": 3,
-      "explanation": "AutoFill recognises built-in lists - months, weekdays - and continues the series rather than copying. You can add your own under File > Options > Advanced > Edit Custom Lists, which is how to make a department or branch order fill automatically."
+      "correct": 2,
+      "explanation": "The row of B moves with the copy, but $H$1 is locked, so it never moves.",
+      "lesson": "2.2"
     },
     {
       "id": "2.a5",
       "type": "mcq",
-      "lesson": "2.3",
-      "question": "You type 1 in A1 and 2 in A2, select both, then drag down. What does A5 contain?",
+      "question": "Which function totals the CTC for the Sales department only?",
       "options": [
-        "5",
-        "2",
-        "1",
-        "4"
+        "SUMIF",
+        "SUM",
+        "COUNTIF",
+        "MAXIFS"
       ],
       "correct": 0,
-      "explanation": "Two cells establish the step, so Excel continues 3, 4, 5. With one cell selected it would simply copy. This is also how to build any arithmetic series - 5, 10 gives you fifteens and twenties."
+      "explanation": "SUMIF adds up the numbers in rows that meet a condition. Use SUMIFS when you have more than one condition.",
+      "lesson": "2.3"
     },
     {
       "id": "2.a6",
-      "type": "scenario",
-      "lesson": "2.6",
-      "question": "Your report prints across nine pages and column headers appear only on page one. What do you set?",
-      "options": [
-        "Print Area",
-        "Rows to repeat at top, under Page Setup > Sheet",
-        "Freeze Panes",
-        "A larger paper size"
-      ],
-      "correct": 1,
-      "explanation": "Freeze Panes is a screen feature and has no effect on print. Page Setup > Sheet > Rows to repeat at top prints the header row on every page - the difference between a report people can read and one they put down."
+      "type": "truefalse",
+      "question": "In SUMIF, the range that is tested and the range that is added up must be the same size.",
+      "correct": true,
+      "explanation": "Excel pairs the cells row by row, so both ranges need the same number of rows.",
+      "lesson": "2.3"
     },
     {
       "id": "2.a7",
-      "type": "truefalse",
-      "lesson": "2.1",
-      "question": "Deleting a worksheet can be undone with Ctrl+Z.",
-      "correct": false,
-      "explanation": "Sheet deletion is one of the few actions Excel cannot undo - it clears the undo stack entirely. Right-click > Move or Copy to a backup workbook before deleting anything you might want back."
+      "type": "formula",
+      "question": "Days present are in C2. Build a formula that shows \"Full\" for 24 days or more, otherwise \"Short\".",
+      "tokens": [
+        "C2",
+        ">=",
+        "24,",
+        "IFS(",
+        "IF(",
+        "<",
+        "\"Short\"",
+        "\"Full\",",
+        ")"
+      ],
+      "accept": [
+        "=IF(C2>=24,\"Full\",\"Short\")"
+      ],
+      "explanation": "IF has three parts: the test, the result if it is true, and the result if it is false.",
+      "lesson": "2.4"
     },
     {
       "id": "2.a8",
-      "type": "decision",
-      "lesson": "2.4",
-      "question": "A column of amounts must show as 1,250 and also feed a SUM. Custom number format, or TEXT()?",
-      "options": [
-        "Either works identically",
-        "TEXT() - it gives exact control over the display",
-        "Custom number format - the cell keeps a real number",
-        "Type the comma in manually"
+      "type": "formula",
+      "question": "Build a formula that returns TRUE when B2 is between 1,000 and 5,000, including both.",
+      "tokens": [
+        "OR(",
+        "5000",
+        "1000,",
+        ")",
+        "B2",
+        "B2",
+        "AND(",
+        ">=",
+        "<=",
+        "<"
       ],
-      "correct": 2,
-      "explanation": "TEXT() returns text, and text does not add up - SUM would return 0. Format the cell when the value must stay numeric; reserve TEXT() for joining a number into a sentence, where text is what you actually want."
+      "accept": [
+        "=AND(B2>=1000,B2<=5000)"
+      ],
+      "explanation": "AND checks both conditions at once. Both must be true for the result to be TRUE.",
+      "lesson": "2.4"
     },
     {
       "id": "2.a9",
       "type": "mcq",
-      "lesson": "2.2",
-      "question": "A column of numbers imported from a system is left-aligned by default and will not SUM. What is the most likely cause?",
+      "question": "What does #NAME? usually mean?",
       "options": [
-        "The column is too narrow",
-        "They need rounding",
-        "The sheet is protected",
-        "They are stored as text, not numbers"
+        "The cell is empty",
+        "A number is too small",
+        "Excel does not recognise a function or name, often a typing mistake",
+        "The sheet name is too long"
       ],
-      "correct": 3,
-      "explanation": "Excel right-aligns numbers and left-aligns text by default, so alignment is a free diagnostic. ISNUMBER confirms it, and Text to Columns with Finish is the quickest bulk fix."
+      "correct": 2,
+      "explanation": "Check the spelling of the function, such as SUMM instead of SUM, and any named ranges.",
+      "lesson": "2.5"
     },
     {
       "id": "2.a10",
       "type": "mcq",
-      "lesson": "2.4",
-      "question": "How can you show negative numbers in red inside brackets?",
+      "question": "Which shortcut shows all the formulas on a sheet instead of their results?",
       "options": [
-        "Colour each cell by hand",
-        "Apply a custom number format such as #,##0;[Red](#,##0)",
-        "Use the Currency format only",
-        "Use the Accounting format only"
-      ],
-      "correct": 1,
-      "explanation": "A custom format has sections for positive and negative numbers. The stored values do not change."
-    },
-    {
-      "id": "2.a11",
-      "type": "truefalse",
-      "lesson": "2.3",
-      "question": "To put the same entry into every selected cell at once, you type it and press Enter.",
-      "correct": false,
-      "explanation": "Enter commits to one cell and moves on; Ctrl+Enter is the one that fills the whole selection. Select the range, type once, press Ctrl+Enter - the entry lands in all of them, with formula references adjusting per cell. It is the fastest way to fill a filtered or scattered selection where dragging will not work."
-    },
-    {
-      "id": "2.a12",
-      "type": "mcq",
-      "lesson": "2.5",
-      "question": "A sheet uses eight colours, four fonts and three border styles, and the key numbers are hard to see. What is the fix?",
-      "options": [
-        "Add more colour to the key figures",
-        "Merge the headers",
-        "Increase the font size everywhere",
-        "Remove formatting until only meaningful emphasis is left"
-      ],
-      "correct": 3,
-      "explanation": "Formatting should guide the reader. When everything is highlighted, nothing stands out."
-    },
-    {
-      "id": "2.a13",
-      "type": "mcq",
-      "lesson": "2.6",
-      "question": "Your report is one column too wide for the page. Which Page Setup option fixes it without shrinking everything?",
-      "options": [
-        "Fit to 1 page wide by 1 tall",
-        "Reduce the font to 6pt",
-        "Fit to 1 page wide, leaving the height automatic",
-        "Switch to A3"
+        "F9",
+        "Ctrl+Shift+F",
+        "Ctrl+` (the key above Tab)",
+        "Ctrl+F"
       ],
       "correct": 2,
-      "explanation": "Setting width to 1 page and leaving height blank keeps the scale readable and lets the report run to as many pages as it needs. Forcing 1 by 1 on a long report shrinks it to the point of uselessness."
-    },
-    {
-      "id": "2.a14",
-      "type": "mcq",
-      "lesson": "2.1",
-      "question": "What does right-clicking a sheet tab and choosing Move or Copy with 'Create a copy' ticked do?",
-      "options": [
-        "Moves the sheet",
-        "Creates a link to the sheet",
-        "Copies only the values",
-        "Duplicates the sheet, including its formulas and formatting"
-      ],
-      "correct": 3,
-      "explanation": "It duplicates everything, and formulas pointing within the sheet re-point to the copy. It is the safe way to experiment - work on the duplicate and the original is untouched if you are wrong."
-    },
-    {
-      "id": "2.a15",
-      "type": "truefalse",
-      "lesson": "2.2",
-      "question": "A date and a time can be stored in the same cell as one number.",
-      "correct": true,
-      "explanation": "The whole number is the day and the decimal is the fraction of a day, so 45200.75 is a date at 6pm. That is why you can subtract one timestamp from another and get a sensible duration."
+      "explanation": "Press it once to see every formula and again to switch back. It quickly shows typed-over values that should be formulas.",
+      "lesson": "2.5"
     }
   ]
 }

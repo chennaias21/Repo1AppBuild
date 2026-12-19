@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 
 /** The rule for earning the certificate. Change it here and every page follows. */
 export const CERT_RULE = {
-  finalAssessmentModule: 8,
+  finalAssessmentModule: 5,
   finalAssessmentMinPercent: 75,
 };
 
@@ -41,7 +41,7 @@ export async function getRequirements(userId: string): Promise<{ eligible: boole
       done: best >= needed,
       detail: best ? `Best so far ${best}/${total}, need ${needed}` : `Need ${needed} of ${total} correct`,
     },
-    { label: "Finish the capstone projects", done: projectsDone === projects.length, detail: `${projectsDone} of ${projects.length}` },
+    { label: "Finish the capstone project", done: projectsDone === projects.length, detail: `${projectsDone} of ${projects.length}` },
   ];
   return { eligible: items.every((i) => i.done), items };
 }
