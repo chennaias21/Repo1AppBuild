@@ -5,6 +5,7 @@ import { TIERS, effectivePricePaise, formatRupees } from "@/lib/tiers";
 import { FAQ } from "@/lib/faq";
 import { BUSINESS } from "@/lib/business";
 import { Staircase } from "@/components/lesson/journey";
+import TrailerVideo from "@/components/TrailerVideo";
 import FounderNote from "@/components/FounderNote";
 
 const STAGE_COPY: Record<string, string> = {
@@ -54,6 +55,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <TrailerVideo />
 
       {/* Facts: only numbers that are true of the course as built */}
       <section aria-label="The course at a glance" className="border-b border-line">
