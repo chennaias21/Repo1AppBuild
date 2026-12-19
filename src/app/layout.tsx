@@ -6,6 +6,7 @@ import "@fontsource/poppins/700.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/600.css";
 import "./globals.css";
+import AuthHashRedirect from "@/components/AuthHashRedirect";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
       <body className="flex min-h-screen flex-col antialiased">
+        <AuthHashRedirect />
         <Header />
         <main id="main" className="flex-1">
           {children}
