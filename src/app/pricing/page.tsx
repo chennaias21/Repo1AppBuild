@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Pricing" };
 
 const INCLUDED = [
   `All ${COURSE.totalLessons} lessons with practice files`,
-  "Quizzes in every lesson and a 15-question assessment for each module",
+  "Quizzes in every lesson and a checkpoint at the end of each module",
   "A capstone project with a step-by-step solution",
   "A certificate when you complete the course",
   "Email support",
@@ -59,7 +59,7 @@ export default async function PricingPage() {
       <section className="mx-auto mt-14 max-w-2xl rounded-2xl border border-line bg-tint p-7 text-center">
         <h2 className="text-xl font-bold text-heading">Try before you buy</h2>
         <p className="mt-2">
-          The first 12 lessons are free, with no sign-up needed, so you can see exactly what you are getting. Payments are processed securely by Razorpay (UPI, cards, net banking).
+          The first 10 lessons are free, with no sign-up needed, so you can see exactly what you are getting. Payments are processed securely by Razorpay (UPI, cards, net banking).
           Questions about a payment? Write to {BUSINESS.supportEmail}. See our <Link href="/refund-policy" className="font-semibold text-link underline">refund policy</Link>.
         </p>
       </section>

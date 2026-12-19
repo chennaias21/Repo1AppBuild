@@ -10,7 +10,7 @@ import AssessmentRunner from "@/components/AssessmentRunner";
 export async function generateMetadata({ params }: { params: Promise<{ module: string }> }): Promise<Metadata> {
   const { module: m } = await params;
   const mod = MODULES.find((x) => x.number === Number(m));
-  return { title: mod ? `Module ${mod.number} assessment` : "Assessment not found" };
+  return { title: mod ? `Module ${mod.number} checkpoint` : "Assessment not found" };
 }
 
 function shuffled<T>(items: T[]): T[] {
@@ -53,7 +53,7 @@ export default async function AssessmentPage({ params }: { params: Promise<{ mod
       <div className="mt-8">
         {locked ? (
           <Paywall objectives={[]}>
-            <p className="mt-4">The Module {mod.number} assessment is part of the full course.</p>
+            <p className="mt-4">The Module {mod.number} checkpoint is part of the full course.</p>
             <Link href="/pricing" className="mt-5 inline-flex rounded-xl bg-cta px-6 py-3 font-semibold text-cta-ink hover:brightness-110">Get the full course</Link>
           </Paywall>
         ) : (

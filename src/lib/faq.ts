@@ -8,7 +8,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Can I try before I pay?",
-    a: "Yes. Modules 1 and 2 (12 lessons) are free to read with no sign-up. Sign in free if you want your progress saved and your quiz scores recorded.",
+    a: "Yes. Modules 1 and 2 (10 lessons) are free to read with no sign-up. Sign in free if you want your progress saved and your quiz scores recorded.",
   },
   {
     q: "Which version of Excel do I need?",

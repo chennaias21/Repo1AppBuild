@@ -37,7 +37,7 @@ export async function getRequirements(userId: string): Promise<{ eligible: boole
   const items: Requirement[] = [
     { label: "Complete every lesson", done: lessonsDone === ALL_LESSONS.length, detail: `${lessonsDone} of ${ALL_LESSONS.length}` },
     {
-      label: `Pass the Module ${CERT_RULE.finalAssessmentModule} assessment with ${CERT_RULE.finalAssessmentMinPercent}% or more`,
+      label: `Pass the Module ${CERT_RULE.finalAssessmentModule} checkpoint with ${CERT_RULE.finalAssessmentMinPercent}% or more`,
       done: best >= needed,
       detail: best ? `Best so far ${best}/${total}, need ${needed}` : `Need ${needed} of ${total} correct`,
     },

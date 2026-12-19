@@ -63,7 +63,7 @@ function Contents({ modules, currentId, onNavigate }: { modules: SidebarModule[]
                     className="flex items-start gap-2.5 px-3.5 py-2 text-sm font-semibold text-link hover:bg-tint"
                   >
                     <span className="mt-0.5 w-5 shrink-0 text-center" aria-hidden="true">{m.assessment.locked ? "🔒" : "✎"}</span>
-                    <span>Module {m.number} assessment{m.assessment.locked && <span className="sr-only"> (locked)</span>}</span>
+                    <span>Module {m.number} checkpoint{m.assessment.locked && <span className="sr-only"> (locked)</span>}</span>
                   </Link>
                 </li>
               )}

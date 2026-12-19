@@ -15,7 +15,7 @@ export default function RefundPolicyPage() {
         {
           heading: "1. Try before you buy",
           paragraphs: [
-            "The first 12 lessons are free, with no payment or card details needed. Please work through them first, so you know exactly what you are buying.",
+            "The first 10 lessons are free, with no payment or card details needed. Please work through them first, so you know exactly what you are buying.",
           ],
         },
         {

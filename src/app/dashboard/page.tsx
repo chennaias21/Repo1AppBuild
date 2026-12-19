@@ -95,7 +95,7 @@ export default async function DashboardPage() {
 
       <section className="mt-10" aria-labelledby="modules-h">
         <h2 id="modules-h" className="text-xl font-bold text-heading">Your modules</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {MODULES.map((m) => {
             const done = m.lessons.filter((l) => completed.has(l.id)).length;
             const firstOpen = m.lessons.find((l) => open({ ...l, module: m }) && !completed.has(l.id)) ?? m.lessons[0];
