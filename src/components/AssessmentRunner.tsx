@@ -124,6 +124,7 @@ export default function AssessmentRunner({
                 {outcome.passed ? "Continue →" : "Carry on, and come back later →"}
               </Link>
             )}
+            {signedIn && <Link href="/dashboard" className="rounded-xl border-2 border-primary px-5 py-2.5 font-semibold text-primary hover:bg-tint">See my progress</Link>}
           </div>
           {missedLessons.length > 0 && (
             <p className="mt-4 text-sm">

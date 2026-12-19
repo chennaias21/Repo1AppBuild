@@ -39,7 +39,7 @@ export default function ProjectComplete({ projectId, initial }: { projectId: str
         {done ? "✓ Project complete (undo)" : "Mark project complete"}
       </button>
       <p className="text-sm text-muted" role="status">
-        {error ? "Couldn't save just now. Please try again." : done ? <>Counted toward your <Link href="/certificate" className="font-semibold text-link underline">certificate</Link>.</> : "Tick this when you have finished and checked your work."}
+        {error ? "Couldn't save just now. Please try again." : done ? <>Counted toward your <Link href="/certificate" className="font-semibold text-link underline">certificate</Link>. <Link href="/dashboard" className="font-semibold text-link underline">See my progress</Link>.</> : "Tick this when you have finished and checked your work."}
       </p>
     </div>
   );

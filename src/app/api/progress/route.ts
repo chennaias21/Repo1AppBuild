@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { findLessonById, findProjectById } from "@/lib/curriculum";
+import { ALL_LESSONS, findLessonById, findProjectById } from "@/lib/curriculum";
 import { getEntitlement } from "@/lib/access";
 
 /** Marks a lesson complete or not for the signed-in learner. RLS limits writes to their own rows. */
@@ -33,5 +33,16 @@ export async function POST(request: Request) {
   );
 
   if (error) return NextResponse.json({ error: "Could not save" }, { status: 500 });
-  return NextResponse.json({ ok: true });
+  // Tell the page how far along the learner is, so it can show "7 of 22 done" right after completing.
+  let doneCount: number | null = null;
+  const { data: rows } = await supabase
+    .from("progress")
+    .select("lesson_id")
+    .eq("user_id", entitlement.userId)
+    .eq("completed", true);
+  if (rows) {
+    const ids = new Set(ALL_LESSONS.map((l) => l.id));
+    doneCount = rows.filter((r) => ids.has(r.lesson_id as string)).length;
+  }
+  return NextResponse.json({ ok: true, doneCount, total: ALL_LESSONS.length });
 }

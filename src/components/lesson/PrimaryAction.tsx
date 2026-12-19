@@ -24,6 +24,7 @@ export default function PrimaryAction({ lessonId, initialCompleted, signedIn, ne
   const [busy, setBusy] = useState(false);
   const [needLogin, setNeedLogin] = useState(false);
   const [error, setError] = useState(false);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
 
   useEffect(() => {
     const practice = document.getElementById("practice");
@@ -62,7 +63,11 @@ export default function PrimaryAction({ lessonId, initialCompleted, signedIn, ne
       });
       if (res.status === 401) setNeedLogin(true);
       else if (!res.ok) setError(true);
-      else setCompleted(!completed);
+      else {
+        setCompleted(!completed);
+        const data = await res.json().catch(() => null);
+        if (data && typeof data.doneCount === "number") setProgress({ done: data.doneCount, total: data.total });
+      }
     } catch {
       setError(true);
     } finally {
@@ -80,7 +85,7 @@ export default function PrimaryAction({ lessonId, initialCompleted, signedIn, ne
       </Link>
     );
   } else if (completed) {
-    action = <span className={`${base} bg-teal`}>Course complete 🎉</span>;
+    action = <Link href="/dashboard" className={`${base} bg-teal`}>Course complete 🎉 View my progress</Link>;
   } else if (phase === "learn") {
     action = (
       <a href="#practice" className={`${base} bg-cta`}>Start the exercise ↓</a>
@@ -111,7 +116,11 @@ export default function PrimaryAction({ lessonId, initialCompleted, signedIn, ne
           ) : error ? (
             "Couldn't save just now. Please try again."
           ) : completed ? (
-            "Lesson complete. Nice work."
+            <>
+              Lesson complete. Nice work.
+              {progress ? ` ${progress.done} of ${progress.total} lessons done (${Math.round((progress.done / progress.total) * 100)}%).` : ""}{" "}
+              {signedIn && <Link href="/dashboard" className="font-semibold text-link underline">See my progress</Link>}
+            </>
           ) : signedIn ? (
             "Your progress is saved to your account."
           ) : (
@@ -123,6 +132,9 @@ export default function PrimaryAction({ lessonId, initialCompleted, signedIn, ne
             <button type="button" onClick={toggleComplete} disabled={busy} className="text-sm text-muted underline">
               Undo
             </button>
+          )}
+          {signedIn && !completed && (
+            <Link href="/dashboard" className="hidden text-sm font-semibold text-link underline sm:inline">My dashboard</Link>
           )}
           {action}
         </div>

@@ -48,6 +48,11 @@ function LoginForm() {
   }
 
   function done() {
+    try {
+      localStorage.setItem("skillsopan:signed-in-hint", "1");
+    } catch {
+      // Not important.
+    }
     window.dispatchEvent(new Event(AUTH_CHANGED));
     router.push(next);
     router.refresh();
