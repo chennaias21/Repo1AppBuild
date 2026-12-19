@@ -230,36 +230,42 @@ Step 9: F5 → Special → Formulas → tick only Errors → OK
 
 export const quiz = [
   {
-    id: "3.7.q1",
-    type: "mcq",
-    question: "You press Ctrl+` on an inherited workbook. What are you looking for?",
-    options: [
+    "id": "3.7.q1",
+    "type": "mcq",
+    "question": "You press Ctrl+` on an inherited workbook. What are you looking for?",
+    "options": [
       "Cells with the most complex formulas",
       "Cells in a formula column that have no = sign",
       "Cells with absolute references",
       "Cells referencing other worksheets"
     ],
-    correct: 1,
-    explanation: "A cell in a formula column holding a typed value is where someone \"corrected\" a figure by hand, and it has never updated since. It's invisible in normal view — the number looks entirely plausible — and unmistakable in Show Formulas. F5 → Special → Constants finds the same thing systematically, which is worth running on every formula column before a monthly filing."
+    "correct": 1,
+    "explanation": "A cell in a formula column holding a typed value is where someone \"corrected\" a figure by hand, and it has never updated since. It's invisible in normal view — the number looks entirely plausible — and unmistakable in Show Formulas. F5 → Special → Constants finds the same thing systematically, which is worth running on every formula column before a monthly filing."
   },
   {
-    id: "3.7.q2",
-    type: "scenario",
-    question: "A payroll figure doesn't match 12% of the employee's basic. The formula looks correct, the rate cell is correct, and recalculating changes nothing. What's the likely cause?",
-    options: [
+    "id": "3.7.q2",
+    "type": "scenario",
+    "question": "A payroll figure doesn't match 12% of the employee's basic. The formula looks correct, the rate cell is correct, and recalculating changes nothing. What's the likely cause?",
+    "options": [
       "The workbook is in Manual calculation mode",
       "That cell holds a typed value rather than the formula, so it never updates",
       "The rate cell needs absolute references",
       "The basic salary is stored as text"
     ],
-    correct: 1,
-    explanation: "If the formula you're reading is correct, you may not be reading the cell that's wrong — a typed value in a formula column looks identical to a calculated one. Ctrl+` reveals it in a second. Manual calculation mode would affect every formula rather than one, and a text basic would produce #VALUE! rather than a plausible figure."
+    "correct": 1,
+    "explanation": "If the formula you're reading is correct, you may not be reading the cell that's wrong — a typed value in a formula column looks identical to a calculated one. Ctrl+` reveals it in a second. Manual calculation mode would affect every formula rather than one, and a text basic would produce #VALUE! rather than a plausible figure."
   },
   {
-    id: "3.7.q3",
-    type: "formula",
-    question: "You've used F9 to evaluate part of a formula and can see the result. Which key restores the formula, and what happens if you press the other one?",
-    accept: ["Esc restores it; Enter bakes the value in permanently", "Press Esc. Enter would replace the fragment with a literal value.", "Esc — Enter commits the evaluated fragment as a hard-coded value"],
-    explanation: "Esc restores the formula intact. Enter commits the evaluated fragment as a literal value, permanently replacing that part of your logic — so the cell shows the right answer today and never updates again. That's the same silent staleness this lesson exists to detect, which makes it a particularly easy mistake to make while auditing."
+    "id": "3.7.q3",
+    "type": "mcq",
+    "question": "You've used F9 to evaluate part of a formula and can see the result. Which key restores the formula, and what happens if you press Enter instead?",
+    "options": [
+      "Enter restores it; Esc replaces that part with a fixed value",
+      "Esc restores it; Enter recalculates the whole workbook",
+      "Ctrl+Z restores it; Enter does nothing",
+      "Esc restores it; Enter replaces that part of the formula with a fixed value"
+    ],
+    "correct": 3,
+    "explanation": "Esc restores the formula intact. Enter commits the evaluated fragment as a literal value, permanently replacing that part of your logic — so the cell shows the right answer today and never updates again. That's the same silent staleness this lesson exists to detect, which makes it a particularly easy mistake to make while auditing."
   }
-]
+];

@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { isCorrect, type QuizQuestion } from "@/lib/quiz";
+import { answerLabel, correctLabel, isCorrect, looksLikeCode, type QuizQuestion } from "@/lib/quiz";
 import { useQuizData } from "@/components/lesson/QuizContext";
+import FormulaBuilder from "@/components/lesson/FormulaBuilder";
 
 type Answer = string | number | boolean | null;
 
 const TYPE_LABEL: Record<QuizQuestion["type"], string> = {
   mcq: "Multiple choice",
   truefalse: "True or false",
-  formula: "Write the formula",
+  formula: "Build the formula",
   scenario: "Workplace scenario",
   decision: "Which is better here?",
 };
@@ -84,6 +85,9 @@ export default function Quiz({ questions: given, lessonId: givenId }: { question
 
   if (done) {
     const pct = Math.round((score / questions.length) * 100);
+    const entries = questions.map((qq, i) => ({ qq, i }));
+    const wrong = entries.filter(({ i }) => !results[i]);
+    const right = entries.filter(({ i }) => results[i]);
     return (
       <section className={frame} aria-label="Quiz result">
         <p className="text-xs font-bold uppercase tracking-wider text-muted">Quiz result</p>
@@ -94,30 +98,71 @@ export default function Quiz({ questions: given, lessonId: givenId }: { question
         <p className="mt-2 text-muted">
           {score === questions.length
             ? "Every answer correct. You can move on with confidence."
-            : "Read the explanations below, then retake it whenever you like."}
+            : "Check the answers you missed below, then retake the quiz whenever you like. A full score is always possible."}
         </p>
-        <ol className="mt-5 space-y-3">
-          {questions.map((qq, i) => (
-            <li key={qq.id ?? i} className="rounded-xl border border-line px-4 py-3 text-[0.95rem]">
-              <p className="font-semibold">
-                <span className={results[i] ? "text-success" : "text-danger"} aria-hidden="true">
-                  {results[i] ? "✓" : "✕"}{" "}
-                </span>
-                <span className="sr-only">{results[i] ? "Correct: " : "Incorrect: "}</span>
-                {qq.question}
-              </p>
-              <p className="mt-1 text-muted">{qq.explanation}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-5 flex flex-wrap items-center gap-4">
+        {wrong.length > 0 && (
+          <>
+            <h3 className="mt-6 text-sm font-bold uppercase tracking-wider text-danger">
+              Where you went wrong ({wrong.length})
+            </h3>
+            <ol className="mt-3 space-y-3">
+              {wrong.map(({ qq, i }) => (
+                <li key={qq.id ?? i} className="rounded-xl border border-danger/40 bg-danger-tint px-4 py-3 text-[0.95rem]">
+                  <p className="font-semibold">
+                    <span className="text-danger" aria-hidden="true">✕ </span>
+                    <span className="sr-only">Incorrect: </span>
+                    Question {i + 1}. {qq.question}
+                  </p>
+                  <p className="mt-2 text-sm">
+                    <span className="font-semibold text-danger">Your answer: </span>
+                    <span className={looksLikeCode(answerLabel(qq, answers[i])) || qq.type === "formula" ? "font-mono [overflow-wrap:anywhere]" : ""}>
+                      {answerLabel(qq, answers[i])}
+                    </span>
+                  </p>
+                  <p className="mt-1 text-sm">
+                    <span className="font-semibold text-success">Correct answer: </span>
+                    <span className={looksLikeCode(correctLabel(qq)) || qq.type === "formula" ? "font-mono [overflow-wrap:anywhere]" : ""}>
+                      {correctLabel(qq)}
+                    </span>
+                  </p>
+                  <p className="mt-2 text-muted">{qq.explanation}</p>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+        {right.length > 0 && (
+          <details className="mt-5 rounded-xl border border-line px-4 py-2" open={wrong.length === 0}>
+            <summary className="cursor-pointer py-1.5 text-sm font-bold uppercase tracking-wider text-success">
+              What you got right ({right.length})
+            </summary>
+            <ol className="mt-2 space-y-3 pb-2">
+              {right.map(({ qq, i }) => (
+                <li key={qq.id ?? i} className="text-[0.95rem]">
+                  <p className="font-semibold">
+                    <span className="text-success" aria-hidden="true">✓ </span>
+                    <span className="sr-only">Correct: </span>
+                    {qq.question}
+                  </p>
+                  <p className="mt-1 text-muted">{qq.explanation}</p>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+        <div className="mt-6 flex flex-wrap items-center gap-4">
           <button
             type="button"
             onClick={retake}
-            className="rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-ink hover:brightness-110"
+            className="rounded-lg border-2 border-primary px-5 py-2.5 font-semibold text-primary hover:bg-tint"
           >
             Retake quiz
           </button>
+          {ctx.nextHref && (
+            <Link href={ctx.nextHref} className="rounded-xl bg-cta px-5 py-2.5 font-semibold text-cta-ink hover:brightness-110">
+              Next{ctx.nextTitle ? `: ${ctx.nextTitle}` : " lesson"} →
+            </Link>
+          )}
           {saved === "saved" && <span className="text-sm text-success">Score saved to your progress.</span>}
           {saved === "anon" && (
             <span className="text-sm text-muted">
@@ -165,7 +210,27 @@ export default function Quiz({ questions: given, lessonId: givenId }: { question
 
       <h3 className="mt-3 text-lg font-semibold leading-snug">{q.question}</h3>
 
-      {q.type === "formula" ? (
+      {q.type === "formula" && q.tokens?.length ? (
+        <div>
+          <FormulaBuilder
+            key={index}
+            tokens={q.tokens}
+            disabled={checked}
+            result={checked ? (isCorrect(q, current) ? "right" : "wrong") : null}
+            onChange={setDraft}
+          />
+          {!checked && (
+            <button
+              type="button"
+              disabled={!draft}
+              onClick={() => submit(draft)}
+              className="mt-4 rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-ink hover:brightness-110 disabled:opacity-50"
+            >
+              Check answer
+            </button>
+          )}
+        </div>
+      ) : q.type === "formula" ? (
         <form
           className="mt-4"
           onSubmit={(e) => {
@@ -199,7 +264,7 @@ export default function Quiz({ questions: given, lessonId: givenId }: { question
               type="button"
               disabled={checked}
               onClick={() => submit(o.value)}
-              className={`rounded-xl border-2 px-4 py-3 text-left text-[0.97rem] transition-colors ${optionStyle(o.value)}`}
+              className={`rounded-xl border-2 px-4 py-3 text-left text-[0.97rem] transition-colors ${looksLikeCode(o.label) ? "font-mono text-[0.9rem] [overflow-wrap:anywhere]" : ""} ${optionStyle(o.value)}`}
             >
               {o.label}
               {checked && o.value === q.correct && <span className="sr-only"> (correct answer)</span>}
@@ -216,8 +281,11 @@ export default function Quiz({ questions: given, lessonId: givenId }: { question
           className={`mt-4 rounded-xl border px-5 py-4 outline-none ${right ? "border-success/50 bg-success-tint" : "border-danger/40 bg-danger-tint"}`}
         >
           <p className={`font-bold ${right ? "text-success" : "text-danger"}`}>{right ? "Correct" : "Not quite"}</p>
-          {!right && q.type === "formula" && q.accept?.[0] && (
-            <p className="mt-1 font-mono text-sm">One accepted answer: {q.accept[0]}</p>
+          {!right && (
+            <p className="mt-1 text-sm">
+              <span className="font-semibold">Correct answer: </span>
+              <span className={q.type === "formula" || looksLikeCode(correctLabel(q)) ? "font-mono [overflow-wrap:anywhere]" : ""}>{correctLabel(q)}</span>
+            </p>
           )}
           <p className="mt-1 text-[0.95rem]">{q.explanation}</p>
           <button

@@ -261,30 +261,52 @@ Step 7: validation source =$H$2#
 
 export const quiz = [
   {
-    id: "8.5.q1",
-    type: "formula",
-    question: "Write a formula returning every row of a Table named Orders where Region is \"North\" and Units exceeds 20, showing \"None\" if nothing matches.",
-    accept: ["=FILTER(Orders,(Orders[Region]=\"North\")*(Orders[Units]>20),\"None\")", "=FILTER(Orders,(Orders[Units]>20)*(Orders[Region]=\"North\"),\"None\")"],
-    explanation: "Multiply conditions for AND, add them for OR, and bracket each condition individually — missing brackets give #VALUE! or the wrong rows. The third argument replaces what would otherwise be a #CALC! error when nothing matches, which is the same fallback-value decision as IFERROR in Lesson 4.4."
+    "id": "8.5.q1",
+    "type": "formula",
+    "question": "Build a formula returning every row of a Table named Orders where Region is \"North\" and Units exceeds 20, showing \"None\" if nothing matches.",
+    "tokens": [
+      "),",
+      ")",
+      "Orders[Region]",
+      "<>",
+      "(",
+      "\"North\"",
+      "SORT(",
+      "FILTER(",
+      "\"None\"",
+      "*",
+      "Orders[Units]",
+      "20",
+      "Orders,",
+      "(",
+      ")",
+      "=",
+      ">"
+    ],
+    "accept": [
+      "=FILTER(Orders,(Orders[Region]=\"North\")*(Orders[Units]>20),\"None\")",
+      "=FILTER(Orders,(Orders[Units]>20)*(Orders[Region]=\"North\"),\"None\")"
+    ],
+    "explanation": "Multiply conditions for AND, add them for OR, and bracket each condition individually — missing brackets give #VALUE! or the wrong rows. The third argument replaces what would otherwise be a #CALC! error when nothing matches, which is the same fallback-value decision as IFERROR in Lesson 4.4."
   },
   {
-    id: "8.5.q2",
-    type: "mcq",
-    question: "Your FILTER formula returns #SPILL!. What's the cause?",
-    options: [
+    "id": "8.5.q2",
+    "type": "mcq",
+    "question": "Your FILTER formula returns #SPILL!. What's the cause?",
+    "options": [
       "The syntax is wrong — check the condition brackets",
       "Something is occupying the cells the result needs to expand into",
       "The source Table contains blank rows",
       "Dynamic arrays require the result range to be pre-selected"
     ],
-    correct: 1,
-    explanation: "#SPILL! only ever means the output is blocked — never a syntax problem. Clear the cells in the spill's path, including ones that look empty but contain a space or stray formatting. This catches people because they assume a new error means they've written the formula wrong, and rewrite a formula that was already correct."
+    "correct": 1,
+    "explanation": "#SPILL! only ever means the output is blocked — never a syntax problem. Clear the cells in the spill's path, including ones that look empty but contain a space or stray formatting. This catches people because they assume a new error means they've written the formula wrong, and rewrite a formula that was already correct."
   },
   {
-    id: "8.5.q3",
-    type: "truefalse",
-    question: "=COUNTA(H2:H20) and =COUNTA(H2#) behave identically when H2 holds a dynamic array formula.",
-    correct: false,
-    explanation: "The fixed range silently truncates once the spill grows beyond row 20, and counts nothing extra if the spill shrinks — so the count drifts out of step with the list. The # spill reference means \"however large that spill currently is\", so it tracks automatically. Any formula reading a dynamic array's output should use # rather than a guessed range; that's what makes a dynamic-array report genuinely self-maintaining."
+    "id": "8.5.q3",
+    "type": "truefalse",
+    "question": "=COUNTA(H2:H20) and =COUNTA(H2#) behave identically when H2 holds a dynamic array formula.",
+    "correct": false,
+    "explanation": "The fixed range silently truncates once the spill grows beyond row 20, and counts nothing extra if the spill shrinks — so the count drifts out of step with the list. The # spill reference means \"however large that spill currently is\", so it tracks automatically. Any formula reading a dynamic array's output should use # rather than a guessed range; that's what makes a dynamic-array report genuinely self-maintaining."
   }
-]
+];

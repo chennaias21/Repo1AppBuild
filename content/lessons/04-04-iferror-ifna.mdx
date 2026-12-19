@@ -223,31 +223,50 @@ Which is correct depends entirely on what the zero *means*. If someone submitted
 
 export const quiz = [
   {
-    id: "4.4.q1",
-    type: "mcq",
-    question: "Which errors does IFNA catch?",
-    options: ["All error types", "Only #N/A", "Only #N/A and #REF!", "Only #DIV/0!"],
-    correct: 1,
-    explanation: "IFNA catches only #N/A. That narrowness is the feature — a lookup that fails because a record genuinely doesn't exist is handled, while a #REF! from a deleted column or a #NAME? from a typo stays visible where you can fix it. IFERROR catches all seven error types and cannot distinguish an expected miss from a bug."
+    "id": "4.4.q1",
+    "type": "mcq",
+    "question": "Which errors does IFNA catch?",
+    "options": [
+      "All error types",
+      "Only #N/A",
+      "Only #N/A and #REF!",
+      "Only #DIV/0!"
+    ],
+    "correct": 1,
+    "explanation": "IFNA catches only #N/A. That narrowness is the feature — a lookup that fails because a record genuinely doesn't exist is handled, while a #REF! from a deleted column or a #NAME? from a typo stays visible where you can fix it. IFERROR catches all seven error types and cannot distinguish an expected miss from a bug."
   },
   {
-    id: "4.4.q2",
-    type: "decision",
-    question: "Your VLOOKUP returns #N/A for about 5% of rows because those employees genuinely left the company. The column feeds a report. What do you do?",
-    options: [
+    "id": "4.4.q2",
+    "type": "decision",
+    "question": "Your VLOOKUP returns #N/A for about 5% of rows because those employees genuinely left the company. The column feeds a report. What do you do?",
+    "options": [
       "Wrap it in IFNA with a clear label like \"Not in master\"",
       "Wrap it in IFERROR with \"\" so the report looks clean",
       "Leave the #N/A visible — errors should never be hidden",
       "Delete those rows from the report"
     ],
-    correct: 0,
-    explanation: "IFNA handles the one error you expect while leaving structural bugs visible, and a meaningful label like \"Not in master\" tells the reader what actually happened rather than hiding it. Option 2 uses the broader IFERROR and a blank, which destroys the information and would also mask a broken column index. Option 3 is unhelpful in a report someone else reads. Option 4 silently changes the dataset, which is worse than any error message."
+    "correct": 0,
+    "explanation": "IFNA handles the one error you expect while leaving structural bugs visible, and a meaningful label like \"Not in master\" tells the reader what actually happened rather than hiding it. Option 2 uses the broader IFERROR and a blank, which destroys the information and would also mask a broken column index. Option 3 is unhelpful in a report someone else reads. Option 4 silently changes the dataset, which is worse than any error message."
   },
   {
-    id: "4.4.q3",
-    type: "formula",
-    question: "Write a formula for E2 that divides C2 by D2 and returns 0 if the division fails.",
-    accept: ["=IFERROR(C2/D2,0)"],
-    explanation: "IFERROR is right here because division can fail in more than one way — a zero divisor, a blank, or text in either cell — and all of those are equally acceptable to handle. But choose the fallback deliberately: 0 will be included in any AVERAGE over the column, whereas \"\" would be excluded. That choice changes the answer."
+    "id": "4.4.q3",
+    "type": "formula",
+    "question": "Build a formula for E2 that divides C2 by D2 and returns 0 if the division fails.",
+    "tokens": [
+      "0",
+      "$C$2",
+      "IFERROR(",
+      "*",
+      "IF(",
+      "C2",
+      "$D$2,",
+      ")",
+      "/",
+      "D2,"
+    ],
+    "accept": [
+      "=IFERROR(C2/D2,0)"
+    ],
+    "explanation": "IFERROR is right here because division can fail in more than one way — a zero divisor, a blank, or text in either cell — and all of those are equally acceptable to handle. But choose the fallback deliberately: 0 will be included in any AVERAGE over the column, whereas \"\" would be excluded. That choice changes the answer."
   }
-]
+];

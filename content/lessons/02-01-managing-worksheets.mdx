@@ -202,30 +202,39 @@ Step 8: =SUM(Jan:Mar!B25)
 
 export const quiz = [
   {
-    id: "2.1.q1",
-    type: "mcq",
-    question: "You want users to type only in C5:C50 on a protected sheet. What must you do first?",
-    options: [
+    "id": "2.1.q1",
+    "type": "mcq",
+    "question": "You want users to type only in C5:C50 on a protected sheet. What must you do first?",
+    "options": [
       "Protect the sheet, then unlock C5:C50",
       "Unlock C5:C50, then protect the sheet",
       "Hide all the other cells",
       "Lock C5:C50, then protect the sheet"
     ],
-    correct: 1,
-    explanation: "Every cell starts life marked Locked, and that marking only takes effect when the sheet is protected. So you carve out the editable cells first — Ctrl+1 → Protection → untick Locked — then apply protection. Doing it the other way round locks the whole sheet including the cells people need, which generates support emails rather than protection."
+    "correct": 1,
+    "explanation": "Every cell starts life marked Locked, and that marking only takes effect when the sheet is protected. So you carve out the editable cells first — Ctrl+1 → Protection → untick Locked — then apply protection. Doing it the other way round locks the whole sheet including the cells people need, which generates support emails rather than protection."
   },
   {
-    id: "2.1.q2",
-    type: "truefalse",
-    question: "If you accidentally delete a worksheet, Ctrl+Z will restore it.",
-    correct: false,
-    explanation: "Deleting a worksheet clears the undo stack for that action — the sheet is gone. Your only recovery is an earlier saved version, OneDrive version history, or an AutoRecover file. When in doubt, hide the sheet rather than deleting it; hiding costs nothing and is fully reversible."
+    "id": "2.1.q2",
+    "type": "truefalse",
+    "question": "If you accidentally delete a worksheet, Ctrl+Z will restore it.",
+    "correct": false,
+    "explanation": "Deleting a worksheet clears the undo stack for that action — the sheet is gone. Your only recovery is an earlier saved version, OneDrive version history, or an AutoRecover file. When in doubt, hide the sheet rather than deleting it; hiding costs nothing and is fully reversible."
   },
   {
-    id: "2.1.q3",
-    type: "formula",
-    question: "Twelve sheets named Jan through Dec each hold total revenue in B25. Write one formula on a Summary sheet that adds all twelve.",
-    accept: ["=SUM(Jan:Dec!B25)"],
-    explanation: "This is a 3-D reference — it adds B25 from every sheet positioned between Jan and Dec inclusive. Worth knowing that it's positional: drag a new sheet in between them and it gets included automatically, which is usually convenient but occasionally surprising."
+    "id": "2.1.q3",
+    "type": "formula",
+    "question": "Twelve sheets named Jan through Dec each hold total revenue in B25. Build one formula on a Summary sheet that adds all twelve.",
+    "tokens": [
+      "SUM(",
+      "Jan!B25",
+      "AVERAGE(",
+      ")",
+      "Jan:Dec!B25"
+    ],
+    "accept": [
+      "=SUM(Jan:Dec!B25)"
+    ],
+    "explanation": "This is a 3-D reference — it adds B25 from every sheet positioned between Jan and Dec inclusive. Worth knowing that it's positional: drag a new sheet in between them and it gets included automatically, which is usually convenient but occasionally surprising."
   }
-]
+];

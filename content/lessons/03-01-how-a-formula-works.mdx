@@ -237,25 +237,41 @@ That's the danger of precedence errors generally: they produce numbers, not erro
 
 export const quiz = [
   {
-    id: "3.1.q1",
-    type: "mcq",
-    question: "What does =10+5*2 return?",
-    options: ["30", "20", "25", "15"],
-    correct: 1,
-    explanation: "Multiplication runs before addition: 5×2 = 10, then 10+10 = 20. For 30 you'd need =(10+5)*2. Excel follows a fixed priority — brackets, powers, multiply/divide, add/subtract — not left to right, and getting this wrong produces a plausible number rather than an error."
+    "id": "3.1.q1",
+    "type": "mcq",
+    "question": "What does =10+5*2 return?",
+    "options": [
+      "30",
+      "20",
+      "25",
+      "15"
+    ],
+    "correct": 1,
+    "explanation": "Multiplication runs before addition: 5×2 = 10, then 10+10 = 20. For 30 you'd need =(10+5)*2. Excel follows a fixed priority — brackets, powers, multiply/divide, add/subtract — not left to right, and getting this wrong produces a plausible number rather than an error."
   },
   {
-    id: "3.1.q2",
-    type: "truefalse",
-    question: "=B2+C2/2 and =(B2+C2)/2 return the same result.",
-    correct: false,
-    explanation: "The first divides C2 by 2 (division outranks addition) then adds B2 — \"B2 plus half of C2\". The second adds them first, then halves the total — a genuine average. These produce very different numbers and neither errors, which is exactly why bracket discipline matters even when brackets are optional."
+    "id": "3.1.q2",
+    "type": "truefalse",
+    "question": "=B2+C2/2 and =(B2+C2)/2 return the same result.",
+    "correct": false,
+    "explanation": "The first divides C2 by 2 (division outranks addition) then adds B2 — \"B2 plus half of C2\". The second adds them first, then halves the total — a genuine average. These produce very different numbers and neither errors, which is exactly why bracket discipline matters even when brackets are optional."
   },
   {
-    id: "3.1.q3",
-    type: "formula",
-    question: "The commission rate is in H1 and sales are in B2. Write a formula for the commission that will still be correct after someone changes the rate in H1.",
-    accept: ["=B2*$H$1", "=B2*H1", "=$H$1*B2"],
-    explanation: "Referencing the cell means a rate change is one edit that applies everywhere — it cannot apply partially, which is what caught Vikram when he updated 29 of 40 hard-coded formulas. The $ signs lock the reference so it doesn't drift when you fill down, which is Lesson 3.3."
+    "id": "3.1.q3",
+    "type": "formula",
+    "question": "The commission rate is in H1 and sales are in B2. Build a formula for the commission that will still be correct after someone changes the rate in H1.",
+    "tokens": [
+      "$H$1",
+      "$B$2",
+      "B2",
+      "*",
+      "+"
+    ],
+    "accept": [
+      "=B2*$H$1",
+      "=B2*H1",
+      "=$H$1*B2"
+    ],
+    "explanation": "Referencing the cell means a rate change is one edit that applies everywhere — it cannot apply partially, which is what caught Vikram when he updated 29 of 40 hard-coded formulas. The $ signs lock the reference so it doesn't drift when you fill down, which is Lesson 3.3."
   }
-]
+];

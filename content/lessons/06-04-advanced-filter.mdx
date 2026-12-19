@@ -251,25 +251,52 @@ Step 7: =FILTER(A2:D9,((C2:C9="Sales")*(D2:D9>700000))+(C2:C9="Ops"),"None")
 
 export const quiz = [
   {
-    id: "6.4.q1",
-    type: "mcq",
-    question: "In an Advanced Filter criteria range, what does placing two conditions on different rows mean?",
-    options: ["AND — both must be true", "OR — either can be true", "The second row is ignored", "NOT — exclude matching rows"],
-    correct: 1,
-    explanation: "Same row means AND, different rows mean OR. This is the whole layout logic of a criteria range, and it's what lets Advanced Filter express conditions AutoFilter cannot — AutoFilter joins columns with AND only, so \"Sales over 700k OR anyone in Ops\" needs a second criteria row."
+    "id": "6.4.q1",
+    "type": "mcq",
+    "question": "In an Advanced Filter criteria range, what does placing two conditions on different rows mean?",
+    "options": [
+      "AND — both must be true",
+      "OR — either can be true",
+      "The second row is ignored",
+      "NOT — exclude matching rows"
+    ],
+    "correct": 1,
+    "explanation": "Same row means AND, different rows mean OR. This is the whole layout logic of a criteria range, and it's what lets Advanced Filter express conditions AutoFilter cannot — AutoFilter joins columns with AND only, so \"Sales over 700k OR anyone in Ops\" needs a second criteria row."
   },
   {
-    id: "6.4.q2",
-    type: "truefalse",
-    question: "An Advanced Filter extract updates automatically when the source data changes.",
-    correct: false,
-    explanation: "The output is a snapshot — you re-run the filter to refresh it. On Microsoft 365, FILTER() and UNIQUE() return live results that update as the source changes, so prefer those when currency matters. Advanced Filter still earns its place in older versions, and when a colleague needs to change criteria in cells rather than edit a formula."
+    "id": "6.4.q2",
+    "type": "truefalse",
+    "question": "An Advanced Filter extract updates automatically when the source data changes.",
+    "correct": false,
+    "explanation": "The output is a snapshot — you re-run the filter to refresh it. On Microsoft 365, FILTER() and UNIQUE() return live results that update as the source changes, so prefer those when currency matters. Advanced Filter still earns its place in older versions, and when a colleague needs to change criteria in cells rather than edit a formula."
   },
   {
-    id: "6.4.q3",
-    type: "formula",
-    question: "On Microsoft 365, write a formula extracting rows from A2:D9 where column C equals \"Sales\" and column D is above 700000, showing \"None\" if nothing matches.",
-    accept: ["=FILTER(A2:D9,(C2:C9=\"Sales\")*(D2:D9>700000),\"None\")", "=FILTER(A2:D9,(C2:C9=\"Sales\")*(D2:D9>700000),\"None found\")"],
-    explanation: "Multiply conditions with * for AND and add them with + for OR — so (cond1)*(cond2) requires both. Each condition needs its own parentheses. The third argument replaces what would otherwise be a #CALC! error when nothing matches, which is the same fallback-value decision as IFERROR in Lesson 4.4."
+    "id": "6.4.q3",
+    "type": "formula",
+    "question": "On Microsoft 365, build a formula extracting rows from A2:D9 where column C equals \"Sales\" and column D is above 700000, showing \"None\" if nothing matches.",
+    "tokens": [
+      "700000",
+      ">",
+      "(",
+      "=",
+      "SORT(",
+      "),",
+      "FILTER(",
+      "\"None\"",
+      ")",
+      "*",
+      "D2:D9",
+      "<>",
+      "C2:C9",
+      ")",
+      "(",
+      "A2:D9,",
+      "\"Sales\""
+    ],
+    "accept": [
+      "=FILTER(A2:D9,(C2:C9=\"Sales\")*(D2:D9>700000),\"None\")",
+      "=FILTER(A2:D9,(C2:C9=\"Sales\")*(D2:D9>700000),\"None found\")"
+    ],
+    "explanation": "Multiply conditions with * for AND and add them with + for OR — so (cond1)*(cond2) requires both. Each condition needs its own parentheses. The third argument replaces what would otherwise be a #CALC! error when nothing matches, which is the same fallback-value decision as IFERROR in Lesson 4.4."
   }
-]
+];

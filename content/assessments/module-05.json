@@ -39,6 +39,16 @@
       "type": "formula",
       "lesson": "5.2",
       "question": "EmpID is in A2. Return the name from the Emp table, with \"Not found\" when there is no match. Use XLOOKUP.",
+      "tokens": [
+        "XLOOKUP(",
+        "Emp[EmpID],",
+        "VLOOKUP(",
+        "$A$2,",
+        "A2,",
+        "Emp[Name],",
+        ")",
+        "\"Not found\""
+      ],
       "accept": [
         "=XLOOKUP(A2,Emp[EmpID],Emp[Name],\"Not found\")"
       ],
@@ -126,7 +136,19 @@
       "id": "5.a10",
       "type": "formula",
       "lesson": "5.3",
-      "question": "Write an INDEX + MATCH that finds the value in C2:C100 for the ID in F2, where IDs are in A2:A100.",
+      "question": "Build an INDEX + MATCH that finds the value in C2:C100 for the ID in F2, where IDs are in A2:A100.",
+      "tokens": [
+        "0",
+        ")",
+        "A2:A100,",
+        "1",
+        "C2:C100,",
+        "F2,",
+        "INDEX(",
+        "MATCH(",
+        ")",
+        "$F$2,"
+      ],
       "accept": [
         "=INDEX(C2:C100,MATCH(F2,A2:A100,0))"
       ],

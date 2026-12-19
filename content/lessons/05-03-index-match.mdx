@@ -258,36 +258,51 @@ It's a genuinely useful trick because it lets you do row-level aggregation witho
 
 export const quiz = [
   {
-    id: "5.3.q1",
-    type: "formula",
-    question: "EmpIDs are in A2 downward. The master has EmpID in H2:H300 and designation in K2:K300. Write an INDEX MATCH formula for B2, ready to fill down.",
-    accept: ["=INDEX($K$2:$K$300,MATCH(A2,$H$2:$H$300,0))", "=INDEX($K$2:$K$300, MATCH(A2,$H$2:$H$300,0))"],
-    explanation: "MATCH finds which row A2 sits in within the EmpID column; INDEX fetches that position from the designation column. Both ranges start at row 2 and span the same rows — if they don't align, you get a consistently off-by-one wrong answer with no error. Both must be locked with F4 before filling down, and MATCH's third argument must be 0."
+    "id": "5.3.q1",
+    "type": "formula",
+    "question": "EmpIDs are in A2 downward. The master has EmpID in H2:H300 and designation in K2:K300. Build an INDEX MATCH formula for B2, ready to fill down.",
+    "tokens": [
+      "INDEX(",
+      "1",
+      "A2,",
+      ")",
+      "$A$2,",
+      ")",
+      "0",
+      "MATCH(",
+      "$K$2:$K$300,",
+      "$H$2:$H$300,"
+    ],
+    "accept": [
+      "=INDEX($K$2:$K$300,MATCH(A2,$H$2:$H$300,0))",
+      "=INDEX($K$2:$K$300, MATCH(A2,$H$2:$H$300,0))"
+    ],
+    "explanation": "MATCH finds which row A2 sits in within the EmpID column; INDEX fetches that position from the designation column. Both ranges start at row 2 and span the same rows — if they don't align, you get a consistently off-by-one wrong answer with no error. Both must be locked with F4 before filling down, and MATCH's third argument must be 0."
   },
   {
-    id: "5.3.q2",
-    type: "scenario",
-    question: "Your INDEX MATCH returns a value from one row above the correct one, on every single row. The formula looks right. What's wrong?",
-    options: [
+    "id": "5.3.q2",
+    "type": "scenario",
+    "question": "Your INDEX MATCH returns a value from one row above the correct one, on every single row. The formula looks right. What's wrong?",
+    "options": [
       "MATCH's third argument is set to 1 instead of 0",
       "The INDEX range includes the header row while the MATCH range starts at row 2",
       "The ranges need absolute references",
       "The lookup column contains trailing spaces"
     ],
-    correct: 1,
-    explanation: "MATCH returns a position relative to its own range. If MATCH searches H2:H300 and finds the value 3rd, it returns 3 — but if INDEX's range is K1:K300, item 3 of that range is K3, not K4. Both ranges must start on the same row. A consistent off-by-one on every row is the signature of this mistake, and it never errors. Trailing spaces would give #N/A instead, and unlocked ranges would produce scattered rather than uniform errors."
+    "correct": 1,
+    "explanation": "MATCH returns a position relative to its own range. If MATCH searches H2:H300 and finds the value 3rd, it returns 3 — but if INDEX's range is K1:K300, item 3 of that range is K3, not K4. Both ranges must start on the same row. A consistent off-by-one on every row is the signature of this mistake, and it never errors. Trailing spaces would give #N/A instead, and unlocked ranges would produce scattered rather than uniform errors."
   },
   {
-    id: "5.3.q3",
-    type: "decision",
-    question: "You need a lookup that survives column insertions, can look leftwards, and will be opened by colleagues on Excel 2016, 2019 and 365. Which do you build?",
-    options: [
+    "id": "5.3.q3",
+    "type": "decision",
+    "question": "You need a lookup that survives column insertions, can look leftwards, and will be opened by colleagues on Excel 2016, 2019 and 365. Which do you build?",
+    "options": [
       "INDEX MATCH",
       "XLOOKUP, with instructions to upgrade",
       "VLOOKUP with a helper column that duplicates the lookup key on the left",
       "Two versions of the file, one per Excel generation"
     ],
-    correct: 0,
-    explanation: "INDEX MATCH meets all three requirements: both ranges are direct references so insertions can't break them, INDEX has no concept of a first column so direction is irrelevant, and it works in every Excel version ever shipped. XLOOKUP returns #NAME? on 2016 and 2019. Option 3 works but adds a maintained duplicate column that someone will eventually delete or let fall out of sync. Option 4 guarantees the two files diverge. In mixed-version environments, INDEX MATCH remains the professional default for exactly this reason."
+    "correct": 0,
+    "explanation": "INDEX MATCH meets all three requirements: both ranges are direct references so insertions can't break them, INDEX has no concept of a first column so direction is irrelevant, and it works in every Excel version ever shipped. XLOOKUP returns #NAME? on 2016 and 2019. Option 3 works but adds a maintained duplicate column that someone will eventually delete or let fall out of sync. Option 4 guarantees the two files diverge. In mixed-version environments, INDEX MATCH remains the professional default for exactly this reason."
   }
-]
+];

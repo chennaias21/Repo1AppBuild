@@ -50,12 +50,16 @@
     },
     {
       "id": "2.a4",
-      "type": "formula",
+      "type": "mcq",
       "lesson": "2.3",
       "question": "A1 contains `Jan`. You drag its fill handle down four cells. What appears in A3?",
-      "accept": [
+      "options": [
+        "Jan",
+        "Feb",
+        "Jan3",
         "Mar"
       ],
+      "correct": 3,
       "explanation": "AutoFill recognises built-in lists - months, weekdays - and continues the series rather than copying. You can add your own under File > Options > Advanced > Edit Custom Lists, which is how to make a department or branch order fill automatically."
     },
     {

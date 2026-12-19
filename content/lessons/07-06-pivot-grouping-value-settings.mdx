@@ -219,36 +219,42 @@ Step 1: four month rows — Jan, Feb, Mar, Apr · Step 3: shares totalling 100% 
 
 export const quiz = [
   {
-    id: "7.6.q1",
-    type: "formula",
-    question: "You need a year-to-date revenue column inside a pivot table, without writing any formula. What Value Field Setting do you use, and what else must you specify?",
-    accept: ["Running Total In, with the Base field set to the row grouping", "Show Values As Running Total In and set the Base field", "Running Total In and a Base field"],
-    explanation: "Value Field Settings → Show Values As → Running Total In, then set the Base field to whatever the rows are grouped by — usually Month or Date. Without a Base field the column returns errors or a flat repeat. This replaces the expanding-range SUM($B$2:B2) technique from Lesson 3.3 and, unlike it, resizes automatically as the pivot changes shape."
+    "id": "7.6.q1",
+    "type": "mcq",
+    "question": "You need a year-to-date revenue column inside a pivot table, without writing any formula. Which Value Field Setting do you use?",
+    "options": [
+      "Show Values As → % of Column Total",
+      "Show Values As → Difference From, with the previous item as the Base",
+      "Show Values As → Running Total In, with the Base field set to the row grouping",
+      "Summarize Values By → Sum, with the Base field set to Month"
+    ],
+    "correct": 2,
+    "explanation": "Value Field Settings → Show Values As → Running Total In, then set the Base field to whatever the rows are grouped by — usually Month or Date. Without a Base field the column returns errors or a flat repeat. This replaces the expanding-range SUM($B$2:B2) technique from Lesson 3.3 and, unlike it, resizes automatically as the pivot changes shape."
   },
   {
-    id: "7.6.q2",
-    type: "mcq",
-    question: "Right-clicking a date field in a pivot table shows Group greyed out. Why?",
-    options: [
+    "id": "7.6.q2",
+    "type": "mcq",
+    "question": "Right-clicking a date field in a pivot table shows Group greyed out. Why?",
+    "options": [
       "The pivot needs refreshing first",
       "The source column contains text dates or blanks rather than genuine dates",
       "Grouping only works on numeric fields",
       "The field is in the Columns zone rather than Rows"
     ],
-    correct: 1,
-    explanation: "Pivot tables can only group real date serials, so text dates or blanks in the column disable grouping entirely. This is the most common reason grouping seems unavailable, and the fix is in the source rather than the pivot — Text to Columns with the date order stated explicitly, then refresh. Numbers group too, into bands, so option 3 has it backwards."
+    "correct": 1,
+    "explanation": "Pivot tables can only group real date serials, so text dates or blanks in the column disable grouping entirely. This is the most common reason grouping seems unavailable, and the fix is in the source rather than the pivot — Text to Columns with the date order stated explicitly, then refresh. Numbers group too, into bands, so option 3 has it backwards."
   },
   {
-    id: "7.6.q3",
-    type: "scenario",
-    question: "You calculated percentage shares in formulas beside a pivot table. One month a region had no sales, the pivot returned fewer rows, and every percentage attached to the wrong region. What should you have done?",
-    options: [
+    "id": "7.6.q3",
+    "type": "scenario",
+    "question": "You calculated percentage shares in formulas beside a pivot table. One month a region had no sales, the pivot returned fewer rows, and every percentage attached to the wrong region. What should you have done?",
+    "options": [
       "Locked the formula references with F4",
       "Added the Revenue field to Values a second time, shown as % of Grand Total",
       "Sorted the pivot alphabetically so rows stay in a fixed order",
       "Used GETPIVOTDATA in the formulas"
     ],
-    correct: 1,
-    explanation: "A pivot changes shape whenever the data does, so any formula pointing at fixed addresses beside it will eventually misalign — locking the references with F4 makes that worse, not better, since the addresses then can't follow anything. Putting the percentage inside the pivot as a second Values field means it resizes with the table. GETPIVOTDATA is a genuine alternative for pulling single figures into a separate layout, but for a column of shares the second Values field is simpler and self-maintaining."
+    "correct": 1,
+    "explanation": "A pivot changes shape whenever the data does, so any formula pointing at fixed addresses beside it will eventually misalign — locking the references with F4 makes that worse, not better, since the addresses then can't follow anything. Putting the percentage inside the pivot as a second Values field means it resizes with the table. GETPIVOTDATA is a genuine alternative for pulling single figures into a separate layout, but for a column of shares the second Values field is simpler and self-maintaining."
   }
-]
+];

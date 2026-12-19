@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { answerLabel, looksLikeCode } from "@/lib/quiz";
+import FormulaBuilder from "@/components/lesson/FormulaBuilder";
 
 interface Question {
   id: string;
@@ -9,6 +11,7 @@ interface Question {
   lesson: string;
   question: string;
   options?: string[];
+  tokens?: string[];
 }
 
 interface Result {
@@ -95,6 +98,7 @@ export default function AssessmentRunner({
   if (outcome) {
     const byId = new Map(outcome.results.map((r) => [r.id, r]));
     const pct = Math.round((outcome.score / outcome.total) * 100);
+    const missedLessons = Array.from(new Set(outcome.results.filter((r) => !r.correct).map((r) => r.lesson)));
     return (
       <div>
         <section
@@ -109,7 +113,7 @@ export default function AssessmentRunner({
           <p className="mt-2">
             {outcome.passed
               ? `You needed ${outcome.passRequires} correct (${outcome.passMark}%). Well done.`
-              : `You needed ${outcome.passRequires} correct (${outcome.passMark}%). Read the explanations and the lessons they point to, then retake it. There is no limit on retakes.`}
+              : `You needed ${outcome.passRequires} correct (${outcome.passMark}%). Check the answers you missed and the lessons they point to, then retake it. There is no limit on retakes, and a full score is always possible.`}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-4">
             <button type="button" onClick={retake} className="rounded-lg border-2 border-primary px-5 py-2.5 font-semibold text-primary hover:bg-surface">
@@ -119,6 +123,17 @@ export default function AssessmentRunner({
               <Link href={nextHref} className="rounded-xl bg-cta px-5 py-2.5 font-semibold text-cta-ink hover:brightness-110">Continue →</Link>
             )}
           </div>
+          {missedLessons.length > 0 && (
+            <p className="mt-4 text-sm">
+              <span className="font-semibold">Lessons worth a second look: </span>
+              {missedLessons.map((id, k) => (
+                <span key={id}>
+                  {k > 0 && ", "}
+                  {lessonLinks[id] ? <Link href={lessonLinks[id]} className="font-semibold text-link underline">{id}</Link> : id}
+                </span>
+              ))}
+            </p>
+          )}
           <p className="mt-3 text-sm text-muted">
             {outcome.saved ? (
               "Your score is saved to your account."
@@ -143,10 +158,18 @@ export default function AssessmentRunner({
                   <span className="sr-only">{r.correct ? "Correct: " : "Incorrect: "}</span>
                   {i + 1}. {rich(q.question)}
                 </p>
-                {!r.correct && r.answer && (
+                {!r.correct && (
                   <p className="mt-2 text-sm">
-                    <span className="font-semibold">Correct answer: </span>
-                    {rich(r.answer)}
+                    <span className="font-semibold text-danger">Your answer: </span>
+                    <span className={q.type === "formula" || looksLikeCode(answerLabel(q, answers[q.id])) ? "font-mono [overflow-wrap:anywhere]" : ""}>
+                      {answerLabel(q, answers[q.id])}
+                    </span>
+                  </p>
+                )}
+                {!r.correct && r.answer && (
+                  <p className="mt-1 text-sm">
+                    <span className="font-semibold text-success">Correct answer: </span>
+                    <span className={q.type === "formula" || looksLikeCode(r.answer) ? "font-mono [overflow-wrap:anywhere]" : ""}>{q.type === "formula" || looksLikeCode(r.answer) ? r.answer : rich(r.answer)}</span>
                   </p>
                 )}
                 <p className="mt-2 text-muted">{rich(r.explanation)}</p>
@@ -171,7 +194,12 @@ export default function AssessmentRunner({
             <fieldset className="rounded-2xl border border-line bg-surface p-5">
               <legend className="px-1 text-xs font-bold uppercase tracking-wider text-muted">Question {i + 1} of {questions.length}</legend>
               <p className="mt-1 font-semibold">{rich(q.question)}</p>
-              {q.type === "formula" ? (
+              {q.type === "formula" && q.tokens?.length ? (
+                <FormulaBuilder
+                  tokens={q.tokens}
+                  onChange={(value) => setAnswers((prev) => ({ ...prev, [q.id]: value }))}
+                />
+              ) : q.type === "formula" ? (
                 <div className="mt-3">
                   <label htmlFor={`a-${q.id}`} className="sr-only">Your formula</label>
                   <input
@@ -201,7 +229,7 @@ export default function AssessmentRunner({
                           onChange={() => setAnswers({ ...answers, [q.id]: value })}
                           className="mt-1"
                         />
-                        <span>{rich(label)}</span>
+                        <span className={looksLikeCode(label) ? "font-mono text-[0.9rem] [overflow-wrap:anywhere]" : ""}>{rich(label)}</span>
                       </label>
                     );
                   })}

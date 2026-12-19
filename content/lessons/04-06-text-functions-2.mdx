@@ -229,36 +229,54 @@ On two fields that difference is cosmetic. On five address fields where any of t
 
 export const quiz = [
   {
-    id: "4.6.q1",
-    type: "formula",
-    question: "Cell F2 holds a name and E2 holds a date. Write a formula producing: Anil Kumar joined on 12-Mar-2021.",
-    accept: ["=F2&\" joined on \"&TEXT(E2,\"dd-mmm-yyyy\")", "=CONCAT(F2,\" joined on \",TEXT(E2,\"dd-mmm-yyyy\"))", "=TEXTJOIN(\"\",TRUE,F2,\" joined on \",TEXT(E2,\"dd-mmm-yyyy\"))"],
-    explanation: "Without TEXT, the & operator strips the date back to its serial number and you get \"joined on 44267\". TEXT applies a display format and returns it as text, which is exactly what you want inside a sentence. This applies to any formatted number joined into text — currency and percentages behave the same way."
+    "id": "4.6.q1",
+    "type": "formula",
+    "question": "Cell F2 holds a name and E2 holds a date. Build a formula producing: Anil Kumar joined on 12-Mar-2021.",
+    "tokens": [
+      ")",
+      "+",
+      "TEXT(",
+      "VALUE(",
+      "$E$2,",
+      "&",
+      "\"dd-mmm-yyyy\"",
+      "&",
+      "\" joined on \"",
+      "$F$2",
+      "F2",
+      "E2,"
+    ],
+    "accept": [
+      "=F2&\" joined on \"&TEXT(E2,\"dd-mmm-yyyy\")",
+      "=CONCAT(F2,\" joined on \",TEXT(E2,\"dd-mmm-yyyy\"))",
+      "=TEXTJOIN(\"\",TRUE,F2,\" joined on \",TEXT(E2,\"dd-mmm-yyyy\"))"
+    ],
+    "explanation": "Without TEXT, the & operator strips the date back to its serial number and you get \"joined on 44267\". TEXT applies a display format and returns it as text, which is exactly what you want inside a sentence. This applies to any formatted number joined into text — currency and percentages behave the same way."
   },
   {
-    id: "4.6.q2",
-    type: "scenario",
-    question: "You join City, State and Country with =C2&\", \"&D2&\", \"&E2. For customers with no State recorded, the output reads \"Pune, , India\". What's the cleanest fix?",
-    options: [
+    "id": "4.6.q2",
+    "type": "scenario",
+    "question": "You join City, State and Country with =C2&\", \"&D2&\", \"&E2. For customers with no State recorded, the output reads \"Pune, , India\". What's the cleanest fix?",
+    "options": [
       "Wrap each field in an IF to test for blanks",
       "Use =TEXTJOIN(\", \",TRUE,C2,D2,E2) — the TRUE skips blanks",
       "Use SUBSTITUTE to remove double commas afterwards",
       "Fill the empty State cells with a placeholder"
     ],
-    correct: 1,
-    explanation: "TEXTJOIN's second argument does exactly this job — TRUE ignores empty cells, so the separator isn't inserted for them. Option 1 works but needs one IF per field and gets unwieldy past three fields. Option 3 is fragile: it would also affect legitimate double commas and needs a second pass for trailing ones. Option 4 changes the source data to work around a formatting problem, which is the wrong trade."
+    "correct": 1,
+    "explanation": "TEXTJOIN's second argument does exactly this job — TRUE ignores empty cells, so the separator isn't inserted for them. Option 1 works but needs one IF per field and gets unwieldy past three fields. Option 3 is fragile: it would also affect legitimate double commas and needs a second pass for trailing ones. Option 4 changes the source data to work around a formatting problem, which is the wrong trade."
   },
   {
-    id: "4.6.q3",
-    type: "decision",
-    question: "A company name column contains \"infosys\", \"INFOSYS\", \"Infosys \" and \"Infosys Ltd\". You need one consistent value. What order do you apply the functions in?",
-    options: [
+    "id": "4.6.q3",
+    "type": "decision",
+    "question": "A company name column contains \"infosys\", \"INFOSYS\", \"Infosys \" and \"Infosys Ltd\". You need one consistent value. What order do you apply the functions in?",
+    "options": [
       "TRIM first, then PROPER — then hand-fix the Ltd variants",
       "PROPER first, then TRIM",
       "UPPER everything so case can't differ",
       "SUBSTITUTE each variant individually"
     ],
-    correct: 0,
-    explanation: "TRIM must come first. Applying PROPER to \"Infosys \" gives \"Infosys \" — the trailing space survives and it remains a separate category in every pivot table. Trimming first is what actually merges the variants. The Ltd/Limited difference is a genuine content difference rather than a formatting one, so no function resolves it — that needs a decision about which form is canonical, then a manual fix or a lookup table. Option 3 standardises case but leaves the whitespace problem and produces shouty output."
+    "correct": 0,
+    "explanation": "TRIM must come first. Applying PROPER to \"Infosys \" gives \"Infosys \" — the trailing space survives and it remains a separate category in every pivot table. Trimming first is what actually merges the variants. The Ltd/Limited difference is a genuine content difference rather than a formatting one, so no function resolves it — that needs a decision about which form is canonical, then a manual fix or a lookup table. Option 3 standardises case but leaves the whitespace problem and produces shouty output."
   }
-]
+];

@@ -211,25 +211,36 @@ Then:
 
 export const quiz = [
   {
-    id: "1.3.q1",
-    type: "mcq",
-    question: "Which of these is a valid cell address?",
-    options: ["12F", "F12", "F-12", "F:12"],
-    correct: 1,
-    explanation: "Column letter first, then row number, with no separator. Excel rejects the reversed form. Ranges use a colon between two addresses — F1:F12 — and a comma joins separate blocks, so F:12 isn't valid notation for anything."
+    "id": "1.3.q1",
+    "type": "mcq",
+    "question": "Which of these is a valid cell address?",
+    "options": [
+      "12F",
+      "F12",
+      "F-12",
+      "F:12"
+    ],
+    "correct": 1,
+    "explanation": "Column letter first, then row number, with no separator. Excel rejects the reversed form. Ranges use a colon between two addresses — F1:F12 — and a comma joins separate blocks, so F:12 isn't valid notation for anything."
   },
   {
-    id: "1.3.q2",
-    type: "truefalse",
-    question: "The range A1:C3 refers to 6 cells.",
-    correct: false,
-    explanation: "It's 9 cells — three columns (A, B, C) multiplied by three rows (1, 2, 3). A common miscount, because people add 3+3 rather than multiplying. Being able to predict exactly how many cells a range covers is what lets you predict what a formula will return before you press Enter."
+    "id": "1.3.q2",
+    "type": "truefalse",
+    "question": "The range A1:C3 refers to 6 cells.",
+    "correct": false,
+    "explanation": "It's 9 cells — three columns (A, B, C) multiplied by three rows (1, 2, 3). A common miscount, because people add 3+3 rather than multiplying. Being able to predict exactly how many cells a range covers is what lets you predict what a formula will return before you press Enter."
   },
   {
-    id: "1.3.q3",
-    type: "formula",
-    question: "A title needs to appear centred across columns A to E without breaking sorting or filtering. Name the command to use instead of Merge & Center.",
-    accept: ["Center Across Selection", "Centre Across Selection", "Format Cells → Alignment → Center Across Selection"],
-    explanation: "Found at Ctrl+1 → Alignment → Horizontal. The result looks identical to Merge & Center, but the cells stay separate and individually addressable — so sorting, filtering, pivot tables and keyboard navigation all keep working. Merge physically empties every cell except the top-left, which is why a filter on a merged column returns blanks."
+    "id": "1.3.q3",
+    "type": "mcq",
+    "question": "A title needs to appear centred across columns A to E without breaking sorting or filtering. Which command should you use instead of Merge & Center?",
+    "options": [
+      "Wrap Text",
+      "Center Across Selection",
+      "Shrink to Fit",
+      "Merge Cells"
+    ],
+    "correct": 1,
+    "explanation": "Found at Ctrl+1 → Alignment → Horizontal. The result looks identical to Merge & Center, but the cells stay separate and individually addressable — so sorting, filtering, pivot tables and keyboard navigation all keep working. Merge physically empties every cell except the top-left, which is why a filter on a merged column returns blanks."
   }
-]
+];

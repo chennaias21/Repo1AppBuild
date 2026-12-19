@@ -114,11 +114,30 @@ function checkQuiz(label, quiz, expected, typesSeen) {
     if (!QUESTION_TYPES.includes(t)) err(`${label}: unknown question type "${t}"`);
     typesSeen.add(t);
   });
-  if (expected === 3 && new Set(types).size !== types.length) err(`${label}: two quiz questions share a type (${types.join(", ")})`);
+  // Variety is encouraged, but plain multiple choice may repeat: quizzes are mostly multiple choice by design.
+  const nonMcq = types.filter((t) => t !== "mcq");
+  if (expected === 3 && new Set(nonMcq).size !== nonMcq.length) err(`${label}: two quiz questions share a type (${types.join(", ")})`);
   quiz.forEach((q, i) => {
     if (!q.explanation || !String(q.explanation).trim()) err(`${label}: quiz question ${i + 1} has no explanation`);
     if (!q.question) err(`${label}: quiz question ${i + 1} has no question text`);
     if (q.type === "formula" && !(Array.isArray(q.accept) && q.accept.length)) err(`${label}: formula question ${i + 1} needs an accept array`);
+    if (q.type === "formula") {
+      // The learner assembles the formula from these pieces, so the first accepted answer must be buildable from them.
+      const norm = (x) => String(x).replace(/\s+/g, "").toUpperCase().replace(/^=/, "");
+      const piece = (x) => String(x).replace(/\s+/g, "").toUpperCase(); // pieces keep their own "=" operators
+      const pool = Array.isArray(q.tokens) ? q.tokens.map(String) : [];
+      const target = norm(q.accept?.[0] ?? "");
+      const used = (function build(rest, bag) {
+        if (rest === "") return true;
+        for (let k = 0; k < bag.length; k++) {
+          const t = piece(bag[k]);
+          if (t && rest.startsWith(t) && build(rest.slice(t.length), bag.filter((_, j) => j !== k))) return true;
+        }
+        return false;
+      })(target, pool);
+      if (!used) err(`${label}: formula question ${i + 1} cannot be built from its tokens`);
+      if (pool.length > 22) err(`${label}: formula question ${i + 1} has too many pieces (${pool.length})`);
+    }
     if ((q.type === "mcq" || q.type === "scenario" || q.type === "decision") && !(Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.correct))) {
       err(`${label}: question ${i + 1} (${q.type}) needs options and a numeric correct index`);
     }
@@ -196,7 +215,7 @@ for (const l of lessons) {
 if (missingFiles === 0) ok.push("All lesson files present, frontmatter complete, blocks in order");
 
 for (const [mod, seen] of typesByModule) {
-  const missing = QUESTION_TYPES.filter((t) => !seen.has(t));
+  const missing = QUESTION_TYPES.filter((t) => t !== "formula" && !seen.has(t)); // "build the formula" is used only where it fits
   if (missing.length) err(`Module ${mod}: quiz types never used across the module's lessons: ${missing.join(", ")}`);
 }
 
@@ -234,7 +253,7 @@ for (const m of curriculum.modules) {
   const qs = Array.isArray(data) ? data : data.questions;
   const seen = new Set();
   checkQuiz(label, qs, 15, seen);
-  const missing = QUESTION_TYPES.filter((t) => !seen.has(t));
+  const missing = QUESTION_TYPES.filter((t) => t !== "formula" && !seen.has(t));
   if (missing.length) err(`${label}: question types never used: ${missing.join(", ")}`);
 }
 

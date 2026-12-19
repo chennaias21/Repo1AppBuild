@@ -38,7 +38,14 @@
       "id": "6.a3",
       "type": "formula",
       "lesson": "6.1",
-      "question": "Inside a Table, write the calculated-column formula for a row's revenue from its Units and UnitPrice columns.",
+      "question": "Inside a Table, build the calculated-column formula for a row's revenue from its Units and UnitPrice columns.",
+      "tokens": [
+        "[@Units]",
+        "[@UnitPrice]",
+        "[Units]",
+        "*",
+        "+"
+      ],
       "accept": [
         "=[@Units]*[@UnitPrice]"
       ],

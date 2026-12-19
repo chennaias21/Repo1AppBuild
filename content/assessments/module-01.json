@@ -58,12 +58,16 @@
     },
     {
       "id": "1.a5",
-      "type": "formula",
+      "type": "mcq",
       "lesson": "1.3",
-      "question": "Someone asks you to check the cell at column D, row 12. Write that cell address as Excel would show it in the Name Box.",
-      "accept": [
-        "D12"
+      "question": "Someone asks you to check the cell at column D, row 12. How does Excel show that cell address in the Name Box?",
+      "options": [
+        "12D",
+        "D-12",
+        "D12",
+        "R12C4"
       ],
+      "correct": 2,
       "explanation": "Column letter then row number, no space. The Name Box also works in reverse: type D12 into it and press Enter to jump straight there, which is faster than scrolling on a large sheet."
     },
     {

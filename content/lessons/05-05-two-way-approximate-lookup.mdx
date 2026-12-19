@@ -273,30 +273,44 @@ Two-way:
 
 export const quiz = [
   {
-    id: "5.5.q1",
-    type: "formula",
-    question: "Scores are in B2 downward. A band table sits in H2:I5 with thresholds ascending in column H and rating names in column I. Write the formula for C2.",
-    accept: ["=VLOOKUP(B2,$H$2:$I$5,2,1)", "=VLOOKUP(B2,$H$2:$I$5,2,TRUE)"],
-    explanation: "The fourth argument is 1 (or TRUE) for approximate match, which finds the largest threshold at or below the score. This is the one situation where 1 is correct — everywhere else it must be 0. The table range must be locked with F4, the thresholds must be sorted ascending, and the first row must start at the lowest possible value or low scores return #N/A."
+    "id": "5.5.q1",
+    "type": "formula",
+    "question": "Scores are in B2 downward. A band table sits in H2:I5 with thresholds ascending in column H and rating names in column I. Build the formula for C2.",
+    "tokens": [
+      "$B$2,",
+      "2,",
+      ")",
+      "3,",
+      "$H$2:$I$5,",
+      "VLOOKUP(",
+      "HLOOKUP(",
+      "B2,",
+      "1"
+    ],
+    "accept": [
+      "=VLOOKUP(B2,$H$2:$I$5,2,1)",
+      "=VLOOKUP(B2,$H$2:$I$5,2,TRUE)"
+    ],
+    "explanation": "The fourth argument is 1 (or TRUE) for approximate match, which finds the largest threshold at or below the score. This is the one situation where 1 is correct — everywhere else it must be 0. The table range must be locked with F4, the thresholds must be sorted ascending, and the first row must start at the lowest possible value or low scores return #N/A."
   },
   {
-    id: "5.5.q2",
-    type: "truefalse",
-    question: "If an approximate-match band table is sorted descending instead of ascending, the lookup returns #N/A so you know something is wrong.",
-    correct: false,
-    explanation: "It returns wrong values with no error at all. Approximate match assumes ascending order and doesn't verify it — sorted the other way, it stops at the wrong boundary and returns a genuine rating from the wrong row. The output looks like a plausible distribution, which is why this error survives review. XLOOKUP with match_mode -1 doesn't require sorting, which removes the risk entirely on Microsoft 365."
+    "id": "5.5.q2",
+    "type": "truefalse",
+    "question": "If an approximate-match band table is sorted descending instead of ascending, the lookup returns #N/A so you know something is wrong.",
+    "correct": false,
+    "explanation": "It returns wrong values with no error at all. Approximate match assumes ascending order and doesn't verify it — sorted the other way, it stops at the wrong boundary and returns a genuine rating from the wrong row. The output looks like a plausible distribution, which is why this error survives review. XLOOKUP with match_mode -1 doesn't require sorting, which removes the risk entirely on Microsoft 365."
   },
   {
-    id: "5.5.q3",
-    type: "scenario",
-    question: "Tax slabs are hard-coded into nested IFs across three sheets. The state revises the slabs. What's the risk, and what should the structure have been?",
-    options: [
+    "id": "5.5.q3",
+    "type": "scenario",
+    "question": "Tax slabs are hard-coded into nested IFs across three sheets. The state revises the slabs. What's the risk, and what should the structure have been?",
+    "options": [
       "The formulas may become too long; they should have used IFS",
       "You can update some copies and miss others — the rules belong in one band table referenced by approximate-match lookup",
       "Nested IFs can't handle more than seven slabs; a lookup is needed for capacity reasons",
       "There's no real risk as long as you use Find & Replace carefully"
     ],
-    correct: 1,
-    explanation: "A rule spread across formulas can be updated incompletely, and the sheet you miss keeps applying the old rate silently until a reconciliation catches it. A single band table on a rates sheet, referenced from everywhere, makes a revision one edit that either applies fully or not at all — partial application becomes structurally impossible. Option 4 is dangerous specifically because the same number may be a threshold in one formula and something unrelated in another, so Find & Replace can introduce new errors while fixing old ones."
+    "correct": 1,
+    "explanation": "A rule spread across formulas can be updated incompletely, and the sheet you miss keeps applying the old rate silently until a reconciliation catches it. A single band table on a rates sheet, referenced from everywhere, makes a revision one edit that either applies fully or not at all — partial application becomes structurally impossible. Option 4 is dangerous specifically because the same number may be a threshold in one formula and something unrelated in another, so Find & Replace can introduce new errors while fixing old ones."
   }
-]
+];

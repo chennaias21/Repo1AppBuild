@@ -264,31 +264,42 @@ Step 3: CTC values right-align and `=SUM()` now works · Step 5: only widths cha
 
 export const quiz = [
   {
-    id: "8.9.q1",
-    type: "mcq",
-    question: "A column of numbers is stored as text. Which Paste Special option converts them in place, with no helper column?",
-    options: ["Values", "Formats", "Multiply, after copying a cell containing 1", "Transpose"],
-    correct: 2,
-    explanation: "Copy a cell containing 1, select the text-numbers, then Ctrl+Alt+V → Multiply. Arithmetic forces numeric conversion in place, so there's no helper column and nothing to clean up. It's a third route alongside Text to Columns and VALUE(), and the quickest when the affected cells are scattered rather than in one tidy block. Only ever multiply by 1 — anything else would alter the genuine numbers in the selection."
+    "id": "8.9.q1",
+    "type": "mcq",
+    "question": "A column of numbers is stored as text. Which Paste Special option converts them in place, with no helper column?",
+    "options": [
+      "Values",
+      "Formats",
+      "Multiply, after copying a cell containing 1",
+      "Transpose"
+    ],
+    "correct": 2,
+    "explanation": "Copy a cell containing 1, select the text-numbers, then Ctrl+Alt+V → Multiply. Arithmetic forces numeric conversion in place, so there's no helper column and nothing to clean up. It's a third route alongside Text to Columns and VALUE(), and the quickest when the affected cells are scattered rather than in one tidy block. Only ever multiply by 1 — anything else would alter the genuine numbers in the selection."
   },
   {
-    id: "8.9.q2",
-    type: "decision",
-    question: "You use Paste Values around thirty times a day. Memorise Ctrl+Alt+V, V, Enter, or put it on the Quick Access Toolbar?",
-    options: [
+    "id": "8.9.q2",
+    "type": "decision",
+    "question": "You use Paste Values around thirty times a day. Memorise Ctrl+Alt+V, V, Enter, or put it on the Quick Access Toolbar?",
+    "options": [
       "Quick Access Toolbar, so it becomes Alt+1",
       "Memorise the keyboard sequence — no setup needed",
       "Neither; use right-click → Paste Options each time",
       "Record a macro and assign it a shortcut"
     ],
-    correct: 0,
-    explanation: "Ctrl+Alt+V, V, Enter is five key presses across three actions with a dialog in the middle that can shift focus. Alt+1 is two keys, one action, no dialog. Over thirty daily uses that's roughly ninety fewer keystrokes and no dialog to mis-click. The general rule: any command you use more than ten times a day that lacks a two-key native shortcut belongs on the QAT."
+    "correct": 0,
+    "explanation": "Ctrl+Alt+V, V, Enter is five key presses across three actions with a dialog in the middle that can shift focus. Alt+1 is two keys, one action, no dialog. Over thirty daily uses that's roughly ninety fewer keystrokes and no dialog to mis-click. The general rule: any command you use more than ten times a day that lacks a two-key native shortcut belongs on the QAT."
   },
   {
-    id: "8.9.q3",
-    type: "formula",
-    question: "Name the only on-screen warning that several worksheets are grouped, and the action that prevents accidental multi-sheet damage.",
-    accept: ["[Group] in the title bar; click a single tab to ungroup immediately", "The title bar shows [Group]. Click one tab to ungroup right away.", "[Group] in the title bar, and clicking a single tab immediately after"],
-    explanation: "There is no confirmation dialog and no other indicator — a deletion applies silently to every grouped sheet and stays invisible until you open another tab. So the discipline is: group, perform the single action, then click one tab before doing anything else. This is the most destructive routine Excel accident, and Ctrl+Z is the only recovery if you catch it before saving."
+    "id": "8.9.q3",
+    "type": "mcq",
+    "question": "What is the only on-screen warning that several worksheets are grouped, and what prevents accidental multi-sheet damage?",
+    "options": [
+      "A yellow bar appears; click Enable Editing",
+      "[Group] appears in the title bar; click a single tab straight after your action to ungroup",
+      "Grouped tabs show a padlock; unprotect the workbook",
+      "A dialog asks you to confirm each change; click Cancel"
+    ],
+    "correct": 1,
+    "explanation": "There is no confirmation dialog and no other indicator — a deletion applies silently to every grouped sheet and stays invisible until you open another tab. So the discipline is: group, perform the single action, then click one tab before doing anything else. This is the most destructive routine Excel accident, and Ctrl+Z is the only recovery if you catch it before saving."
   }
-]
+];

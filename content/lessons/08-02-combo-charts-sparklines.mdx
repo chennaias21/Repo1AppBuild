@@ -217,30 +217,36 @@ Step 1: the margin series is invisible — 0.32 against 1,023,000 renders as zer
 
 export const quiz = [
   {
-    id: "8.2.q1",
-    type: "mcq",
-    question: "You plot revenue (around 1,000,000) and margin percentage (around 0.3) as columns on one chart. What happens?",
-    options: [
+    "id": "8.2.q1",
+    "type": "mcq",
+    "question": "You plot revenue (around 1,000,000) and margin percentage (around 0.3) as columns on one chart. What happens?",
+    "options": [
       "Excel automatically creates a secondary axis",
       "The margin series is invisible, rendering as effectively zero height",
       "Excel returns an error about incompatible scales",
       "Both series scale proportionally and display correctly"
     ],
-    correct: 1,
-    explanation: "On a single axis running to a million, a value of 0.3 has no visible height — the series is technically plotted and practically invisible. Excel doesn't warn you or intervene. The fix is a combo chart: columns for the amount, a line for the rate, with the line on a secondary axis so it gets its own scale."
+    "correct": 1,
+    "explanation": "On a single axis running to a million, a value of 0.3 has no visible height — the series is technically plotted and practically invisible. Excel doesn't warn you or intervene. The fix is a combo chart: columns for the amount, a line for the rate, with the line on a secondary axis so it gets its own scale."
   },
   {
-    id: "8.2.q2",
-    type: "truefalse",
-    question: "Sparklines scale independently by default, so each row's chart uses its own minimum and maximum.",
-    correct: true,
-    explanation: "That's the default, and it makes a column of sparklines misleading for comparison — a row moving from 10 to 12 looks as dramatic as one moving from 10 to 1,000. Set Sparkline → Axis → Same for All Sparklines on both minimum and maximum whenever the rows are meant to be compared with each other. Independent scaling is only appropriate when you care about each row's own shape rather than relative magnitude."
+    "id": "8.2.q2",
+    "type": "truefalse",
+    "question": "Sparklines scale independently by default, so each row's chart uses its own minimum and maximum.",
+    "correct": true,
+    "explanation": "That's the default, and it makes a column of sparklines misleading for comparison — a row moving from 10 to 12 looks as dramatic as one moving from 10 to 1,000. Set Sparkline → Axis → Same for All Sparklines on both minimum and maximum whenever the rows are meant to be compared with each other. Independent scaling is only appropriate when you care about each row's own shape rather than relative magnitude."
   },
   {
-    id: "8.2.q3",
-    type: "formula",
-    question: "Write the custom number format that displays 1,250,000 on a chart axis as 1M.",
-    accept: ["#,##0,,\"M\"", "#,##0,,\"M\"", "0,,\"M\""],
-    explanation: "Each trailing comma divides the display by 1,000, so two commas give millions, and the quoted text appends the unit. The stored value is untouched — this is display formatting only (Lesson 2.4). Note that lakhs and crores can't be done with commas, since a lakh isn't a power of 1,000; those need a helper column or a TEXT formula."
+    "id": "8.2.q3",
+    "type": "mcq",
+    "question": "Which custom number format displays 1,250,000 on a chart axis as 1M?",
+    "options": [
+      "#,##0,\"M\"",
+      "#,##0\"M\"",
+      "#,##0,,\"M\"",
+      "#,##0,,M"
+    ],
+    "correct": 2,
+    "explanation": "Each trailing comma divides the display by 1,000, so two commas give millions, and the quoted text appends the unit. The stored value is untouched — this is display formatting only (Lesson 2.4). Note that lakhs and crores can't be done with commas, since a lakh isn't a power of 1,000; those need a helper column or a TEXT formula."
   }
-]
+];

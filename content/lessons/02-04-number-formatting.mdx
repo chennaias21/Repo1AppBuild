@@ -234,25 +234,36 @@ The honest answer is a formula: `=TEXT(B2/100000,"0.0")&"L"`. Keep the original 
 
 export const quiz = [
   {
-    id: "2.4.q1",
-    type: "mcq",
-    question: "A cell contains 0.4567 and is formatted as Percentage with 0 decimals, displaying 46%. What value does a formula referencing it use?",
-    options: ["46", "0.46", "0.4567", "46%"],
-    correct: 2,
-    explanation: "Number formatting changes only what you see. The stored value is untouched and is what every formula, chart and pivot table uses. This is why a column displaying 46%, 46%, 46% can total 137% rather than 138% — the displayed figures were each rounded for display, the real ones weren't."
+    "id": "2.4.q1",
+    "type": "mcq",
+    "question": "A cell contains 0.4567 and is formatted as Percentage with 0 decimals, displaying 46%. What value does a formula referencing it use?",
+    "options": [
+      "46",
+      "0.46",
+      "0.4567",
+      "46%"
+    ],
+    "correct": 2,
+    "explanation": "Number formatting changes only what you see. The stored value is untouched and is what every formula, chart and pivot table uses. This is why a column displaying 46%, 46%, 46% can total 137% rather than 138% — the displayed figures were each rounded for display, the real ones weren't."
   },
   {
-    id: "2.4.q2",
-    type: "truefalse",
-    question: "Applying Percentage format to a cell containing 45 will display 45%.",
-    correct: false,
-    explanation: "It displays 4500%, because Percentage format multiplies the stored value by 100. To get 45% you type 45% directly — Excel then stores 0.45 — or type 0.45 into an already-formatted cell. This catches people constantly when pasting raw percentage figures from another system."
+    "id": "2.4.q2",
+    "type": "truefalse",
+    "question": "Applying Percentage format to a cell containing 45 will display 45%.",
+    "correct": false,
+    "explanation": "It displays 4500%, because Percentage format multiplies the stored value by 100. To get 45% you type 45% directly — Excel then stores 0.45 — or type 0.45 into an already-formatted cell. This catches people constantly when pasting raw percentage figures from another system."
   },
   {
-    id: "2.4.q3",
-    type: "formula",
-    question: "Write the custom number format code that displays positives with a thousands separator, negatives in red inside parentheses, and zeros as a dash.",
-    accept: ["#,##0;[Red](#,##0);\"-\"", "#,##0;[Red](#,##0);\"-\";@"],
-    explanation: "Three sections separated by semicolons: positive, negative, zero. The colour code must come at the start of its section. Add a fourth section with @ if you also want to control how text displays in that cell. This exact code is the standard for any variance or difference column in a business report."
+    "id": "2.4.q3",
+    "type": "mcq",
+    "question": "Which custom number format shows positives with a thousands separator, negatives in red inside parentheses, and zeros as a dash?",
+    "options": [
+      "\"-\";[Red](#,##0);#,##0",
+      "#,##0;(#,##0)[Red];\"-\"",
+      "#,##0;[Red](#,##0);\"-\"",
+      "#,##0;[Red](#,##0);0"
+    ],
+    "correct": 2,
+    "explanation": "Three sections separated by semicolons: positive, negative, zero. The colour code must come at the start of its section. Add a fourth section with @ if you also want to control how text displays in that cell. This exact code is the standard for any variance or difference column in a business report."
   }
-]
+];

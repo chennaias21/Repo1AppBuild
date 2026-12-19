@@ -237,36 +237,52 @@ Threshold in **H1** = `300000`
 
 export const quiz = [
   {
-    id: "3.5.q1",
-    type: "formula",
-    question: "Revenue is in E2:E200, regions in B2:B200, and a threshold in H1. Write a formula totalling revenue for North orders above that threshold.",
-    accept: ["=SUMIFS($E$2:$E$200,$B$2:$B$200,\"North\",$E$2:$E$200,\">\"&$H$1)", "=SUMIFS(E2:E200,B2:B200,\"North\",E2:E200,\">\"&H1)"],
-    explanation: "SUMIFS puts the sum range first, then pairs of criteria range and criteria. The operator must be joined to the cell reference with & — \">\"&$H$1 builds the text \">500000\" at calculation time, whereas \">$H$1\" makes Excel search for that literal string and return 0. Note the revenue range appears twice: once as what's being summed, once as a criteria range."
+    "id": "3.5.q1",
+    "type": "formula",
+    "question": "Revenue is in E2:E200, regions in B2:B200, and a threshold in H1. Build a formula totalling revenue for North orders above that threshold.",
+    "tokens": [
+      ")",
+      "$E$2:$E$200,",
+      "+",
+      "COUNTIFS(",
+      "SUMIFS(",
+      "$B$2:$B$200,",
+      "$H$1",
+      "\">\"",
+      "\"North\",",
+      "$E$2:$E$200,",
+      "&"
+    ],
+    "accept": [
+      "=SUMIFS($E$2:$E$200,$B$2:$B$200,\"North\",$E$2:$E$200,\">\"&$H$1)",
+      "=SUMIFS(E2:E200,B2:B200,\"North\",E2:E200,\">\"&H1)"
+    ],
+    "explanation": "SUMIFS puts the sum range first, then pairs of criteria range and criteria. The operator must be joined to the cell reference with & — \">\"&$H$1 builds the text \">500000\" at calculation time, whereas \">$H$1\" makes Excel search for that literal string and return 0. Note the revenue range appears twice: once as what's being summed, once as a criteria range."
   },
   {
-    id: "3.5.q2",
-    type: "scenario",
-    question: "Your twelve COUNTIF formulas worked for months, then the bottom four started returning wrong figures. The formulas look correct. What's the cause?",
-    options: [
+    "id": "3.5.q2",
+    "type": "scenario",
+    "question": "Your twelve COUNTIF formulas worked for months, then the bottom four started returning wrong figures. The formulas look correct. What's the cause?",
+    "options": [
       "The data contains trailing spaces",
       "The ranges weren't locked with $, so filling down shifted them",
       "COUNTIF has a row limit",
       "The criteria need to be in quotes"
     ],
-    correct: 1,
-    explanation: "Filling a COUNTIF down a summary block shifts unlocked ranges by one row each time, so the twelfth formula reads eleven rows too far down — missing real data and reading past the end. The result is still a plausible number with no error, and because the drift grows with distance the first few formulas are correct, which is why this is hard to spot. F4 on every range prevents it."
+    "correct": 1,
+    "explanation": "Filling a COUNTIF down a summary block shifts unlocked ranges by one row each time, so the twelfth formula reads eleven rows too far down — missing real data and reading past the end. The result is still a plausible number with no error, and because the drift grows with distance the first few formulas are correct, which is why this is hard to spot. F4 on every range prevents it."
   },
   {
-    id: "3.5.q3",
-    type: "decision",
-    question: "You need a single-condition total. Use SUMIF or SUMIFS?",
-    options: [
+    "id": "3.5.q3",
+    "type": "decision",
+    "question": "You need a single-condition total. Use SUMIF or SUMIFS?",
+    "options": [
       "SUMIFS, even for one condition",
       "SUMIF — it's shorter and purpose-built",
       "Either; they're interchangeable",
       "SUMPRODUCT, which handles both cases"
     ],
-    correct: 0,
-    explanation: "SUMIF puts the sum range last while SUMIFS puts it first — an inconsistency in Excel's own design that causes constant errors when people switch between them. Standardising on SUMIFS means the argument order is always the same, and adding a second condition later is an append rather than a rewrite. SUMPRODUCT can do it but is harder to read and unnecessary unless you need the product of two columns (Lesson 8.6)."
+    "correct": 0,
+    "explanation": "SUMIF puts the sum range last while SUMIFS puts it first — an inconsistency in Excel's own design that causes constant errors when people switch between them. Standardising on SUMIFS means the argument order is always the same, and adding a second condition later is an append rather than a rewrite. SUMPRODUCT can do it but is harder to read and unnecessary unless you need the product of two columns (Lesson 8.6)."
   }
-]
+];

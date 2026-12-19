@@ -25,6 +25,8 @@ export interface PublicQuestion {
   lesson: string;
   question: string;
   options?: string[];
+  /** Pieces for "build the formula" questions. They never reveal the order. */
+  tokens?: string[];
 }
 
 export function loadAssessment(moduleNumber: number): AssessmentFile | null {
@@ -45,7 +47,7 @@ export function assessmentIsFree(mod: ModuleRef): boolean {
 }
 
 export function toPublic(a: AssessmentFile): PublicQuestion[] {
-  return a.questions.map((q) => ({ id: q.id, type: q.type, lesson: q.lesson, question: q.question, options: q.options }));
+  return a.questions.map((q) => ({ id: q.id, type: q.type, lesson: q.lesson, question: q.question, options: q.options, tokens: q.tokens }));
 }
 
 export interface GradedQuestion {

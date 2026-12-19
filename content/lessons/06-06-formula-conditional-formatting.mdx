@@ -242,30 +242,41 @@ Step 5: =ISNUMBER(SEARCH($G$2,$C2))
 
 export const quiz = [
   {
-    id: "6.6.q1",
-    type: "formula",
-    question: "You've selected A2:F200. Write the conditional formatting formula that highlights the entire row when column D holds the text \"Notice\".",
-    accept: ["=$D2=\"Notice\"", "=$D2=\"notice\""],
-    explanation: "The $ locks the column so every cell across the row tests column D, while the free row number lets each row test its own value. Written as =D2=\"Notice\" without the dollar, cell A2 would test column A, B2 would test column B, and you'd get a scattered diagonal instead of rows. Always write the formula for the top-left cell of your selection."
+    "id": "6.6.q1",
+    "type": "formula",
+    "question": "You've selected A2:F200. Build the conditional formatting formula that highlights the entire row when column D holds the text \"Notice\".",
+    "tokens": [
+      "=",
+      "$D2",
+      "D2",
+      "<>",
+      "$D$2",
+      "\"Notice\""
+    ],
+    "accept": [
+      "=$D2=\"Notice\"",
+      "=$D2=\"notice\""
+    ],
+    "explanation": "The $ locks the column so every cell across the row tests column D, while the free row number lets each row test its own value. Written as =D2=\"Notice\" without the dollar, cell A2 would test column A, B2 would test column B, and you'd get a scattered diagonal instead of rows. Always write the formula for the top-left cell of your selection."
   },
   {
-    id: "6.6.q2",
-    type: "truefalse",
-    question: "When creating a formula-based rule, you should include the header row in your selection so Excel knows which columns you mean.",
-    correct: false,
-    explanation: "Select only the data, starting at the first data row. Excel writes the formula relative to the top-left cell of your selection — include row 1 and the formula is written for row 1, so every row's test ends up off by one. Excel identifies columns from the references in your formula, not from the headers."
+    "id": "6.6.q2",
+    "type": "truefalse",
+    "question": "When creating a formula-based rule, you should include the header row in your selection so Excel knows which columns you mean.",
+    "correct": false,
+    "explanation": "Select only the data, starting at the first data row. Excel writes the formula relative to the top-left cell of your selection — include row 1 and the formula is written for row 1, so every row's test ends up off by one. Excel identifies columns from the references in your formula, not from the headers."
   },
   {
-    id: "6.6.q3",
-    type: "scenario",
-    question: "A row is both Absent and has below-minimum hours, triggering two of your rules. It shows the low-hours amber rather than the Absent red, though Absent matters more. How do you fix it?",
-    options: [
+    "id": "6.6.q3",
+    "type": "scenario",
+    "question": "A row is both Absent and has below-minimum hours, triggering two of your rules. It shows the low-hours amber rather than the Absent red, though Absent matters more. How do you fix it?",
+    "options": [
       "Delete the low-hours rule",
       "Reorder the rules in Manage Rules so Absent is first, and tick Stop If True on it",
       "Change the Absent rule to use a darker red",
       "Apply the Absent rule to a separate range"
     ],
-    correct: 1,
-    explanation: "Conditional formatting applies rules in the order listed in Manage Rules, and a later rule overrides an earlier one on the same cell. Moving the Absent rule to the top and ticking Stop If True halts evaluation once it matches, so the row stays red. The colour a cell ends up is decided by rule order rather than by which condition is more important, which means you have to set the order deliberately — this is also the most common reason a rule that looks correct appears not to work."
+    "correct": 1,
+    "explanation": "Conditional formatting applies rules in the order listed in Manage Rules, and a later rule overrides an earlier one on the same cell. Moving the Absent rule to the top and ticking Stop If True halts evaluation once it matches, so the row stays red. The colour a cell ends up is decided by rule order rather than by which condition is more important, which means you have to set the order deliberately — this is also the most common reason a rule that looks correct appears not to work."
   }
-]
+];

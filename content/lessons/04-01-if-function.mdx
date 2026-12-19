@@ -213,31 +213,58 @@ I2: =IF(C2>$H$1,B2,"")
 
 export const quiz = [
   {
-    id: "4.1.q1",
-    type: "mcq",
-    question: "What does =IF(C2>100,\"High\") return when C2 contains 50?",
-    options: ["A blank cell", "The word FALSE", "0", "#VALUE!"],
-    correct: 1,
-    explanation: "Omitting the third argument makes Excel return the literal word FALSE — dangerous because it looks like a deliberate value rather than a mistake. Write \"\" as the third argument if you want the cell to appear blank."
+    "id": "4.1.q1",
+    "type": "mcq",
+    "question": "What does =IF(C2>100,\"High\") return when C2 contains 50?",
+    "options": [
+      "A blank cell",
+      "The word FALSE",
+      "0",
+      "#VALUE!"
+    ],
+    "correct": 1,
+    "explanation": "Omitting the third argument makes Excel return the literal word FALSE — dangerous because it looks like a deliberate value rather than a mistake. Write \"\" as the third argument if you want the cell to appear blank."
   },
   {
-    id: "4.1.q2",
-    type: "formula",
-    question: "Days worked are in D2, the standard month is in $H$1, and the overtime rate per extra day is in $H$2. Write a formula returning overtime pay, or 0 if none was earned.",
-    accept: ["=IF(D2>$H$1,(D2-$H$1)*$H$2,0)", "=IF(D2>$H$1,$H$2*(D2-$H$1),0)"],
-    explanation: "The IF prevents a negative result — without it, anyone below the standard month gets paid a negative amount. Note both thresholds are referenced rather than typed, so a rate change is a single edit instead of one per row."
+    "id": "4.1.q2",
+    "type": "formula",
+    "question": "Days worked are in D2, the standard month is in $H$1, and the overtime rate per extra day is in $H$2. Build a formula returning overtime pay, or 0 if none was earned.",
+    "tokens": [
+      "IF(",
+      ">",
+      "D2",
+      "-",
+      "*",
+      "$H$2,",
+      "$H$1",
+      "(",
+      "H1,",
+      "IFS(",
+      "$H$1,",
+      "<",
+      "D2",
+      "$D$2",
+      "0",
+      ")",
+      ")"
+    ],
+    "accept": [
+      "=IF(D2>$H$1,(D2-$H$1)*$H$2,0)",
+      "=IF(D2>$H$1,$H$2*(D2-$H$1),0)"
+    ],
+    "explanation": "The IF prevents a negative result — without it, anyone below the standard month gets paid a negative amount. Note both thresholds are referenced rather than typed, so a rate change is a single edit instead of one per row."
   },
   {
-    id: "4.1.q3",
-    type: "scenario",
-    question: "Your formula =IF(D2<20,\"Review\",\"OK\") flagged four employees whose day-counts are blank because their records haven't synced yet. What happened?",
-    options: [
+    "id": "4.1.q3",
+    "type": "scenario",
+    "question": "Your formula =IF(D2<20,\"Review\",\"OK\") flagged four employees whose day-counts are blank because their records haven't synced yet. What happened?",
+    "options": [
       "Excel treated the blanks as errors; wrap the formula in IFERROR",
       "Excel treated the blanks as 0, which is below 20 — test for blank first",
       "The operator should be <= rather than <",
       "D2 needs an absolute reference"
     ],
-    correct: 1,
-    explanation: "An empty cell evaluates as 0 in a numeric comparison, and 0 is below 20. Nothing errors — the formula runs correctly and produces output that looks legitimate, which is why this reaches managers before anyone catches it. Fix: =IF(D2=\"\",\"\",IF(D2<20,\"Review\",\"OK\")). The rule: on anything where falling below a threshold has a consequence for a person, test for blank before you test for value."
+    "correct": 1,
+    "explanation": "An empty cell evaluates as 0 in a numeric comparison, and 0 is below 20. Nothing errors — the formula runs correctly and produces output that looks legitimate, which is why this reaches managers before anyone catches it. Fix: =IF(D2=\"\",\"\",IF(D2<20,\"Review\",\"OK\")). The rule: on anything where falling below a threshold has a consequence for a person, test for blank before you test for value."
   }
-]
+];

@@ -218,30 +218,43 @@ G5: =SUMPRODUCT(--ISNUMBER(E2:E8))=ROWS(E2:E8)
 
 export const quiz = [
   {
-    id: "2.2.q1",
-    type: "mcq",
-    question: "A column of salary figures is left-aligned. What does that most likely mean?",
-    options: [
+    "id": "2.2.q1",
+    "type": "mcq",
+    "question": "A column of salary figures is left-aligned. What does that most likely mean?",
+    "options": [
       "Someone applied left alignment for style",
       "The values are stored as text and won't calculate",
       "The column is too narrow",
       "The values are negative"
     ],
-    correct: 1,
-    explanation: "Excel right-aligns numbers and dates by default and left-aligns text. Unless someone deliberately changed it, a left-aligned \"number\" is text — and SUM, AVERAGE and every arithmetic operation will silently ignore it. Confirm with =ISNUMBER(cell). This alignment check is free and catches the most common data problem in business Excel."
+    "correct": 1,
+    "explanation": "Excel right-aligns numbers and dates by default and left-aligns text. Unless someone deliberately changed it, a left-aligned \"number\" is text — and SUM, AVERAGE and every arithmetic operation will silently ignore it. Confirm with =ISNUMBER(cell). This alignment check is free and catches the most common data problem in business Excel."
   },
   {
-    id: "2.2.q2",
-    type: "truefalse",
-    question: "In Excel, the date 15-Aug-2026 and the number 46,249 are fundamentally the same stored value, displayed differently.",
-    correct: true,
-    explanation: "Excel stores dates as serial numbers counting days from 1-Jan-1900, and the date format is purely a display layer — press Ctrl+Shift+~ on any date to see the number underneath. This is exactly why you can subtract two dates to get days, or add 30 to get a month later: you're doing arithmetic on integers."
+    "id": "2.2.q2",
+    "type": "truefalse",
+    "question": "In Excel, the date 15-Aug-2026 and the number 46,249 are fundamentally the same stored value, displayed differently.",
+    "correct": true,
+    "explanation": "Excel stores dates as serial numbers counting days from 1-Jan-1900, and the date format is purely a display layer — press Ctrl+Shift+~ on any date to see the number underneath. This is exactly why you can subtract two dates to get days, or add 30 to get a month later: you're doing arithmetic on integers."
   },
   {
-    id: "2.2.q3",
-    type: "formula",
-    question: "Write a formula that counts how many cells in D2:D500 hold text rather than numbers.",
-    accept: ["=SUMPRODUCT(--ISTEXT(D2:D500))", "=COUNTIF(D2:D500,\"*\")"],
-    explanation: "ISTEXT returns an array of TRUE/FALSE, the double minus coerces those to 1/0, and SUMPRODUCT adds them. Run this on every numeric column of a new export — anything other than 0 means your totals will be short by those rows, with no error to alert you. It's the check that would have saved Manoj two months."
+    "id": "2.2.q3",
+    "type": "formula",
+    "question": "Build a formula that counts how many cells in D2:D500 hold text rather than numbers.",
+    "tokens": [
+      "SUMPRODUCT(",
+      "--",
+      "ISNUMBER(",
+      ")",
+      "D2:D500",
+      "ISTEXT(",
+      ")",
+      "SUM("
+    ],
+    "accept": [
+      "=SUMPRODUCT(--ISTEXT(D2:D500))",
+      "=COUNTIF(D2:D500,\"*\")"
+    ],
+    "explanation": "ISTEXT returns an array of TRUE/FALSE, the double minus coerces those to 1/0, and SUMPRODUCT adds them. Run this on every numeric column of a new export — anything other than 0 means your totals will be short by those rows, with no error to alert you. It's the check that would have saved Manoj two months."
   }
-]
+];

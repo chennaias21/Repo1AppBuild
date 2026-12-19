@@ -258,30 +258,43 @@ K2: =EOMONTH(EDATE(C2,58*12),0)
 
 export const quiz = [
   {
-    id: "4.7.q1",
-    type: "formula",
-    question: "Date of joining is in B2. Write a formula returning complete years of service as at today.",
-    accept: ["=DATEDIF(B2,TODAY(),\"y\")", "=DATEDIF(B2,TODAY(),\"Y\")"],
-    explanation: "DATEDIF with \"y\" returns complete years and handles leap years correctly. Avoid =(TODAY()-B2)/365 — it drifts by roughly a day every four years, so someone at 4 years 363 days can calculate as 5. On an eligibility threshold that drift becomes a real consequence. Note DATEDIF has no autocomplete or tooltip in Excel, but it works in every version."
+    "id": "4.7.q1",
+    "type": "formula",
+    "question": "Date of joining is in B2. Build a formula returning complete years of service as at today.",
+    "tokens": [
+      "TODAY(",
+      ")",
+      "$B$2,",
+      "),",
+      "B2,",
+      "DATEDIF(",
+      "YEARFRAC(",
+      "\"y\""
+    ],
+    "accept": [
+      "=DATEDIF(B2,TODAY(),\"y\")",
+      "=DATEDIF(B2,TODAY(),\"Y\")"
+    ],
+    "explanation": "DATEDIF with \"y\" returns complete years and handles leap years correctly. Avoid =(TODAY()-B2)/365 — it drifts by roughly a day every four years, so someone at 4 years 363 days can calculate as 5. On an eligibility threshold that drift becomes a real consequence. Note DATEDIF has no autocomplete or tooltip in Excel, but it works in every version."
   },
   {
-    id: "4.7.q2",
-    type: "truefalse",
-    question: "=B2+30 is a reliable way to get the same date one month later.",
-    correct: false,
-    explanation: "It's only correct for 30-day months. From 31-Jan it gives 02-Mar in a normal year and 01-Mar in a leap year; from 31-Mar it gives 30-Apr. Use =EDATE(B2,1) for the same date next month, or =EOMONTH(B2,0)+1 for the first day of next month — both handle month lengths and leap years for you."
+    "id": "4.7.q2",
+    "type": "truefalse",
+    "question": "=B2+30 is a reliable way to get the same date one month later.",
+    "correct": false,
+    "explanation": "It's only correct for 30-day months. From 31-Jan it gives 02-Mar in a normal year and 01-Mar in a leap year; from 31-Mar it gives 30-Apr. Use =EDATE(B2,1) for the same date next month, or =EOMONTH(B2,0)+1 for the first day of next month — both handle month lengths and leap years for you."
   },
   {
-    id: "4.7.q3",
-    type: "mcq",
-    question: "You used =NOW() to record the exact time each expense claim was approved. Three months later, what do the historic records show?",
-    options: [
+    "id": "4.7.q3",
+    "type": "mcq",
+    "question": "You used =NOW() to record the exact time each expense claim was approved. Three months later, what do the historic records show?",
+    "options": [
       "The original approval times, correctly preserved",
       "The current date and time, on every row",
       "#VALUE! errors",
       "The date but not the time"
     ],
-    correct: 1,
-    explanation: "NOW() and TODAY() are volatile — they recalculate every time the workbook opens or anything changes. Every historic row shows the present moment, and the original timestamps are gone with no way to recover them. For recording when something happened, use the static shortcuts: Ctrl+; for the date, Ctrl+Shift+; for the time. Reserve the live functions for \"how old is this right now\" calculations."
+    "correct": 1,
+    "explanation": "NOW() and TODAY() are volatile — they recalculate every time the workbook opens or anything changes. Every historic row shows the present moment, and the original timestamps are gone with no way to recover them. For recording when something happened, use the static shortcuts: Ctrl+; for the date, Ctrl+Shift+; for the time. Reserve the live functions for \"how old is this right now\" calculations."
   }
-]
+];

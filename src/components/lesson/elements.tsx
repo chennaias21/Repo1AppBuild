@@ -81,8 +81,14 @@ export function FormulaBlock({ children, title }: { children: ReactNode; title?:
   );
 }
 
+/** Shortcuts are a reference, not the lesson: collapsed by default so the lesson reads shorter. */
 export function ShortcutTable({ children }: { children: ReactNode }) {
-  return <div aria-label="Keyboard shortcuts">{children}</div>;
+  return (
+    <details className="my-4 rounded-xl border border-line bg-surface px-4">
+      <summary className="cursor-pointer py-3 font-semibold text-primary">Show the keyboard shortcuts</summary>
+      <div aria-label="Keyboard shortcuts" className="pb-4">{children}</div>
+    </details>
+  );
 }
 
 export function MistakeTable({ children }: { children: ReactNode }) {

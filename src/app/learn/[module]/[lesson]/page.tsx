@@ -122,7 +122,7 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
               </div>
             </Paywall>
           ) : doc ? (
-            <QuizProvider lessonId={lesson.id} questions={doc.quiz ?? undefined}>
+            <QuizProvider lessonId={lesson.id} questions={doc.quiz ?? undefined} nextHref={nextHref} nextTitle={next?.shortTitle ?? next?.title ?? null}>
               {doc.content}
             </QuizProvider>
           ) : (

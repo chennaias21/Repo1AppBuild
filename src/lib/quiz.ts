@@ -6,6 +6,8 @@ export interface QuizQuestion {
   question: string;
   options?: string[];
   correct?: number | boolean;
+  /** For "formula" questions: the shuffled pieces the learner assembles (correct ones plus a few plausible wrong ones). */
+  tokens?: string[];
   accept?: string[];
   explanation: string;
 }
@@ -26,4 +28,26 @@ export function isCorrect(q: QuizQuestion, answer: string | number | boolean | n
     return (q.accept ?? []).some((a) => normaliseFormula(a) === given);
   }
   return answer === q.correct;
+}
+
+type Shown = Pick<QuizQuestion, "type" | "options">;
+
+/** What the learner picked, in words, for the results review. */
+export function answerLabel(q: Shown, answer: string | number | boolean | null | undefined): string {
+  if (answer === null || answer === undefined || answer === "") return "No answer given";
+  if (q.type === "formula") return String(answer);
+  if (q.type === "truefalse") return answer === true ? "True" : "False";
+  return typeof answer === "number" ? (q.options?.[answer] ?? "No answer given") : "No answer given";
+}
+
+/** The right answer, in words. Only used where the answer is already allowed to be shown. */
+export function correctLabel(q: QuizQuestion): string {
+  if (q.type === "formula") return q.accept?.[0] ?? "";
+  if (q.type === "truefalse") return q.correct ? "True" : "False";
+  return typeof q.correct === "number" ? (q.options?.[q.correct] ?? "") : "";
+}
+
+/** Formulas, number formats and similar are shown in a code font. */
+export function looksLikeCode(text: string): boolean {
+  return /^[=#"\[]/.test(text);
 }

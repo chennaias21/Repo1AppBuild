@@ -254,30 +254,36 @@ The `INDEX MATCH` version asks "which row is South in?" every time it calculates
 
 export const quiz = [
   {
-    id: "5.4.q1",
-    type: "mcq",
-    question: "Why should you generally replace OFFSET with INDEX?",
-    options: [
+    "id": "5.4.q1",
+    "type": "mcq",
+    "question": "Why should you generally replace OFFSET with INDEX?",
+    "options": [
       "OFFSET doesn't work in Excel 365",
       "OFFSET is volatile — it recalculates on every change anywhere in the workbook, making files slow",
       "OFFSET cannot return a range, only a single cell",
       "INDEX is easier to type"
     ],
-    correct: 1,
-    explanation: "OFFSET recalculates whenever anything in the workbook changes, regardless of whether its own inputs moved. A handful is harmless; several hundred makes a file slow to the point of being unusable, and nothing in the formula hints at the cause. INDEX returns a reference computed at runtime just as OFFSET does, handles ranges just as well, and is not volatile — so there's rarely a reason to accept the cost."
+    "correct": 1,
+    "explanation": "OFFSET recalculates whenever anything in the workbook changes, regardless of whether its own inputs moved. A handful is harmless; several hundred makes a file slow to the point of being unusable, and nothing in the formula hints at the cause. INDEX returns a reference computed at runtime just as OFFSET does, handles ranges just as well, and is not volatile — so there's rarely a reason to accept the cost."
   },
   {
-    id: "5.4.q2",
-    type: "truefalse",
-    question: "INDIRECT can pull a value from a specific cell in a workbook that is currently closed.",
-    correct: false,
-    explanation: "INDIRECT requires the source workbook to be open — against a closed file it returns #REF!. It also breaks silently if a referenced sheet is renamed, and it's volatile. Those three limitations together make it a last resort; for combining data across sheets or files, Power Query (Lesson 10.5) is the right tool."
+    "id": "5.4.q2",
+    "type": "truefalse",
+    "question": "INDIRECT can pull a value from a specific cell in a workbook that is currently closed.",
+    "correct": false,
+    "explanation": "INDIRECT requires the source workbook to be open — against a closed file it returns #REF!. It also breaks silently if a referenced sheet is renamed, and it's volatile. Those three limitations together make it a last resort; for combining data across sheets or files, Power Query (Lesson 10.5) is the right tool."
   },
   {
-    id: "5.4.q3",
-    type: "formula",
-    question: "A date is in A2. Write a formula returning the fiscal quarter for an April-to-March financial year, so April falls in Q1 and January falls in Q4.",
-    accept: ["=CHOOSE(MONTH(A2),\"Q4\",\"Q4\",\"Q4\",\"Q1\",\"Q1\",\"Q1\",\"Q2\",\"Q2\",\"Q2\",\"Q3\",\"Q3\",\"Q3\")"],
-    explanation: "MONTH returns 1 to 12, and CHOOSE maps each number to a label — so positions 1, 2 and 3 (January to March) give Q4, while positions 4, 5 and 6 (April to June) give Q1. Listing all twelve looks verbose but it states the fiscal calendar explicitly, which makes it reviewable. A nested IF would need eleven levels to do the same thing."
+    "id": "5.4.q3",
+    "type": "mcq",
+    "question": "A date is in A2. Which formula returns the fiscal quarter for an April-to-March financial year, so April falls in Q1 and January falls in Q4?",
+    "options": [
+      "=\"Q\"&ROUNDUP(MONTH(A2)/3,0)",
+      "=CHOOSE(MONTH(A2),\"Q4\",\"Q4\",\"Q4\",\"Q1\",\"Q1\",\"Q1\",\"Q2\",\"Q2\",\"Q2\",\"Q3\",\"Q3\",\"Q3\")",
+      "=CHOOSE(MONTH(A2),\"Q1\",\"Q1\",\"Q1\",\"Q2\",\"Q2\",\"Q2\",\"Q3\",\"Q3\",\"Q3\",\"Q4\",\"Q4\",\"Q4\")",
+      "=CHOOSE(MONTH(A2),\"Q3\",\"Q3\",\"Q3\",\"Q4\",\"Q4\",\"Q4\",\"Q1\",\"Q1\",\"Q1\",\"Q2\",\"Q2\",\"Q2\")"
+    ],
+    "correct": 1,
+    "explanation": "MONTH returns 1 to 12, and CHOOSE maps each number to a label — so positions 1, 2 and 3 (January to March) give Q4, while positions 4, 5 and 6 (April to June) give Q1. Listing all twelve looks verbose but it states the fiscal calendar explicitly, which makes it reviewable. A nested IF would need eleven levels to do the same thing."
   }
-]
+];

@@ -110,7 +110,19 @@
       "id": "7.a9",
       "type": "formula",
       "lesson": "7.4",
-      "question": "Write a formula that divides B2 by C2 and shows a dash instead of #DIV/0! when C2 is zero.",
+      "question": "Build a formula that divides B2 by C2 and shows a dash instead of #DIV/0! when C2 is zero.",
+      "tokens": [
+        "/",
+        "\"-\"",
+        "B2",
+        "IF(",
+        "$C$2,",
+        "*",
+        "$B$2",
+        "IFERROR(",
+        ")",
+        "C2,"
+      ],
       "accept": [
         "=IFERROR(B2/C2,\"-\")"
       ],

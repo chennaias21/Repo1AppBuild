@@ -52,7 +52,16 @@
       "id": "8.a4",
       "type": "formula",
       "lesson": "8.5",
-      "question": "Write a formula returning the unique list of regions from the Region column of the Orders Table, sorted alphabetically.",
+      "question": "Build a formula returning the unique list of regions from the Region column of the Orders Table, sorted alphabetically.",
+      "tokens": [
+        "SORT(",
+        "Orders[Units]",
+        ")",
+        ")",
+        "FILTER(",
+        "Orders[Region]",
+        "UNIQUE("
+      ],
       "accept": [
         "=SORT(UNIQUE(Orders[Region]))"
       ],
